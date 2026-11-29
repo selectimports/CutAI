@@ -229,8 +229,9 @@ var segAt=function(x){for(var i=0;i<S.segs.length;i++)if(x>=S.segs[i].a-.001&&x<
 function commit(){var j=JSON.stringify(S);if(j===H[hi])return;H.length=hi+1;H.push(j);hi++;if(H.length>100){H.shift();hi--}if(S.segs.length){try{localStorage.setItem("cutai5",j)}catch(e){}}sync()}
 function go(d){var n=hi+d;if(n<0||n>=H.length)return;hi=n;S=JSON.parse(H[hi]);sel=-1;wc=null;sync()}
 /* áudio */
-function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(!GN){var s=AC.createMediaElementSource(V);GN=AC.createGain();DST=AC.createMediaStreamDestination();s.connect(GN);GN.connect(AC.destination);s.connect(DST)}if(AC.state==="suspended")AC.resume()}catch(e){}}
-async function analyze(f){var m=$("am");m.textContent="Analisando o áudio…";try{if(f.size>3e8)throw 0;AC=AC||new(window.AudioContext||window.webkitAudioContext)();var buf=await f.arrayBuffer(),ab=await new Promise(function(r,j){var p=AC.decodeAudioData(buf,r,j);if(p&&p.catch)p.catch(j)}),ch=ab.getChannelData(0),win=Math.floor(ab.sampleRate*.05),n=Math.floor(ch.length/win),r=new Float32Array(n);
+function audio(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(!GN){var s=SN=AC.createMediaElementSource(V);GN=AC.createGain();DST=AC.createMediaStreamDestination();s.connect(GN);GN.connect(AC.destination);s.connect(DST)}if(AC.state==="suspended")AC.resume()}catch(e){}}
+var SN=null;
+async function analyze(f,pre){var m=$("am");m.textContent="Analisando o áudio…";try{if(f.size>3e8)throw 0;AC=AC||new(window.AudioContext||window.webkitAudioContext)();var buf=pre?null:await f.arrayBuffer(),ab=pre||await new Promise(function(r,j){var p=AC.decodeAudioData(buf,r,j);if(p&&p.catch)p.catch(j)}),ch=ab.getChannelData(0),win=Math.floor(ab.sampleRate*.05),n=Math.floor(ch.length/win),r=new Float32Array(n);
 for(var i=0;i<n;i++){var s=0,o=i*win;for(var j=0;j<win;j+=4){var v=ch[o+j];s+=v*v}r[i]=Math.sqrt(s/(win/4))}
 RMS=r;var so=Array.from(r).sort(function(a,b){return a-b}),nf=so[Math.floor(n*.1)]||0;PK=Math.max(so[Math.floor(n*.95)]||0,.01);var thr=Math.max(nf+(PK-nf)*.12,.004),runs=[],s0=-1;
 for(i=0;i<=n;i++){var on=i<n&&r[i]>thr;if(on&&s0<0)s0=i;if(!on&&s0>=0){runs.push([s0*.05,i*.05]);s0=-1}}
@@ -377,9 +378,16 @@ function chunk(tx){var r=tx.trim().split(/\s+/).filter(Boolean);if(!r.length)ret
 function finishGen(){if(!GENm)return;GENm=false;$("pg").hidden=true;$("gen").textContent="Gerar legenda com IA";var done=function(){var gm=$("gm");if(gtw.length){S.tw=gtw;S.script=gtw.map(function(x){return x.w}).join(" ");S.twS=S.script;wc=null;commit();gm.textContent="Legenda pronta: "+gtw.length+" palavras. Revise o texto abaixo se precisar.";toast("Legenda gerada.")}else{gm.textContent="Não captei fala. Aumente o volume, tire o fone e tente de novo, ou cole o roteiro.";toast("Nenhuma fala captada.")}};DC.stop().then(done,done)}
 var FILE=null,WB=false;
 function wav(f){var n=f.length,b=new ArrayBuffer(44+n*2),d=new DataView(b),w=function(o,t){for(var i=0;i<t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};w(0,"RIFF");d.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,16000,true);d.setUint32(28,32000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,"data");d.setUint32(40,n*2,true);for(var i=0;i<n;i++){var v=Math.max(-1,Math.min(1,f[i]));d.setInt16(44+i*2,v<0?v*32768:v*32767,true)}return new Blob([b],{type:"audio/wav"})}
+function capAB(say){return new Promise(function(res,rej){audio();if(!SN)return rej(new Error("o navegador não liberou o áudio do vídeo"));
+var c=AC,bufs=[],sp=c.createScriptProcessor(4096,1,1),mu=c.createGain(),g0=GN.gain.value,pt=V.currentTime,tk;mu.gain.value=0;SN.connect(sp);sp.connect(mu);mu.connect(c.destination);GN.gain.value=0;
+sp.onaudioprocess=function(e){bufs.push(new Float32Array(e.inputBuffer.getChannelData(0)))};
+tk=setInterval(function(){say(V.currentTime/Math.max(.1,V.duration||1))},300);
+function fin(err){clearInterval(tk);V.removeEventListener("ended",fin);sp.onaudioprocess=null;try{SN.disconnect(sp)}catch(e){}try{sp.disconnect()}catch(e){}GN.gain.value=g0;V.pause();V.currentTime=pt;if(err&&err.name)return rej(err);var n=0;bufs.forEach(function(b){n+=b.length});if(!n)return rej(new Error("nenhum áudio captado"));var ab=c.createBuffer(1,n,c.sampleRate),ch=ab.getChannelData(0),o=0;bufs.forEach(function(b){ch.set(b,o);o+=b.length});res(ab)}
+V.addEventListener("ended",fin);V.currentTime=0;V.playbackRate=1;var pr=V.play();if(pr&&pr.catch)pr.catch(fin)})}
 async function whisper(){var gm=$("gm"),b=$("gen");b.disabled=true;$("pg").hidden=false;$("pgb").style.width="4%";
 try{gm.textContent="Extraindo o áudio…";
-var src=FILE||await(await fetch(V.src)).blob(),AC0=new(window.AudioContext||window.webkitAudioContext)(),ab0=await AC0.decodeAudioData(await src.arrayBuffer()),oc=new OfflineAudioContext(1,Math.ceil(ab0.duration*16000),16000),sr=oc.createBufferSource();sr.buffer=ab0;sr.connect(oc.destination);sr.start();var pcm=(await oc.startRendering()).getChannelData(0);AC0.close();
+var src=FILE||await(await fetch(V.src)).blob(),ab0;try{var AC0=new(window.AudioContext||window.webkitAudioContext)();ab0=await AC0.decodeAudioData(await src.arrayBuffer());AC0.close()}catch(e0){gm.textContent="Lendo o áudio do vídeo em tempo real…";ab0=await capAB(function(q){$("pgb").style.width=(4+4*q)+"%";gm.textContent="Lendo o áudio do vídeo… "+Math.round(q*100)+"%"});if(!RMS)analyze(src,ab0)}
+var oc=new OfflineAudioContext(1,Math.ceil(ab0.duration*16000),16000),sr=oc.createBufferSource();sr.buffer=ab0;sr.connect(oc.destination);sr.start();var pcm=(await oc.startRendering()).getChannelData(0);
 var SR=16000,CH=90*SR,cuts=[0],p=0;
 while(pcm.length-p>CH+8*SR){var tt=p+CH,bs=tt,bm=1e9;for(var q=tt-4*SR;q<tt+4*SR;q+=800){var m=0;for(var z=0;z<800;z+=8)m+=Math.abs(pcm[q+z]);if(m<bm){bm=m;bs=q}}cuts.push(bs);p=bs}
 cuts.push(pcm.length);var all=[];
@@ -389,7 +397,7 @@ if(!r.ok||!j)throw new Error(r.status===404?"o arquivo api/transcribe.js não es
 var off=cuts[c]/SR;(j.words||[]).forEach(function(x){all.push({w:x.w,s:x.s+off,e:x.e+off})})}
 all=all.filter(function(x){return x.w});
 if(!all.length){gm.textContent="Não achei fala clara neste vídeo."}else{S.tw=all;S.script=all.map(function(x){return x.w}).join(" ");S.twS=S.script;wc=null;commit();gm.textContent="Legenda pronta: "+all.length+" palavras. Toque numa fala para corrigir.";toast("Legenda gerada.")}}
-catch(e){gm.textContent="Não consegui transcrever: "+(e&&e.message||e);toast("Falha na transcrição.")}
+catch(e){gm.textContent="Não consegui transcrever: "+(e&&e.name==="NotAllowedError"?"o iPhone pediu um toque no ▶ do vídeo. Toque nele e tente de novo":(e&&e.message||e));toast("Falha na transcrição.")}
 b.disabled=false;$("pg").hidden=true}
 $("gen").onclick=function(){var gm=$("gm");if(!hasV)return toast("Adicione um vídeo primeiro.");if(!GENm&&!WB){whisper();return}
 if(GENm){pause();finishGen();return}
