@@ -29,9 +29,10 @@ export async function onRequestPost({ request, env }) {
 
   const f = new FormData();
   f.append("file", new Blob([buf], { type: "audio/wav" }), "audio.wav");
-  f.append("model", model); f.append("language", "pt"); f.append("temperature", "0");
+  const lang = new URL(request.url).searchParams.get("lang") || "";
+  f.append("model", model); if (/^[a-z]{2}$/.test(lang)) f.append("language", lang); f.append("temperature", "0");
   f.append("response_format", "verbose_json"); f.append("timestamp_granularities[]", "word");
-  f.append("prompt", "Transcrição em português do Brasil, com pontuação e acentuação corretas.");
+  if (lang === "pt") f.append("prompt", "Transcrição em português do Brasil, com pontuação e acentuação corretas.");
   try {
     const r = await fetch(url, { method: "POST", headers: key ? { Authorization: "Bearer " + key } : {}, body: f });
     const j = await r.json().catch(() => null);
