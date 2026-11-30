@@ -36,6 +36,7 @@ export async function onRequestPost({ request, env }) {
   try {
     const r = await fetch(url, { method: "POST", headers: key ? { Authorization: "Bearer " + key } : {}, body: f });
     const j = await r.json().catch(() => null);
+    if (r.status === 429) { const ra = r.headers.get("retry-after") || "20"; return new Response(JSON.stringify({ error: "limite", retry: +ra || 20 }), { status: 429, headers: { "Content-Type": "application/json", "Retry-After": ra } }); }
     if (!r.ok || !j) return send(502, { error: "servico", detalhe: (j && j.error && (j.error.message || j.error)) || r.status });
     return send(200, { text: j.text || "", words: punct(j.text || "", j.words || []) });
   } catch (e) { return send(502, { error: "servico", detalhe: String(e.message || e) }); }
