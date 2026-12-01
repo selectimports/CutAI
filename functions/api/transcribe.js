@@ -1,5 +1,7 @@
 const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
 
+const RATE = new Map();
+
 function punct(text, words) {
   const toks = String(text).trim().split(/\s+/);
   let j = 0;
@@ -15,7 +17,16 @@ function punct(text, words) {
 export async function onRequestPost({ request, env }) {
   const send = (c, o) => new Response(JSON.stringify(o), { status: c, headers: { "Content-Type": "application/json", "Cache-Control": "no-store" } });
   const o = request.headers.get("origin") || request.headers.get("referer") || "";
-  if (o && new URL(o).host !== new URL(request.url).host) return send(403, { error: "origem" });
+  let okOrigin = false;
+  try { okOrigin = !!o && new URL(o).host === new URL(request.url).host; } catch (e) { okOrigin = false; }
+  if (!okOrigin) return send(403, { error: "origem" });
+  const site = request.headers.get("sec-fetch-site");
+  if (site && site !== "same-origin") return send(403, { error: "origem" });
+  const ip = request.headers.get("cf-connecting-ip") || "x", now = Date.now();
+  const hits = (RATE.get(ip) || []).filter((t) => now - t < 600000);
+  if (hits.length >= 40) return new Response(JSON.stringify({ error: "limite", retry: 60 }), { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "60" } });
+  hits.push(now); RATE.set(ip, hits);
+  if (RATE.size > 5000) RATE.clear();
 
   const key = env.GROQ_API_KEY || env.OPENAI_API_KEY;
   if (!key && !env.WHISPER_URL) return send(500, { error: "sem_chave" });
