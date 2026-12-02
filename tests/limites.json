@@ -1,0 +1,114 @@
+{
+ "cortes.duracao_depois_s": [
+  "<=",
+  10
+ ],
+ "cortes.visivel_acima_de_50ms_nas_emendas": [
+  "<=",
+  2
+ ],
+ "cortes.visivel_acima_de_50ms_fora_das_emendas": [
+  "<=",
+  4
+ ],
+ "cortes.emendas_detectadas": [
+  "==",
+  8
+ ],
+ "cortes.cortes_aplicados": [
+  "<=",
+  1
+ ],
+ "cortes_assistente.visivel_acima_de_50ms_nas_emendas": [
+  "<=",
+  2
+ ],
+ "cortes_assistente.emendas_detectadas": [
+  "==",
+  8
+ ],
+ "cortes_assistente.cortes_aplicados": [
+  "<=",
+  1
+ ],
+ "revezamento.violacoes_de_som": [
+  "==",
+  0
+ ],
+ "revezamento.pausado_apos_pausar": [
+  "==",
+  true
+ ],
+ "revezamento.tempo_estavel_pausado": [
+  "==",
+  true
+ ],
+ "revezamento.retomou": [
+  "==",
+  true
+ ],
+ "revezamento.segunda_passada.emendas_detectadas": [
+  "==",
+  8
+ ],
+ "layout.celular_390x844.fps_raf": [
+  ">=",
+  50
+ ],
+ "arquivos.longo_mudo.abriu_no_editor": [
+  "==",
+  true
+ ],
+ "arquivos.longo_mudo.aba_viva": [
+  "==",
+  true
+ ],
+ "sincronia.erro_legenda_x_quadro_mediano_ms": [
+  "<=",
+  60
+ ],
+ "sincronia.legenda_rodadas_fora_de_60ms": [
+  "<=",
+  6
+ ],
+ "cortes.erro_de_posicao_max_ms": [
+  "<=",
+  80
+ ],
+ "cortes_assistente.erro_de_posicao_max_ms": [
+  "<=",
+  80
+ ],
+ "cortes.audio_nativo.ativo_sem_fonte_webaudio": [
+  "==",
+  true
+ ],
+ "cortes_assistente.audio_nativo.ativo_sem_fonte_webaudio": [
+  "==",
+  true
+ ],
+ "revezamento_assistente.violacoes_de_som": [
+  "==",
+  0
+ ],
+ "revezamento_assistente.pausado_apos_pausar": [
+  "==",
+  true
+ ],
+ "revezamento_assistente.tempo_estavel_pausado": [
+  "==",
+  true
+ ],
+ "revezamento_assistente.retomou": [
+  "==",
+  true
+ ],
+ "revezamento_assistente.segunda_passada.emendas_detectadas": [
+  "==",
+  8
+ ],
+ "revezamento_assistente.max_com_som_ao_mesmo_tempo": [
+  "<=",
+  1
+ ]
+}
