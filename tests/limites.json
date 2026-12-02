@@ -1,0 +1,9 @@
+{
+ "cortes.duracao_depois_s": ["<=", 10],
+ "cortes.visivel_maior_intervalo_ms": ["<=", 120],
+ "cortes.visivel_quadros_acima_de_50ms": ["<=", 12],
+ "sincronia.erro_legenda_x_quadro_max_ms": ["<=", 60],
+ "layout.celular_390x844.fps_raf": [">=", 50],
+ "arquivos.longo_mudo.abriu_no_editor": ["==", true],
+ "arquivos.longo_mudo.aba_viva": ["==", true]
+}
