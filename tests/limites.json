@@ -110,5 +110,137 @@
  "revezamento_assistente.max_com_som_ao_mesmo_tempo": [
   "<=",
   1
+ ],
+ "cortes_fala.bordas_fora_do_silencio": [
+  "==",
+  0
+ ],
+ "cortes_fala.cortes_com_fala_dentro": [
+  "==",
+  0
+ ],
+ "cortes_fala.distancia_da_fala_min_ms": [
+  ">=",
+  60
+ ],
+ "cortes_fala.maior_perda_de_voz_ms": [
+  "<=",
+  30
+ ],
+ "cortes_fala.cortado_a_mais_que_o_silencio_s": [
+  "<=",
+  0.3
+ ],
+ "cortes_fala.cortado_a_menos_que_o_silencio_s": [
+  "<=",
+  0.8
+ ],
+ "emenda_ios.chegou_ao_fim": [
+  "==",
+  true
+ ],
+ "emenda_ios.parada_maxima_ms": [
+  "<=",
+  300
+ ],
+ "emenda_ios_sem_desbloqueio.chegou_ao_fim": [
+  "==",
+  true
+ ],
+ "emenda_ios_sem_desbloqueio.parada_maxima_ms": [
+  "<=",
+  300
+ ],
+ "legenda_caixa.selecionou_pelo_toque": [
+  "==",
+  true
+ ],
+ "legenda_caixa.variacao_largura_px": [
+  "<=",
+  1
+ ],
+ "legenda_caixa.variacao_altura_px": [
+  "<=",
+  1
+ ],
+ "legenda_caixa.quadros_sem_caixa": [
+  "==",
+  0
+ ],
+ "legenda_caixa.quadros_com_seletor_oculto": [
+  "==",
+  0
+ ],
+ "legenda_caixa.alcas_fora_da_previa": [
+  "==",
+  0
+ ],
+ "latencia.dialogo_abriu": [
+  "==",
+  true
+ ],
+ "latencia.cores_do_clarao": [
+  ">=",
+  2
+ ],
+ "latencia.salvo_ms": [
+  "==",
+  300
+ ],
+ "latencia.latencia_apos_salvar_s": [
+  "==",
+  0.3
+ ],
+ "latencia.pede_novo_ajuste_ao_trocar_saida": [
+  "==",
+  true
+ ],
+ "latencia.latencia_apos_recarregar_s": [
+  "==",
+  0.3
+ ],
+ "tempo_unico.fim_da_regua_menos_contador_s": [
+  "<=",
+  0.001
+ ],
+ "tempo_unico.maior_vazio_entre_clipes_s": [
+  "<=",
+  0.001
+ ],
+ "tempo_unico.maior_vazio_no_desenho_px": [
+  "<=",
+  12
+ ],
+ "tempo_unico.amostras_com_clipe": [
+  ">=",
+  4
+ ],
+ "blocos_miniaturas.rotulos_com_fragmento": [
+  "==",
+  0
+ ],
+ "blocos_miniaturas.pixels_amarelos_sem_selecao": [
+  "==",
+  0
+ ],
+ "blocos_miniaturas.pixels_amarelos_com_selecao": [
+  ">=",
+  20
+ ],
+ "blocos_miniaturas.cores_distintas_na_faixa_de_video": [
+  ">=",
+  20
+ ],
+ "miniaturas_reserva.miniaturas_por_reserva": [
+  "==",
+  true
+ ],
+ "miniaturas_reserva.cores_distintas_na_faixa_de_video": [
+  ">=",
+  20
+ ],
+ "ferramentas.falhas": [
+  "==",
+  []
  ]
 }

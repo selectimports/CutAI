@@ -89,7 +89,7 @@ def palavras_bipe():
     return {"text": " ".join(x["w"] for x in w), "words": w}
 
 
-def abrir(b, video, larg=390, alt=844, mock=None, erros=None):
+def abrir(b, video, larg=390, alt=844, mock=None, erros=None, qs="", extra_js=None):
     ctx = b.new_context(viewport={"width": larg, "height": alt}, has_touch=larg < 700, is_mobile=larg < 700,
                         device_scale_factor=2 if larg < 700 else 1)
     pg = ctx.new_page()
@@ -99,10 +99,11 @@ def abrir(b, video, larg=390, alt=844, mock=None, erros=None):
     pg.on("response", lambda r: erros.append(("http", f"{r.status} {r.url}")) if r.status >= 400 else None)
     pg.on("requestfailed", lambda r: erros.append(("falha", r.url)))
     pg.add_init_script(INSTR)
+    if extra_js: pg.add_init_script(extra_js)
     if mock is not None:
         corpo = json.dumps(mock)
         pg.route("**/api/transcribe*", lambda r: r.fulfill(status=200, content_type="application/json", body=corpo))
-    pg.goto(URL); pg.wait_for_timeout(700)
+    pg.goto(URL + qs); pg.wait_for_timeout(700)
     pg.set_input_files("#fi", os.path.join(MEDIA, video))
     return pg, erros
 
@@ -300,24 +301,30 @@ def cen_sincronia(b, rodadas=20):
 
 
 def cen_legenda_caixa(b):
-    """Variação do tamanho da caixa de seleção da legenda durante um bloco (vídeo B, legenda mockada)."""
-    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala())
-    ir_editor(pg, 5500)
-    pg.evaluate("document.getElementById('v').currentTime=1.0"); pg.wait_for_timeout(600)
+    """Caixa de seleção da legenda: seleciona pelo toque (pausado), depois TOCA o vídeo por dentro do bloco e amostra a cada
+    quadro (rAF): tamanho da caixa, se piscou, se as alças (círculo visual de 20 px) ficam dentro da prévia, e o seletor."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[])
+    pelo_assistente(pg)
+    pg.evaluate("document.getElementById('v').pause();document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(800)
     box = pg.evaluate("(()=>{const r=document.getElementById('c').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
-    # toca na região onde a legenda é desenhada (padrão: 70 % da altura)
-    alvo = (box[0] + box[2] / 2, box[1] + box[3] * .70)
-    pg.mouse.click(*alvo); pg.wait_for_timeout(500)
-    tam = []
-    for t in [0.6, 1.0, 1.5, 2.0, 2.6, 3.2]:
-        pg.evaluate(f"document.getElementById('v').currentTime={t}"); pg.wait_for_timeout(450)
-        r = pg.evaluate("(()=>{const e=document.getElementById('sbx');if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
-        if r: tam.append({"t": t, "x": round(r[0], 1), "w": round(r[2], 1), "h": round(r[3], 1)})
+    pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] * .70); pg.wait_for_timeout(600)
+    sel = pg.evaluate("(()=>{const e=document.getElementById('sbx');return !!e&&!e.hidden})()")
+    pg.evaluate("document.getElementById('v').currentTime=0.6"); pg.wait_for_timeout(500)
+    pg.evaluate("""window.__q=[];window.__qs=true;(function f(){if(!window.__qs)return;const e=document.getElementById('sbx'),m=document.getElementById('sbm'),s=document.getElementById('sw').getBoundingClientRect(),v=document.getElementById('v');
+      const r=e.getBoundingClientRect(),hs=[...e.querySelectorAll('button')].map(b=>{const q=b.getBoundingClientRect();return [q.x+q.width/2,q.y+q.height/2]});
+      window.__q.push({t:v.currentTime,hid:e.hidden,fd:e.classList.contains('fd'),x:r.x,y:r.y,w:e.offsetWidth,h:e.offsetHeight,mh:m.hidden,hs,pv:[s.x,s.y,s.right,s.bottom]});requestAnimationFrame(f)})()""")
+    pg.evaluate("document.getElementById('pp').click()")
+    pg.wait_for_function("document.getElementById('v').currentTime>=1.4", timeout=15000)
+    pg.evaluate("window.__qs=false;document.getElementById('v').pause()")
+    q = [x for x in pg.evaluate("window.__q") if 0.62 <= x["t"] <= 1.18]
     pg.screenshot(path=os.path.join(RAIZ, "tests", "saida", "legenda_caixa.png"))
-    ws = [x["w"] for x in tam]
     pg.context.close()
-    return {"amostras": len(tam), "largura_min_px": min(ws) if ws else None, "largura_max_px": max(ws) if ws else None,
-            "variacao_largura_px": round(max(ws) - min(ws), 1) if ws else None, "detalhe": tam}
+    ws = [x["w"] for x in q]; hs_ = [x["h"] for x in q]
+    fora = sum(1 for x in q for (cx, cy) in x["hs"] if cx - 10 < x["pv"][0] or cx + 10 > x["pv"][2] or cy - 10 < x["pv"][1] or cy + 10 > x["pv"][3])
+    return {"selecionou_pelo_toque": sel, "amostras": len(q), "variacao_largura_px": round(max(ws) - min(ws), 1) if ws else None,
+            "variacao_altura_px": round(max(hs_) - min(hs_), 1) if hs_ else None, "largura_px": ws[0] if ws else None,
+            "quadros_sem_caixa": sum(1 for x in q if x["hid"] or x["fd"]), "quadros_com_seletor_oculto": sum(1 for x in q if x["mh"]),
+            "alcas_fora_da_previa": fora, "tempos_sem_caixa": [round(x["t"],2) for x in q if x["hid"] or x["fd"]][:12], "erros_console": relevantes(erros)[:4]}
 
 
 def cen_layout(b):
@@ -399,7 +406,7 @@ def cen_revezamento(b, assistente=False):
             if e["com_som"] > 1: out["violacoes_de_som"] += 1
             pg.wait_for_timeout(passo)
     pg.evaluate("document.getElementById('v').currentTime=0"); pg.wait_for_timeout(400)
-    tocar(pg); amostra(14)                       # passa pelo 1º e pelo 2º corte
+    tocar(pg); amostra(7)                        # passa por alguns cortes e pausa antes do fim do vídeo já cortado (~4 s)
     pausar(pg); pg.wait_for_timeout(300)
     p1 = est(); pg.wait_for_timeout(600); p2 = est()
     out["pausado_apos_pausar"] = p1["pausado"] and p1["ativos"] == 0
@@ -412,15 +419,292 @@ def cen_revezamento(b, assistente=False):
     pg.evaluate("document.getElementById('v').currentTime=0"); pg.wait_for_timeout(400)
     pg.evaluate("window.__m.draws.length=0"); tocar(pg); pg.wait_for_timeout(11000)
     dr = pg.evaluate("window.__m.draws"); pausar(pg)
-    saltos = sum(1 for i in range(1, len(dr)) if abs(dr[i][1] - dr[i - 1][1]) > 0.5)
+    saltos = sum(1 for i in range(1, len(dr)) if abs(dr[i][1] - dr[i - 1][1]) > 0.5 and dr[i - 1][1] >= 1.0)  # ignora o salto de entrada no primeiro trecho (corte do começo)
     out["segunda_passada"] = {"emendas_detectadas": saltos, "tempo_final_s": dr[-1][1] if dr else None}
     out["erros_console"] = relevantes(erros)[:6]
     pg.context.close()
     return out
 
 
-CEN = {"cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "legenda_caixa": cen_legenda_caixa,
-       "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console}
+# Simula a regra de autoplay do Safari/iOS: um <video> só toca com som se foi iniciado por um toque do usuário;
+# desmutar um vídeo que está tocando sem essa "bênção" o pausa. modo 1: qualquer elemento pode ser abençoado por um toque;
+# modo 2: só o vídeo principal original (simula o desbloqueio do reserva falhando). Não prova o comportamento do aparelho real.
+IOS_JS = r"""
+(()=>{const P=HTMLMediaElement.prototype.play,md=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'muted');
+HTMLMediaElement.prototype.play=function(){const at=window.__bless;
+  if(at&&(window.__ios!==2||this.id==='v'&&!this.__nv))this.__bl=1;
+  if(window.__ios&&!this.muted&&!this.__bl){window.__ios_neg=(window.__ios_neg||0)+1;return Promise.reject(new DOMException('blocked','NotAllowedError'))}
+  return P.call(this)};
+Object.defineProperty(HTMLMediaElement.prototype,'muted',{get(){return md.get.call(this)},set(v){
+  if(window.__ios&&!v&&!this.__bl&&!this.paused){window.__ios_pau=(window.__ios_pau||0)+1;md.set.call(this,v);this.pause();return}
+  md.set.call(this,v)},configurable:true});
+window.__ios=1;
+})();
+"""
+
+
+def cen_emenda_ios(b, modo=1):
+    """Reproduz o assistente com cortes sob a regra de autoplay do iOS simulada e CPU 4x mais lenta. Mede a maior parada
+    do vídeo visível (relógio sem avançar) e se a reprodução chegou ao fim. modo 2 força a falha do reserva (testa o guarda)."""
+    pg, erros = abrir(b, "a_bipe_flash.mp4", mock=palavras_bipe(), erros=[], qs="?teste=1", extra_js=IOS_JS.replace("window.__ios=1;", f"window.__ios={modo};"))
+    logs = []
+    pg.on("console", lambda m: logs.append(m.text) if "[cutai:emenda]" in m.text else None)
+    pelo_assistente(pg); ligar_som(pg); abas(pg, "Editar")
+    pg.click("#btr"); pg.wait_for_timeout(3000)
+    pg.get_by_role("button", name="Cortar", exact=False).last.click(); pg.wait_for_timeout(2500)
+    pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()"); pg.wait_for_timeout(500)
+    dur = (contador(pg)[1] or 5)
+    cdp = pg.context.new_cdp_session(pg); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
+    pg.evaluate("document.getElementById('v').currentTime=0"); pg.wait_for_timeout(800)
+    pg.evaluate("""window.__s=[];window.__si=setInterval(()=>{const v=document.getElementById('v');window.__s.push([performance.now(),v.currentTime,v.paused,v.seeking])},25)""")
+    pg.evaluate("window.__bless=true;document.getElementById('pp').click();window.__bless=false")  # toque do usuário
+    pg.wait_for_timeout(int((dur + 4) * 1000))
+    amo = pg.evaluate("clearInterval(window.__si),window.__s")
+    neg = pg.evaluate("[window.__ios_neg||0,window.__ios_pau||0]"); trocas = pg.evaluate("window.__xf||0")
+    cdp.send("Emulation.setCPUThrottlingRate", {"rate": 1})
+    # maior intervalo com o relógio parado enquanto o app deveria estar tocando (até a última amostra < fim)
+    fim = max(x[1] for x in amo) if amo else 0
+    par, ult, tp = 0.0, None, None
+    for t_, ct, pa, se in amo:
+        if ult is None or abs(ct - ult) > .004 or ct >= fim - .3: ult, tp = ct, t_
+        par = max(par, t_ - tp)
+    pg.context.close()
+    return {"modo": modo, "duracao_s": dur, "maior_tempo_ate_o_fim_s": round(fim, 2), "parada_maxima_ms": round(par),
+            "chegou_ao_fim": bool(fim >= (dur or 0) - 1.0 and fim > 3), "trocas_com_revezamento": trocas, "play_recusados": neg[0], "pausas_por_desmutar": neg[1],
+            "quedas_para_o_caminho_antigo": sum(1 for l in logs if "queda" in l), "motivos": logs[:5]}
+
+
+def _env10(wav):
+    import wave, numpy as np
+    w = wave.open(wav); x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(float) / 32768
+    h = int(w.getframerate() * .01); n = len(x) // h
+    e = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1))
+    k = np.ones(3) / 3
+    return np.convolve(e, k, mode="same")  # suavizado em 30 ms, passo de 10 ms
+
+
+def _runs(m, h=.01, minimo=0.0):
+    r, i = [], 0
+    while i < len(m):
+        if m[i]:
+            j = i
+            while j < len(m) and m[j]: j += 1
+            if (j - i) * h >= minimo: r.append((i * h, j * h))
+            i = j
+        else: i += 1
+    return r
+
+
+def cen_cortes_fala(b):
+    """Cortes só em silêncio real: usa o vídeo ORIGINAL do usuário (tests/media/original_real.mp4) se existir;
+    senão a pseudo-fala (b). Transcrição mockada com tempos IMPRECISOS (adianta o começo e estica o fim),
+    como o Whisper faz, para provar que o corte confia no sinal de áudio e não nos tempos da palavra."""
+    import subprocess, tempfile, numpy as np, re
+    real = os.path.join(MEDIA, "original_real.mp4")
+    video = "original_real.mp4" if os.path.exists(real) else "b_fala_pausas.mp4"
+    caminho = os.path.join(MEDIA, video)
+    wav = os.path.join(tempfile.gettempdir(), "cutai_cf.wav")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", caminho, "-vn", "-ac", "1", "-ar", "16000", wav], check=True)
+    e = _env10(wav); dur_a = len(e) * .01
+    p95 = float(np.percentile(e, 95)); fala = e >= p95 * .25
+    # palavras: trechos com voz separados por vales de 50 ms; tempos com ruído (semente fixa)
+    rnd = random.Random(7); pal = []
+    for k, (a, c) in enumerate(_runs(fala)):
+        if c - a < .08: continue
+        pal.append({"w": f"palavra{k}", "s": round(max(0, a - rnd.uniform(0, .1)), 3), "e": round(c + rnd.uniform(0, .15), 3)})
+    mock = {"text": " ".join(x["w"] for x in pal), "words": pal}
+    pg, erros = abrir(b, video, mock=mock, erros=[])
+    pelo_assistente(pg); abas(pg, "Editar")
+    pg.click("#btr"); pg.wait_for_timeout(3000)
+    n_ach = pg.evaluate("(()=>{const m=document.getElementById('crv');return m?m.querySelectorAll('input[type=checkbox]').length:-1})()")
+    pg.get_by_role("button", name="Cortar", exact=False).last.click(); pg.wait_for_timeout(2500)
+    S = json.loads(pg.evaluate("localStorage.getItem('cutai5')") or "{}")
+    segs = sorted((x["a"], x["b"]) for x in S.get("segs", []))
+    pg.context.close()
+    # cortes = complemento dos trechos mantidos
+    cortes, p = [], 0.0
+    for a, c in segs:
+        if a - p > .001: cortes.append((p, a))
+        p = c
+    if dur_a - p > .001: cortes.append((p, dur_a))
+    # (a) borda de corte em energia baixa e a >= 60 ms da fala mais próxima
+    idx = lambda t: min(len(e) - 1, max(0, int(round(t / .01))))
+    viol_borda, dist_min = 0, []
+    fi = np.where(fala)[0] * .01
+    for a, c in cortes:
+        for bd in (a, c):
+            if bd <= .005 or bd >= dur_a - .005: continue
+            d = float(np.min(np.abs(fi - bd))) if len(fi) else 9
+            dist_min.append(round(d * 1000))
+            if e[idx(bd)] >= p95 * .25 or d < .06: viol_borda += 1
+    dentro = sum(1 for a, c in cortes if any(len(r) >= 2 for r in [list(g) for g in np.split(np.where(fala[idx(a) : idx(c)])[0], np.where(np.diff(np.where(fala[idx(a) : idx(c)])[0]) != 1)[0] + 1)] if len(r)))
+    # (b) nenhum trecho de voz perde mais de 30 ms no começo/fim
+    perdas = []
+    for a, c in _runs(fala, minimo=.08):
+        cob = sum(max(0, min(c, y) - max(a, x)) for x, y in segs)
+        perdas.append(round(((c - a) - cob) * 1000))
+    # (c) total cortado x silêncio do ffmpeg (descontando o respiro de 100 ms deixado de cada lado)
+    sd = subprocess.run(["ffmpeg", "-i", wav, "-af", f"silencedetect=n={round(20*np.log10(max(float(np.percentile(e,10)),1e-5)))+12}dB:d=0.4", "-f", "null", "-"], capture_output=True, text=True).stderr
+    ini = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", sd)]; fim = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", sd)]
+    ff = 0.0  # só informativo: o silencedetect do ffmpeg usa pico de amostra, não energia, e fragmenta pausas com ruído de fundo
+    for i, a in enumerate(ini):
+        c = fim[i] if i < len(fim) else dur_a
+        ff += max(0, (c - a) - (0 if a < .02 else .1) - (0 if c >= dur_a - .06 else .1))
+    esperado = 0.0  # referência independente: pausas >= 0,4 s abaixo do limiar relativo ao percentil 95, menos 100 ms de respiro por lado
+    for a, c in _runs(~fala, minimo=.4):
+        esperado += max(0, (c - a) - (0 if a < .02 else .1) - (0 if c >= dur_a - .06 else .1))
+    cortado = sum(c - a for a, c in cortes)
+    return {"video": video, "trechos_na_revisao": n_ach, "cortes_s": [[round(a, 2), round(c, 2)] for a, c in cortes],
+            "total_cortado_s": round(cortado, 2), "silencio_esperado_s": round(esperado, 2), "silencedetect_ffmpeg_s": round(ff, 2),
+            "cortado_a_mais_que_o_silencio_s": round(max(0, cortado - esperado), 2), "cortado_a_menos_que_o_silencio_s": round(max(0, esperado - cortado), 2),
+            "bordas_fora_do_silencio": viol_borda, "cortes_com_fala_dentro": dentro,
+            "distancia_da_fala_min_ms": min(dist_min) if dist_min else None,
+            "maior_perda_de_voz_ms": max(perdas) if perdas else None, "erros_console": relevantes(erros)[:6]}
+
+
+
+def cen_latencia(b):
+    """Calibração de latência (Fase 2.3): abre o diálogo, o clarão pisca, salva 300 ms, recarrega e mantém; troca de saída de
+    áudio (devicechange) pede novo ajuste. Verifica o encanamento, NÃO a percepção em fone Bluetooth real."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    ir_editor(pg, 3000); abas(pg, "Mais")
+    pg.evaluate("document.getElementById('mlt').click()"); pg.wait_for_timeout(600)
+    aberto = pg.evaluate("(()=>{const d=document.getElementById('latd');return !!d&&!d.hidden})()")
+    pg.evaluate("window.__f=[];window.__fi=setInterval(()=>window.__f.push(getComputedStyle(document.getElementById('latf')).backgroundColor),16)")
+    pg.wait_for_timeout(2600)
+    cores = pg.evaluate("clearInterval(window.__fi),[...new Set(window.__f)]")
+    pg.evaluate("(()=>{const i=document.getElementById('lati');i.value=300;i.dispatchEvent(new Event('input'))})()")
+    pg.evaluate("document.querySelector('#latd [data-l=ok]').click()"); pg.wait_for_timeout(300)
+    salvo = pg.evaluate("JSON.parse(localStorage.getItem('cutai.lat')||'null')")
+    lat_antes = pg.evaluate("window.__cutaiT.lat()")
+    pg.evaluate("navigator.mediaDevices.dispatchEvent(new Event('devicechange'))"); pg.wait_for_timeout(300)
+    precisa = pg.evaluate("window.__cutaiT.need()")
+    lat_trocada = pg.evaluate("window.__cutaiT.lat()")
+    pg.reload(); pg.wait_for_timeout(1500)
+    lat_depois = pg.evaluate("window.__cutaiT&&window.__cutaiT.lat()")
+    pg.context.close()
+    return {"dialogo_abriu": aberto, "cores_do_clarao": len(cores), "salvo_ms": salvo and salvo.get("ms"), "latencia_apos_salvar_s": round(lat_antes, 3),
+            "pede_novo_ajuste_ao_trocar_saida": precisa, "latencia_apos_troca_s": round(lat_trocada, 3),
+            "latencia_apos_recarregar_s": round(lat_depois, 3) if lat_depois is not None else None, "erros_console": relevantes(erros)[:4]}
+
+
+def cen_tempo_unico(b):
+    """Fase 3.1: depois de remover silêncios, régua = contador, clipes contíguos (sem vazios) e a faixa de vídeo sem buracos
+    no desenho real do canvas da timeline (mede pixels, não só números)."""
+    pg, erros = abrir(b, "a_bipe_flash.mp4", mock=palavras_bipe(), erros=[], qs="?teste=1")
+    pelo_assistente(pg); abas(pg, "Editar")
+    pg.click("#btr"); pg.wait_for_timeout(3000)
+    pg.get_by_role("button", name="Cortar", exact=False).last.click(); pg.wait_for_timeout(2500)
+    pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()"); pg.wait_for_timeout(500)
+    tl = pg.evaluate("window.__cutaiT.tl()")
+    cont = pg.evaluate("document.getElementById('tm').textContent")
+    ins = pg.evaluate("(()=>{const w=document.getElementById('tl').clientWidth;return w})()")
+    maior = 0; amostras = 0
+    for t_ in (0.0, 0.8, 1.6, 2.4, 3.2, 3.9):
+        pg.evaluate(f"(()=>{{const o=window.__cutaiT.op({t_});const v=document.getElementById('v');v.currentTime=o}})()"); pg.wait_for_timeout(350)
+        r = pg.evaluate("""(()=>{const c=document.getElementById('tl'),k=c.getContext('2d'),d=window.devicePixelRatio||1,w=c.width,y=Math.round(62*d);
+          const px=k.getImageData(0,y,w,1).data,x0=Math.round(60*d),x1=w-Math.round(60*d);let first=-1,last=-1;
+          for(let x=x0;x<x1;x++){if(px[x*4+3]>200){if(first<0)first=x;last=x}}
+          let run=0,mx=0;for(let x=first;x<=last&&first>=0;x++){if(px[x*4+3]<20){run++;mx=Math.max(mx,run)}else run=0}
+          return [mx/d,first>=0]})()""")
+        if r[1]: amostras += 1; maior = max(maior, r[0])
+    pg.screenshot(path=os.path.join(RAIZ, "tests", "saida", "tempo_unico.png"))
+    pg.context.close()
+    vaz = max([abs(tl["clips"][i + 1][0] - tl["clips"][i][1]) for i in range(len(tl["clips"]) - 1)] or [0])
+    return {"duracao_editada_s": round(tl["tot"], 2), "fim_da_regua_menos_contador_s": round(abs(tl["epEnd"] - tl["tot"]), 3),
+            "contador": cont, "clipes": len(tl["clips"]), "maior_vazio_entre_clipes_s": round(vaz, 3),
+            "maior_vazio_no_desenho_px": round(maior, 1), "amostras_com_clipe": amostras, "erros_console": relevantes(erros)[:4]}
+
+
+def _pix_cores(pg, canvas, y, x0=60, x1=None):
+    return pg.evaluate("""([id,y,x0,x1])=>{const c=document.getElementById(id),k=c.getContext('2d'),d=window.devicePixelRatio||1,w=c.width;
+      const a=Math.round(x0*d),b=x1?Math.round(x1*d):w-Math.round(10*d),px=k.getImageData(a,Math.round(y*d),b-a,1).data,s=new Set();let am=0;
+      for(let i=0;i<px.length;i+=4){if(px[i+3]<200)continue;s.add((px[i]>>4)+','+(px[i+1]>>4)+','+(px[i+2]>>4));if(px[i]>230&&px[i+1]>200&&px[i+2]<130)am++}
+      return [s.size,am]}""", [canvas, y, x0, x1])
+
+
+def cen_blocos_miniaturas(b, falha_miniatura=False):
+    """Fase 3.2/3.4: rótulos dos blocos de legenda sem fragmentos (só palavras inteiras), blocos neutros e amarelo só no
+    selecionado, miniaturas com imagem (e quadro de reserva quando o seek das miniaturas falha) e marcação dos cortes pendentes."""
+    real = os.path.join(MEDIA, "original_real.mp4"); video = "original_real.mp4" if os.path.exists(real) else "b_fala_pausas.mp4"
+    mock = palavras_fala()
+    js = None
+    if falha_miniatura:
+        js = """(()=>{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'currentTime');
+          Object.defineProperty(HTMLMediaElement.prototype,'currentTime',{get(){return d.get.call(this)},set(v){if(this.id!=='v'&&!this.__main&&this.muted&&this.preload==='auto'&&!this.loop&&!this.closest)return;d.set.call(this,v)},configurable:true})})()"""
+        js = """(()=>{const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'currentTime');
+          Object.defineProperty(HTMLMediaElement.prototype,'currentTime',{get(){return d.get.call(this)},set(v){if(this.id!=='v'&&!this.parentNode&&!this.loop)return;d.set.call(this,v)},configurable:true})})()"""
+    pg, erros = abrir(b, video, mock=mock if video == "b_fala_pausas.mp4" else mock, erros=[], qs="?teste=1", extra_js=js)
+    pelo_assistente(pg); pg.wait_for_timeout(1500 if not falha_miniatura else 9500)
+    pg.evaluate("window.__lb=[]")
+    for t_ in (0.6, 1.5, 2.6, 3.8, 5.0, 6.2):
+        pg.evaluate(f"document.getElementById('v').currentTime={t_}"); pg.wait_for_timeout(250)
+    lb = pg.evaluate("window.__cutaiT.lb()")
+    orfaos = 0
+    for cheio, desenhado, _on in lb:
+        if not desenhado or desenhado == cheio: continue
+        base = desenhado[:-1] if desenhado.endswith("…") else desenhado
+        if not (cheio.startswith(base) and (len(cheio) == len(base) or cheio[len(base)] == " ")): orfaos += 1
+    nsel = pg.evaluate("document.getElementById('app').className")
+    cores_sem, am_sem = _pix_cores(pg, "tk", 32)
+    box = pg.evaluate("(()=>{const r=document.getElementById('c').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
+    pg.evaluate("document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(400)
+    pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] * .70); pg.wait_for_timeout(500)
+    _, am_sel = _pix_cores(pg, "tk", 32)
+    pg.wait_for_timeout(4000 if not falha_miniatura else 0)
+    th = pg.evaluate("window.__cutaiT.th()")
+    cores_th, _ = _pix_cores(pg, "tl", 62)
+    pg.evaluate("document.getElementById('v').pause()")
+    pg.context.close()
+    return {"video": video, "rotulos_amostrados": len(lb), "rotulos_com_fragmento": orfaos, "pixels_amarelos_sem_selecao": am_sem,
+            "pixels_amarelos_com_selecao": am_sel, "miniaturas": th[0], "miniaturas_por_reserva": th[1],
+            "cores_distintas_na_faixa_de_video": cores_th, "erros_console": relevantes(erros)[:4]}
+
+
+def cen_ferramentas(b):
+    """Fase 3.6: cada ferramenta de clipe (dividir, apagar, girar, espelhar, velocidade) mantém o tempo coerente
+    (duração, régua = contador, sem vazios) e desfaz com UM único Desfazer; refazer reaplica."""
+    pg, erros = abrir(b, "a_bipe_flash.mp4", mock=palavras_bipe(), erros=[], qs="?teste=1")
+    ir_editor(pg, 3000)
+    st = lambda: pg.evaluate("window.__cutaiT.st()")
+    clk = lambda sel_: (pg.evaluate("(s)=>{const e=document.querySelector(s);if(e)e.click();return !!e}", sel_), pg.wait_for_timeout(350))[0]
+    seek = lambda x: (pg.evaluate(f"document.getElementById('v').currentTime={x}"), pg.wait_for_timeout(300))
+    pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()")
+    falhas, res = [], {}
+    def coerente(s_):
+        soma = sum((g["b"] - g["a"]) / (g.get("sp") or 1) + (g.get("hold") or 0) for g in s_["segs"])
+        return abs(soma - s_["tot"]) < .01 and abs(s_["ep"] - s_["tot"]) < .01
+    base = st(); res["inicio"] = {"trechos": len(base["segs"]), "duracao_s": round(base["tot"], 2)}
+    if not coerente(base): falhas.append("estado inicial incoerente")
+    # dividir
+    seek(3.0); clk("#tsp"); s1 = st()
+    ok = len(s1["segs"]) == 2 and abs(s1["tot"] - base["tot"]) < .02 and coerente(s1)
+    clk("#un"); s2 = st(); ok_u = s2["segs"] == base["segs"]
+    clk("#re"); s3 = st(); ok_r = len(s3["segs"]) == 2
+    res["dividir"] = {"ok": ok, "um_desfazer_restaura": ok_u, "refazer_reaplica": ok_r}
+    if not (ok and ok_u and ok_r): falhas.append("dividir")
+    # apagar o 2º trecho
+    pg.evaluate("window.__cutaiT.sel(1)"); a = st(); clk("#tdl"); s4 = st()
+    ok = len(s4["segs"]) == 1 and s4["tot"] < a["tot"] - 1 and coerente(s4)
+    clk("#un"); s5 = st(); ok_u = s5["segs"] == a["segs"]
+    res["apagar"] = {"ok": ok, "um_desfazer_restaura": ok_u}
+    if not (ok and ok_u): falhas.append("apagar")
+    # girar, espelhar, velocidade no 1º trecho
+    for nome, sels, campo in (("girar", ["#cx6"], "rot"), ("espelhar", ["#cx7"], "mir"), ("velocidade_2x", ['#cps [data-cv="2"]'], "sp")):
+        pg.evaluate("window.__cutaiT.sel(0)"); pg.wait_for_timeout(200); antes = st()
+        for s_ in sels: clk(s_)
+        dep = st(); mudou = dep["segs"][0].get(campo) != antes["segs"][0].get(campo)
+        coer = coerente(dep) and (campo != "sp" or dep["tot"] < antes["tot"] - .5)
+        clk("#un"); rest = st(); ok_u = rest["segs"] == antes["segs"]
+        res[nome] = {"mudou": mudou, "tempo_coerente": coer, "um_desfazer_restaura": ok_u}
+        if not (mudou and coer and ok_u): falhas.append(nome)
+    pg.context.close()
+    res["falhas"] = falhas; res["erros_console"] = relevantes(erros)[:4]
+    return res
+
+
+CEN = {"cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
+       "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console, "cortes_fala": cen_cortes_fala, "emenda_ios": lambda b: cen_emenda_ios(b, 1), "emenda_ios_sem_desbloqueio": lambda b: cen_emenda_ios(b, 2)}
 
 # Critérios de aceite: (cenário, caminho) → (operador, valor). Usados em --ci.
 def checar(res, lim):

@@ -15,3 +15,13 @@ Rodar localmente: `bash tests/media/gerar.sh && pip install -r tests/requirement
 
 ## Só em aparelho real
 HEVC/MOV no iPhone, Bluetooth, MediaRecorder no Safari, pinça, memória e 4K.
+
+## Cenários novos (fase de continuação)
+- `cortes_fala`: cortes só em silêncio real. Usa `tests/media/original_real.mp4` se existir (vídeo do usuário, não versionado); senão `b_fala_pausas.mp4`. A transcrição é simulada a partir do áudio, com tempos imprecisos de propósito. Referência de silêncio própria (percentil 95), porque o `silencedetect` do ffmpeg usa pico de amostra.
+- `emenda_ios` / `emenda_ios_sem_desbloqueio`: simulam a regra de autoplay do iOS (play/desmutar sem toque do usuário é recusado) com CPU 4x mais lenta. Simulação, não prova o aparelho real.
+- `legenda_caixa`: seleção pelo toque e tamanho/posição da caixa durante a reprodução.
+- Modo de teste: abrir com `?teste=1` registra `[cutai:emenda]` no console e expõe `window.__cutaiT`.
+- `latencia`: calibração manual de latência (Fase 2.3) — só o encanamento; a percepção em Bluetooth real se confirma no aparelho.
+- `tempo_unico`: régua = contador e clipes contíguos depois de remover silêncios (mede também os pixels do canvas da timeline).
+- `blocos_miniaturas` / `miniaturas_reserva`: rótulos dos blocos de legenda só com palavras inteiras, blocos neutros (amarelo só no selecionado), miniaturas com imagem e quadro de reserva quando o seek das miniaturas falha.
+- `ferramentas`: dividir, apagar, girar, espelhar e velocidade mantêm o tempo coerente e desfazem com um único Desfazer.
