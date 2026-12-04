@@ -1,0 +1,5 @@
+/* Fontes do CutAI.
+   Este arquivo é gerado por `node tools/baixar-fontes.mjs` (baixa woff2 latin e latin-ext e escreve os @font-face aqui).
+   Enquanto as fontes não forem baixadas, o app usa as fontes do Google (link no index.html) e, sem internet,
+   cai para fontes do sistema com métrica parecida. */
+:root{--fonte-fallback:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
