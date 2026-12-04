@@ -990,7 +990,80 @@ def cen_recuperacao(b):
     return {"projeto_salvo": salvo, "botao_visivel": r["visivel"], "texto": r["texto"], "diz_recuperamos": "Recuperamos" in (r["texto"] or ""), "erros_de_pagina": erros}
 
 
-CEN = {"cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
+def cen_legenda_cor_dinamica(b):
+    """Fase D (regressão): no modo dinâmico, trocar a cor do Texto e do Destaque tem de mudar os pixels da prévia."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg)
+    pg.evaluate("document.getElementById('v').pause();document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(800)
+    pg.evaluate("window.__cutaiT.dyn('essi')"); pg.wait_for_timeout(500)
+    cont = "(()=>{const c=document.getElementById('c'),x=c.getContext('2d'),d=x.getImageData(0,0,c.width,c.height).data;let ci=0,am=0;for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],b=d[i+2];if(b>200&&g>200&&r<140)ci++;if(r>230&&g>190&&b<110)am++}return {ciano:ci,amarelo:am}})()"
+    antes = pg.evaluate(cont)
+    pg.evaluate("window.__cutaiT.col('ac','#35d0ff');window.__cutaiT.col('tc','#7ee8ff')"); pg.wait_for_timeout(500)
+    depois = pg.evaluate(cont)
+    pg.evaluate("window.__cutaiT.col('ac','#ffe14a');window.__cutaiT.col('tc','#ffffff')"); pg.wait_for_timeout(500)
+    volta = pg.evaluate(cont)
+    return {"antes": antes, "depois": depois, "volta": volta, "mudou": depois["ciano"] > antes["ciano"] + 200, "amarelo_apos_trocar_de_volta": volta["amarelo"] > 200, "erros": erros}
+
+def cen_app_unico(b):
+    """Fase 0 (parcial): do editor, 'Assistente' reabre o assistente; voltar ao editor preserva o estado (hash do JSON)."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg)
+    pg.wait_for_timeout(1500)
+    est = "JSON.stringify(window.__cutaiT.st())"
+    antes = pg.evaluate(est)
+    ed_visivel = pg.evaluate("!document.getElementById('wz').hidden")
+    diag = pg.evaluate("(()=>{const e=document.getElementById('asb'),r=e.getBoundingClientRect(),p=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return [r.x,r.y,r.width,r.height,p&&(p.id||p.className||p.tagName),getComputedStyle(e).display]})()")
+    if diag[2] < 10: return {"diag": diag}
+    pg.click("#asb", timeout=5000); pg.wait_for_timeout(800)
+    wz_aberto = pg.evaluate("!document.getElementById('wz').hidden")
+    rota = pg.evaluate("location.hash")
+    durante = pg.evaluate(est)
+    pg.go_back(); pg.wait_for_timeout(800)
+    voltou = pg.evaluate("document.getElementById('wz').hidden")
+    depois = pg.evaluate(est)
+    return {"assistente_aberto": wz_aberto, "rota": rota, "estado_igual_durante": antes == durante, "voltou_ao_editor": voltou, "estado_igual_depois": antes == depois, "wz_visivel_antes": ed_visivel, "erros": [e for e in erros if "fonts" not in str(e) and "blob" not in str(e) and "ERR_NAME" not in str(e)]}
+
+def cen_rota_projetos(b):
+    """Fase 0: #/projetos existe; Voltar do navegador fecha a lista; F5 em #/projetos reabre a lista."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg); pg.wait_for_timeout(1000)
+    ed = pg.evaluate("location.hash")
+    pg.click("#hm"); pg.wait_for_timeout(600)
+    r1 = pg.evaluate("[location.hash, !document.getElementById('db').hidden]")
+    pg.go_back(); pg.wait_for_timeout(600)
+    r2 = pg.evaluate("[location.hash, document.getElementById('db').hidden]")
+    pg.evaluate("history.pushState(null,'','#/projetos')"); pg.reload(); pg.wait_for_timeout(2500)
+    r3 = pg.evaluate("[location.hash, !document.getElementById('db').hidden]")
+    return {"rota_editor": ed, "abre_projetos": r1, "voltar_fecha": r2, "f5_restaura": r3}
+
+def cen_nav_e_reprocessar(b):
+    """Fase 0: navegação inferior em Projetos (4 alvos >=44px), chip de etapa e aviso Manter/Reaplicar."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg); pg.wait_for_timeout(1000)
+    est = "JSON.stringify(window.__cutaiT.st().segs)"
+    pg.click("#hm"); pg.wait_for_timeout(500)
+    nav = pg.evaluate("[...document.querySelectorAll('#bn button')].map(e=>[e.textContent,Math.round(e.getBoundingClientRect().height),Math.round(e.getBoundingClientRect().width)])")
+    visivel = pg.evaluate("(()=>{const r=document.getElementById('bn').getBoundingClientRect();return Math.round(r.bottom)==innerHeight})()")
+    pg.click("#bna"); pg.wait_for_timeout(700)
+    wz = pg.evaluate("[!document.getElementById('wz').hidden, document.getElementById('db').hidden, location.hash]")
+    r = {"nav": nav, "colada_no_rodape": visivel, "assistente_via_nav": wz}
+    original = pg.evaluate(est)
+    pg.evaluate("window.CutAIWz.abrir(3)"); pg.wait_for_timeout(500)
+    pg.evaluate("window.__cutaiT.mut()"); editado = pg.evaluate(est)
+    sem_aviso = pg.evaluate("!document.getElementById('rpd').open")
+    pg.click("#wzgo"); pg.wait_for_timeout(500)
+    r["aviso_aberto"] = pg.evaluate("document.getElementById('rpd').open")
+    pg.click("#rpk"); pg.wait_for_timeout(600)
+    r["manter"] = {"estado_preservado": pg.evaluate(est) == editado, "voltou_ao_editor": pg.evaluate("document.getElementById('wz').hidden")}
+    pg.evaluate("window.CutAIWz.abrir(3)"); pg.wait_for_timeout(500); pg.click("#wzgo"); pg.wait_for_timeout(400); pg.click("#rpr"); pg.wait_for_timeout(1500)
+    pg.wait_for_timeout(9000)
+    depois = pg.evaluate(est)
+    r["reaplicar_refez_cortes"] = depois == original
+
+    r["erros"] = [e for e in erros if "fonts" not in str(e) and "blob" not in str(e) and "ERR_NAME" not in str(e)]
+    return r
+
+CEN = {"nav_e_reprocessar": cen_nav_e_reprocessar, "rota_projetos": cen_rota_projetos, "app_unico": cen_app_unico, "legenda_cor_dinamica": cen_legenda_cor_dinamica, "cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
        "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console, "cortes_fala": cen_cortes_fala, "emenda_ios": lambda b: cen_emenda_ios(b, 1), "emenda_ios_sem_desbloqueio": lambda b: cen_emenda_ios(b, 2)}
 
 # Critérios de aceite: (cenário, caminho) → (operador, valor). Usados em --ci.
