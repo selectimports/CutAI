@@ -703,7 +703,294 @@ def cen_ferramentas(b):
     return res
 
 
-CEN = {"cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
+def cen_coluna_ferramentas(b):
+    """Fase 3.5: coluna de ferramentas com botões reais (DOM): nome acessível, alvo >= 44 px, rótulo >= 12 px, amarelo só no estado ativo."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    ir_editor(pg, 3000)
+    pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()")
+    info = pg.evaluate("""[...document.querySelectorAll('#tcol .tcb,#tcol2 .tcb')].map(b=>{const r=b.getBoundingClientRect(),s=b.querySelector('span'),cs=getComputedStyle(s);
+      return {nome:b.getAttribute('aria-label'),rotulo:s.textContent,w:Math.round(r.width),h:Math.round(r.height),fonte:parseFloat(cs.fontSize),visivel:r.width>0&&r.height>0,cor:getComputedStyle(b).color}})""")
+    pg.screenshot(path=os.path.join(RAIZ, "tests", "saida", "coluna.png"))
+    antes = pg.evaluate("document.querySelector('#tcol [data-k=mute]').getAttribute('aria-pressed')")
+    pg.click("#tcol [data-k=mute]"); pg.wait_for_timeout(300)
+    depois = pg.evaluate("document.querySelector('#tcol [data-k=mute]').getAttribute('aria-pressed')")
+    cor_ativo = pg.evaluate("getComputedStyle(document.querySelector('#tcol [data-k=mute]')).color")
+    pg.click("#tcol [data-k=mute]"); pg.wait_for_timeout(300)
+    volta = pg.evaluate("document.querySelector('#tcol [data-k=mute]').getAttribute('aria-pressed')")
+    pg.keyboard.press("Tab")
+    pg.context.close()
+    return {"botoes": len(info), "todos_visiveis": all(i["visivel"] for i in info), "menor_largura_px": min([i["w"] for i in info] or [0]),
+            "menor_altura_px": min([i["h"] for i in info] or [0]), "menor_fonte_px": min([i["fonte"] for i in info] or [0]),
+            "sem_nome_acessivel": sum(1 for i in info if not i["nome"]), "rotulos": [i["rotulo"] for i in info],
+            "mudo_alterna": [antes, depois, volta], "cor_inativo": info[0]["cor"] if info else None, "cor_ativo": cor_ativo, "erros_console": relevantes(erros)[:4]}
+
+
+def cen_legendas_ferramentas(b):
+    """Fase 3.6: dividir, juntar, duplicar e apagar legenda; cada um desfaz com UM Desfazer e não mexe nos tempos das outras palavras.
+    Também: 50 passos de Desfazer seguidos voltam ao estado certo."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg)
+    st = lambda: pg.evaluate("window.__cutaiT.st()")
+    clk = lambda sel_: (pg.evaluate("(s)=>{const e=document.querySelector(s);if(e&&!e.disabled)e.click();return !!e}", sel_), pg.wait_for_timeout(350))[0]
+    box = pg.evaluate("(()=>{const r=document.getElementById('c').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
+    def selecionar(tm):
+        pg.evaluate(f"document.getElementById('v').currentTime={tm}"); pg.wait_for_timeout(500)
+        pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] * .70); pg.wait_for_timeout(500)
+    res, falhas = {}, []
+    base = st(); res["inicio"] = {"blocos": base["blocks"], "palavras": base["words"]}
+    # dividir (cursor dentro do bloco, depois da 1ª palavra)
+    selecionar(0.82); clk("#cc1"); s1 = st()
+    if s1["hi"] != base["hi"]: clk("#un")
+    s2 = st()
+    ok = s1["blocks"] == base["blocks"] + 1 and s1["wsig"] == base["wsig"]; ok_u = s2["blocks"] == base["blocks"] and s2["wsig"] == base["wsig"]
+    res["dividir"] = {"ok": ok, "um_desfazer_restaura": ok_u, "blocos": [base["blocks"], s1["blocks"]], "wsig_igual": s1["wsig"] == base["wsig"], "hi": [base["hi"], s1["hi"]]}; (ok and ok_u) or falhas.append("dividir")
+    # juntar (bloco selecionado com o seguinte)
+    selecionar(0.95); h_ = st()["hi"]; clk("#cc2"); s3 = st()
+    if s3["hi"] != h_: clk("#un")
+    s4 = st()
+    ok = s3["blocks"] == base["blocks"] - 1 and s3["wsig"] == base["wsig"]; ok_u = s4["blocks"] == base["blocks"]
+    res["juntar"] = {"ok": ok, "um_desfazer_restaura": ok_u}; (ok and ok_u) or falhas.append("juntar")
+    # duplicar (precisa de espaço depois; no vídeo de fala as pausas deixam espaço entre alguns blocos)
+    antes = st(); dup_ok = False
+    for tm in (3.5, 8.8, 13.9, 0.95):
+        selecionar(tm); clk("#cc3"); s5 = st(); dup_ok = s5["words"] > antes["words"]
+        if s5["hi"] != antes["hi"]: clk("#un")
+        if dup_ok: break
+    s6 = st()
+    res["duplicar"] = {"ok": dup_ok or "sem_espaco", "um_desfazer_restaura": s6["wsig"] == antes["wsig"] and s6["blocks"] == antes["blocks"]}
+    (res["duplicar"]["um_desfazer_restaura"]) or falhas.append("duplicar")
+    # apagar legenda
+    selecionar(0.95); clk("#cc5"); s7 = st()
+    if s7["hi"] != antes["hi"]: clk("#un")
+    s8 = st()
+    ok = s7["words"] < antes["words"]; ok_u = s8["wsig"] == antes["wsig"]
+    res["apagar_legenda"] = {"ok": ok, "um_desfazer_restaura": ok_u}; (ok and ok_u) or falhas.append("apagar_legenda")
+    # com "Todas" ativo, dividir/juntar/duplicar ficam desabilitados
+    selecionar(0.95); clk("#cc6"); pg.wait_for_timeout(400)
+    dis = pg.evaluate("['cc1','cc2','cc3'].map(i=>document.getElementById(i).disabled)")
+    res["todas_desabilita"] = dis; all(dis) or falhas.append("todas_desabilita")
+    clk("#cc6")
+    # 50 passos de desfazer
+    pg.evaluate("window.__cutaiT.sel(0)"); pg.wait_for_timeout(200)
+    marcos = []
+    for i in range(55):
+        clk("#cx7"); marcos.append(st()["segs"][0].get("mir"))
+    h0 = st()
+    for _ in range(50): pg.evaluate("document.getElementById('un').click()")
+    pg.wait_for_timeout(500); h1 = st()
+    res["desfazer_50"] = {"historico": h0["hl"], "posicao_apos_50": h1["hi"], "voltou_ao_estado_do_passo_5": h1["segs"][0].get("mir") == marcos[4]}
+    res["desfazer_50"]["voltou_ao_estado_do_passo_5"] or falhas.append("desfazer_50")
+    pg.context.close()
+    res["falhas"] = falhas; res["erros_console"] = relevantes(erros)[:4]
+    return res
+
+
+def cen_guias(b):
+    """Fase 4.3: arrastar a legenda encaixa no centro até 6 px (e só até 6 px), vibra no encaixe, mostra a guia só durante o arraste
+    e a esconde ao soltar. Mede o erro do centro da caixa em relação ao centro da prévia, em pixels."""
+    js = "window.__vib=0;navigator.vibrate=function(){window.__vib++;return true}"
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1", extra_js=js)
+    pelo_assistente(pg)
+    box = pg.evaluate("(()=>{const r=document.getElementById('c').getBoundingClientRect();return [r.x,r.y,r.width,r.height]})()")
+    pg.evaluate("document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(500)
+    pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] * .70); pg.wait_for_timeout(600)
+    pg.evaluate("window.__cutaiT.set(50,70,12)"); pg.wait_for_timeout(500)  # fonte menor: a caixa cabe na prévia e pode andar
+    cen_prev = box[0] + box[2] / 2
+    rd = lambda: pg.evaluate("(()=>{const r=document.getElementById('sbx').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height]})()")
+    res = {"casos": []}
+    for off in (0, 3, 4, 8, 12):
+        # leva a caixa para longe do centro, solta, e então arrasta até a posição-alvo
+        pg.evaluate("window.__cutaiT.set(59,70,null)"); pg.wait_for_timeout(300)  # afasta a âncora ~20 px do centro
+        c1 = rd(); pg.evaluate("window.__vib=0")
+        alvo = cen_prev + off; pg.mouse.move(c1[0], c1[1]); pg.mouse.down()
+        pg.mouse.move(c1[0] + (alvo - c1[0]) * .6, c1[1], steps=5); pg.mouse.move(alvo, c1[1], steps=4); pg.wait_for_timeout(150)
+        guia_on = pg.evaluate("(()=>{const g=document.getElementById('gd');return !!g&&g.classList.contains('on')&&getComputedStyle(g.querySelector('.gv')).display!=='none'})()")
+        c2 = rd(); vib = pg.evaluate("window.__vib")
+        pg.mouse.up(); pg.wait_for_timeout(350)
+        guia_off = pg.evaluate("(()=>{const g=document.getElementById('gd');return !g||!g.classList.contains('on')})()")
+        res["casos"].append({"deslocamento_px": off, "erro_do_centro_px": round(abs(c2[0] - cen_prev), 2), "guia_visivel_no_arraste": guia_on, "vibrou": vib, "guia_some_ao_soltar": guia_off})
+    enc = [c for c in res["casos"] if c["deslocamento_px"] <= 4]; nao = [c for c in res["casos"] if c["deslocamento_px"] >= 8]
+    res["maior_erro_quando_deve_encaixar_px"] = max(c["erro_do_centro_px"] for c in enc)
+    res["menor_erro_quando_nao_deve_encaixar_px"] = min(c["erro_do_centro_px"] for c in nao)
+    res["guia_aparece_em_todos_os_encaixes"] = all(c["guia_visivel_no_arraste"] for c in enc)
+    res["guia_some_sempre"] = all(c["guia_some_ao_soltar"] for c in res["casos"])
+    res["vibra_ao_encaixar"] = all(c["vibrou"] >= 1 for c in enc)
+    pg.context.close(); res["erros_console"] = relevantes(erros)[:4]
+    return res
+
+
+def cen_erros_transcricao(b):
+    """Fase 4.5: cada falha da transcrição (sem internet, serviço fora, sem chave, áudio grande) mostra uma frase clara em português,
+    sem jargão técnico, oferece 'Tentar de novo' e deixa o app utilizável."""
+    casos = {"sem_internet": ("abort", None), "servico_fora_500": (500, {"error": "x"}), "sem_chave_401": (401, {"error": "sem_chave"}), "audio_grande_413": (413, {"error": "grande"})}
+    esperado = {"sem_internet": "sem conexão", "servico_fora_500": "instável", "sem_chave_401": "indisponível", "audio_grande_413": "grande demais"}
+    jargao = ["secret", "GROQ", "Cloudflare", "Workers", "repositório", "api/transcribe", "o serviço respondeu"]
+    res = {"casos": {}}
+    for nome, (modo, corpo) in casos.items():
+        pg, erros = abrir(b, "b_fala_pausas.mp4", erros=[])
+        ir_editor(pg, 3000); abas(pg, "Legendas")
+        def fabrica(modo, corpo):
+            def rota(route, request=None):
+                if modo == "abort": return route.abort()
+                route.fulfill(status=modo, content_type="application/json", body=json.dumps(corpo))
+            return rota
+        pg.route("**/api/transcribe*", fabrica(modo, corpo))
+        pg.evaluate("document.getElementById('gen').click()"); pg.wait_for_timeout(9000)
+        msg = pg.evaluate("document.getElementById('gm').textContent")
+        retry = pg.evaluate("(()=>{const e=document.getElementById('gre');return !!e&&!e.hidden})()")
+        reabilitado = pg.evaluate("!document.getElementById('gen').disabled")
+        res["casos"][nome] = {"mensagem": msg, "tem_tentar_de_novo": retry, "botao_liberado": reabilitado,
+                              "mensagem_esperada": esperado[nome] in msg.lower(), "tem_jargao": any(j.lower() in msg.lower() for j in jargao)}
+        pg.context.close()
+    cs = res["casos"].values()
+    res["todas_claras"] = all(c["mensagem_esperada"] for c in cs); res["nenhum_jargao"] = not any(c["tem_jargao"] for c in cs)
+    res["todas_com_retry"] = all(c["tem_tentar_de_novo"] and c["botao_liberado"] for c in cs)
+    return res
+
+
+def cen_exportacao(b):
+    """Fase 7.1: exporta de verdade (vídeo já cortado), com Wake Lock, e testa ir ao segundo plano no meio (pausa e retoma).
+    Confere com ffprobe: duração = a editada, tem áudio e vídeo. Não prova iPhone/Safari."""
+    import subprocess, tempfile
+    js = "window.__wlq=0;if(navigator.wakeLock){const o=navigator.wakeLock.request.bind(navigator.wakeLock);navigator.wakeLock.request=function(t){window.__wlq++;return o(t).catch(()=>({release(){}}))}}else{navigator.wakeLock={request(){window.__wlq++;return Promise.resolve({release(){}})}}}"
+    pg, erros = abrir(b, "a_bipe_flash.mp4", mock=palavras_bipe(), erros=[], qs="?teste=1", extra_js=js)
+    pelo_assistente(pg); abas(pg, "Editar")
+    pg.click("#btr"); pg.wait_for_timeout(3000)
+    pg.get_by_role("button", name="Cortar", exact=False).last.click(); pg.wait_for_timeout(2500)
+    pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()")
+    tot = pg.evaluate("window.__cutaiT.st().tot")
+    pg.evaluate("document.getElementById('ex').click()"); pg.wait_for_timeout(600)
+    estados = []
+    with pg.expect_download(timeout=90000) as dl:
+        pg.evaluate("document.getElementById('xgo').click()"); pg.wait_for_timeout(1500)
+        estados.append(pg.evaluate("window.__cutaiT.ex()"))
+        pg.evaluate("Object.defineProperty(document,'hidden',{get:()=>true,configurable:true});document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(500)
+        estados.append(pg.evaluate("window.__cutaiT.ex()")); pg.wait_for_timeout(1500)
+        pg.evaluate("Object.defineProperty(document,'hidden',{get:()=>false,configurable:true});document.dispatchEvent(new Event('visibilitychange'))"); pg.wait_for_timeout(500)
+        estados.append(pg.evaluate("window.__cutaiT.ex()"))
+    arq = os.path.join(tempfile.gettempdir(), "cutai_export" + os.path.splitext(dl.value.suggested_filename)[1]); dl.value.save_as(arq)
+    pg.wait_for_timeout(500)
+    wl = pg.evaluate("[window.__wlq||0,window.__wl||0,window.__wlr||0]")
+    pr = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", arq], capture_output=True, text=True)
+    info = json.loads(pr.stdout or "{}"); dur = float(info.get("format", {}).get("duration", 0) or 0); tipos = [s_["codec_type"] for s_ in info.get("streams", [])]
+    pg.context.close()
+    return {"duracao_editada_s": round(tot, 2), "duracao_exportada_s": round(dur, 2), "diferenca_s": round(abs(dur - tot), 2), "tem_video": "video" in tipos, "tem_audio": "audio" in tipos,
+            "estados_do_gravador": estados, "wake_lock_pedidos": wl[0], "wake_lock_liberado": wl[2] >= 1, "arquivo": os.path.basename(arq), "erros_console": relevantes(erros)[:4]}
+
+
+def cen_offline(b):
+    """Fase 7.4: depois da primeira visita, o app abre sem internet (service worker) com o visual completo e sem erro no console."""
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    pg = ctx.new_page(); erros = []
+    pg.on("pageerror", lambda e: erros.append(("pageerror", str(e))))
+    pg.goto(URL); pg.wait_for_timeout(1500)
+    pronto = pg.evaluate("navigator.serviceWorker?navigator.serviceWorker.ready.then(()=>true).catch(()=>false):false")
+    pg.reload(); pg.wait_for_timeout(1500)
+    controlado = pg.evaluate("!!navigator.serviceWorker.controller")
+    ctx.set_offline(True)
+    pg.reload(); pg.wait_for_timeout(2500)
+    abriu = pg.evaluate("!!document.getElementById('fi')&&document.body.innerText.length>20")
+    cor = pg.evaluate("getComputedStyle(document.body).backgroundColor")
+    css_ok = pg.evaluate("[...document.styleSheets].some(s=>{try{return s.cssRules.length>50}catch(e){return false}})")
+    titulo = pg.title()
+    ctx.close()
+    return {"service_worker_pronto": pronto, "pagina_controlada": controlado, "abre_offline": abriu, "css_aplicado": css_ok, "fundo": cor, "titulo": titulo, "erros_de_pagina": [e for e in erros if e[0] == "pageerror"]}
+
+
+CONTRASTE_JS = r"""
+(()=>{
+ const pr=c=>{const m=c.match(/rgba?\(([^)]+)\)/);if(!m)return null;const p=m[1].split(',').map(x=>parseFloat(x));return [p[0],p[1],p[2],p.length>3?p[3]:1]};
+ const lum=([r,g,b])=>{const f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(r)+.7152*f(g)+.0722*f(b)};
+ const over=(fg,bg)=>[fg[0]*fg[3]+bg[0]*(1-fg[3]),fg[1]*fg[3]+bg[1]*(1-fg[3]),fg[2]*fg[3]+bg[2]*(1-fg[3]),1];
+ const fundo=el=>{let pilha=[];for(let e=el;e;e=e.parentElement){const c=pr(getComputedStyle(e).backgroundColor);if(c&&c[3]>0){pilha.push(c);if(c[3]>=.99)break}}
+   let base=[14,14,16,1];for(let i=pilha.length-1;i>=0;i--)base=over(pilha[i],base);return base};
+ const falhas=[],vistos=new Set();let total=0;
+ for(const el of document.body.querySelectorAll('*')){
+   if(!el.childNodes.length)continue;
+   const tem=[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim().length>1);if(!tem)continue;
+   if(el.closest(':disabled'))continue;const r=el.getBoundingClientRect();if(r.width<4||r.height<4)continue;
+   const cs=getComputedStyle(el);if(cs.visibility==='hidden'||cs.display==='none'||parseFloat(cs.opacity)<.05)continue;
+   let oc=false;for(let e=el;e;e=e.parentElement){const s=getComputedStyle(e);if(s.display==='none'||s.visibility==='hidden'||e.hidden){oc=true;break}}if(oc)continue;
+   if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)continue;
+   const bg=fundo(el),fg0=pr(cs.color);if(!fg0)continue;const fg=over([fg0[0],fg0[1],fg0[2],fg0[3]*(parseFloat(cs.opacity)||1)],bg);
+   const L1=lum(fg),L2=lum(bg),ratio=(Math.max(L1,L2)+.05)/(Math.min(L1,L2)+.05);total++;
+   const grande=parseFloat(cs.fontSize)>=24||(parseFloat(cs.fontSize)>=18.66&&parseInt(cs.fontWeight)>=700);
+   if(ratio<(grande?3:4.5)){const k=(el.id||el.className||el.tagName)+'|'+el.textContent.trim().slice(0,24);if(vistos.has(k))continue;vistos.add(k);falhas.push({el:(el.id?'#'+el.id:el.tagName.toLowerCase()+(typeof el.className==='string'&&el.className?'.'+el.className.split(' ')[0]:'')),texto:el.textContent.trim().slice(0,28),razao:Math.round(ratio*100)/100,fonte:cs.fontSize})}
+ }
+ falhas.sort((a,b)=>a.razao-b.razao);return {total,falhas};
+})()
+"""
+
+
+def cen_contraste(b):
+    """Fase 5.6: contraste WCAG AA (4,5:1 texto normal, 3:1 grande) medido por script em home, editor, folha Legendas e menu Mais."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[])
+    res = {"estados": {}}
+    ir_editor(pg, 3000); pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()")
+    res["estados"]["editor"] = pg.evaluate(CONTRASTE_JS)
+    abas(pg, "Legendas"); pg.wait_for_timeout(600); res["estados"]["folha_legendas"] = pg.evaluate(CONTRASTE_JS)
+    pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()"); pg.wait_for_timeout(500); abas(pg, "Mais"); pg.wait_for_timeout(600); res["estados"]["menu_mais"] = pg.evaluate(CONTRASTE_JS)
+    pg.context.close()
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2); p2 = ctx.new_page(); p2.goto(URL); p2.wait_for_timeout(1500)
+    res["estados"]["inicio"] = p2.evaluate(CONTRASTE_JS); ctx.close()
+    res["total_de_falhas"] = sum(len(v["falhas"]) for v in res["estados"].values())
+    res["menor_razao"] = min([f["razao"] for v in res["estados"].values() for f in v["falhas"]] or [21])
+    return res
+
+
+def cen_folhas(b):
+    """Fase 5.1/5.2: folha <= 40% da altura, botão de fechar com texto 'Concluir', abas da folha Legendas com sinal de rolagem
+    (degradê) e todas alcançáveis rolando."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[])
+    ir_editor(pg, 3000); pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()"); abas(pg, "Legendas"); pg.wait_for_timeout(900)
+    r = pg.evaluate("""(()=>{const pn=document.getElementById('pn').getBoundingClientRect(),c=document.getElementById('csub'),x=document.getElementById('shx'),
+      bs=[...c.querySelectorAll('button')],ini=c.classList.contains('ini'),mask=getComputedStyle(c).maskImage||getComputedStyle(c).webkitMaskImage;
+      const cortadas0=bs.filter(b=>{const q=b.getBoundingClientRect(),w=c.getBoundingClientRect();return q.right>w.right+1}).length;
+      c.scrollLeft=c.scrollWidth;return new Promise(res=>setTimeout(()=>{const w=c.getBoundingClientRect();
+        res({folha_pct_altura:Math.round(pn.height/innerHeight*100),texto_fechar:x.textContent.trim(),abas:bs.length,rolavel:c.scrollWidth>c.clientWidth+2,degrade_no_inicio:!ini&&mask!=='none',
+        abas_fora_antes_de_rolar:cortadas0,abas_cortadas_ao_fim:bs.filter(b=>{const q=b.getBoundingClientRect();return q.right>w.right+1||q.left<w.left-1&&c.scrollLeft===0}).length,degrade_some_no_fim:c.classList.contains('ini')})},400))})()""")
+    pg.context.close(); r["erros_console"] = relevantes(erros)[:3]
+    return r
+
+
+def cen_assistente_etapas(b):
+    """Fase 6: barra de etapas com nome visível em todas as abas a 390 px, só uma etapa atual (aria-current), nenhum aria-pressed solto;
+    tela de Resultado com o vídeo final (duração editada), 'cortou 0' dito com clareza e ações fixas na base."""
+    pg, erros = abrir(b, "a_bipe_flash.mp4", mock=palavras_bipe(), erros=[])
+    pg.wait_for_timeout(3500)
+    pg.get_by_role("button", name="Continuar", exact=True).first.click(); pg.wait_for_timeout(3500)
+    pg.evaluate("document.getElementById('wzx1')&&document.getElementById('wzx1').click()"); pg.wait_for_timeout(400)
+    pg.locator("button:visible", has_text="Processar").last.click(); pg.wait_for_timeout(12000)
+    pg.get_by_role("button", name="Continuar", exact=True).first.click(); pg.wait_for_timeout(4000)
+    r = pg.evaluate("""(()=>{const nav=document.getElementById('wzs'),nr=nav.getBoundingClientRect(),bs=[...nav.querySelectorAll('.wzst')];
+      const ex=document.getElementById('wzex').getBoundingClientRect(),ed=document.getElementById('wzed').getBoundingClientRect(),vt=document.getElementById('wzv').getBoundingClientRect();
+      return {etapas:bs.length,nomes:bs.map(b=>b.querySelector('em').textContent),cortadas:bs.filter(b=>{const q=b.getBoundingClientRect();return q.right>nr.right+1||q.left<nr.left-1||b.querySelector('em').scrollWidth>b.querySelector('em').clientWidth+1}).length,
+       com_aria_pressed:bs.filter(b=>b.hasAttribute('aria-pressed')).length,atuais:bs.filter(b=>b.getAttribute('aria-current')==='step').length,
+       menor_fonte_px:Math.min(...bs.map(b=>parseFloat(getComputedStyle(b.querySelector('em')).fontSize))),
+       texto:document.getElementById('wz').innerText,acoes_acima_do_voltar:ex.bottom<=vt.top+1&&ed.bottom<=vt.top+1,distancia_acoes_ao_voltar_px:Math.round(vt.top-Math.max(ex.bottom,ed.bottom))}})()""")
+    pg.screenshot(path=os.path.join(RAIZ, "tests", "saida", "assistente_resultado.png"))
+    pg.context.close(); r["erros_console"] = relevantes(erros)[:3]
+    r["mostra_duracao_final"] = "FINAL" in r["texto"].upper(); del r["texto"]
+    return r
+
+
+def cen_recuperacao(b):
+    """Fase 7.3: se a sessão anterior não fechou direito (aba morta pelo sistema), o início oferece 'Recuperamos seu projeto'."""
+    ctx = b.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True, device_scale_factor=2)
+    pg = ctx.new_page(); erros = []
+    pg.on("pageerror", lambda e: erros.append(str(e)))
+    pg.goto(URL); pg.wait_for_timeout(800)
+    pg.set_input_files("#fi", os.path.join(MEDIA, "b_fala_pausas.mp4")); pg.wait_for_timeout(3500)
+    pg.evaluate("document.getElementById('wzcl')&&document.getElementById('wzcl').click()"); pg.wait_for_timeout(500)
+    salvo = pg.evaluate("!!localStorage.getItem('cutai5')")
+    pg.evaluate("localStorage.setItem('cutai.sessao','1')")      # a sessão 'morre' sem pagehide
+    p2 = ctx.new_page(); p2.on("pageerror", lambda e: erros.append(str(e))); p2.goto(URL); p2.wait_for_timeout(2500)
+    r = p2.evaluate("(()=>{const b=document.getElementById('rsm');return {visivel:!!b&&!b.hidden,texto:b?b.textContent.trim():null}})()")
+    ctx.close()
+    return {"projeto_salvo": salvo, "botao_visivel": r["visivel"], "texto": r["texto"], "diz_recuperamos": "Recuperamos" in (r["texto"] or ""), "erros_de_pagina": erros}
+
+
+CEN = {"cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
        "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console, "cortes_fala": cen_cortes_fala, "emenda_ios": lambda b: cen_emenda_ios(b, 1), "emenda_ios_sem_desbloqueio": lambda b: cen_emenda_ios(b, 2)}
 
 # Critérios de aceite: (cenário, caminho) → (operador, valor). Usados em --ci.

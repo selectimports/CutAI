@@ -25,3 +25,4 @@ HEVC/MOV no iPhone, Bluetooth, MediaRecorder no Safari, pinça, memória e 4K.
 - `tempo_unico`: régua = contador e clipes contíguos depois de remover silêncios (mede também os pixels do canvas da timeline).
 - `blocos_miniaturas` / `miniaturas_reserva`: rótulos dos blocos de legenda só com palavras inteiras, blocos neutros (amarelo só no selecionado), miniaturas com imagem e quadro de reserva quando o seek das miniaturas falha.
 - `ferramentas`: dividir, apagar, girar, espelhar e velocidade mantêm o tempo coerente e desfazem com um único Desfazer.
+- `guias`, `erros_transcricao`, `exportacao` (exporta de verdade e confere com ffprobe), `offline` (service worker), `contraste` (WCAG AA por script), `folhas`, `assistente_etapas`, `recuperacao`, `coluna_ferramentas`, `legendas_ferramentas`.
