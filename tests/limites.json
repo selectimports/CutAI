@@ -390,5 +390,85 @@
  "erros_transcricao.todas_com_retry": [
   "==",
   true
+ ],
+ "cores_fonte.ruido_zero": [
+  "==",
+  true
+ ],
+ "cores_fonte.n_sem_efeito": [
+  "==",
+  0
+ ],
+ "cores_fonte.per_oculto_no_dinamico": [
+  "==",
+  true
+ ],
+ "legenda_cor_dinamica.mudou": [
+  "==",
+  true
+ ],
+ "legenda_cor_dinamica.amarelo_apos_trocar_de_volta": [
+  "==",
+  true
+ ],
+ "app_unico.assistente_aberto": [
+  "==",
+  true
+ ],
+ "app_unico.estado_igual_durante": [
+  "==",
+  true
+ ],
+ "app_unico.voltou_ao_editor": [
+  "==",
+  true
+ ],
+ "app_unico.estado_igual_depois": [
+  "==",
+  true
+ ],
+ "rota_projetos.ok": [
+  "==",
+  true
+ ],
+ "nav_e_reprocessar.nav_ok": [
+  "==",
+  true
+ ],
+ "nav_e_reprocessar.colada_no_rodape": [
+  "==",
+  true
+ ],
+ "nav_e_reprocessar.aviso_aberto": [
+  "==",
+  true
+ ],
+ "nav_e_reprocessar.manter.estado_preservado": [
+  "==",
+  true
+ ],
+ "nav_e_reprocessar.manter.voltou_ao_editor": [
+  "==",
+  true
+ ],
+ "nav_e_reprocessar.reaplicar_refez_cortes": [
+  "==",
+  true
+ ],
+ "aviso_legenda.aviso_antes_de_editar": [
+  "==",
+  false
+ ],
+ "aviso_legenda.aviso_apos_editar_texto": [
+  "==",
+  true
+ ],
+ "aviso_legenda.chg_removido": [
+  "==",
+  true
+ ],
+ "aviso_legenda.trocar_video_abre_seletor": [
+  "==",
+  true
  ]
 }

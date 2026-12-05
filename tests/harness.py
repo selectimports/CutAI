@@ -1034,7 +1034,7 @@ def cen_rota_projetos(b):
     r2 = pg.evaluate("[location.hash, document.getElementById('db').hidden]")
     pg.evaluate("history.pushState(null,'','#/projetos')"); pg.reload(); pg.wait_for_timeout(2500)
     r3 = pg.evaluate("[location.hash, !document.getElementById('db').hidden]")
-    return {"rota_editor": ed, "abre_projetos": r1, "voltar_fecha": r2, "f5_restaura": r3}
+    return {"rota_editor": ed, "abre_projetos": r1, "voltar_fecha": r2, "f5_restaura": r3, "ok": r1 == ["#/projetos", True] and r2 == ["#/editor", True] and r3 == ["#/projetos", True]}
 
 def cen_nav_e_reprocessar(b):
     """Fase 0: navegação inferior em Projetos (4 alvos >=44px), chip de etapa e aviso Manter/Reaplicar."""
@@ -1060,10 +1060,92 @@ def cen_nav_e_reprocessar(b):
     depois = pg.evaluate(est)
     r["reaplicar_refez_cortes"] = depois == original
 
+    r["nav_ok"] = len(nav) == 4 and all(x[1] >= 44 and x[2] >= 44 for x in nav)
     r["erros"] = [e for e in erros if "fonts" not in str(e) and "blob" not in str(e) and "ERR_NAME" not in str(e)]
     return r
 
-CEN = {"nav_e_reprocessar": cen_nav_e_reprocessar, "rota_projetos": cen_rota_projetos, "app_unico": cen_app_unico, "legenda_cor_dinamica": cen_legenda_cor_dinamica, "cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
+def cen_cores_fonte(b):
+    """Dívidas 1/2: auditoria de cada controle de Cores e fonte/Ajustes × modo (dinâmico e clássico): mudou o pixel da prévia?"""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg)
+    pg.evaluate("document.getElementById('v').pause();document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(900)
+    pg.evaluate("""(()=>{const s=()=>{const c=document.getElementById('c');return c.getContext('2d').getImageData(0,0,c.width,c.height).data};let ref=null;
+      window.__mark=()=>{ref=Uint8ClampedArray.from(s());return 1};
+      window.__cmp=()=>{const b=s();let n=0;for(let i=0;i<ref.length;i+=4){if(Math.abs(ref[i]-b[i])+Math.abs(ref[i+1]-b[i+1])+Math.abs(ref[i+2]-b[i+2])>60)n++}return n}})()""")
+    mud = {}
+    def medir(nome, modo, acao, volta=None):
+        pg.evaluate("window.__mark()")
+        pg.evaluate(acao); pg.wait_for_timeout(450)
+        n = pg.evaluate("window.__cmp()")
+        if volta: pg.evaluate(volta); pg.wait_for_timeout(300)
+        mud[f"{nome}|{modo}"] = n
+    TEMPOS = (0.35, 0.95, 1.6, 2.4, 3.2, 4.1)
+    def medir_max(nome, modo, acao, volta=None, tempos=TEMPOS):
+        mx = 0
+        for tt in tempos:
+            pg.evaluate(f"document.getElementById('v').currentTime={tt}"); pg.wait_for_timeout(420)
+            medir("_t", modo, acao, volta); mx = max(mx, mud.pop("_t|" + modo))
+        mud[f"{nome}|{modo}"] = mx
+        pg.evaluate("document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(420)
+    for modo in ("dinamico", "classico"):
+        pg.evaluate(f"window.__cutaiT.mode({'true' if modo=='dinamico' else 'false'})"); pg.wait_for_timeout(500)
+        if modo == "dinamico": oculto_dyn = pg.evaluate("(()=>{const e=document.querySelector('[data-k=per]');return !!(e&&e.closest('.r')&&e.closest('.r').hidden)})()")
+        pg.evaluate("window.__cutaiT.dyn && 0")
+        medir("ruido", modo, "0")
+        mx = 0
+        for tt in (0.35, 0.95, 1.6, 2.4):
+            pg.evaluate(f"document.getElementById('v').currentTime={tt}"); pg.wait_for_timeout(450)
+            medir("tc_t", modo, "[...document.querySelectorAll('[data-c=tc]')].filter(b=>b.dataset.v.toLowerCase()!=='#ffffff')[1].click()", "window.__cutaiT.col('tc','#ffffff')")
+            mx = max(mx, mud.pop("tc_t|" + modo))
+        mud["tc_swatch|" + modo] = mx
+        pg.evaluate("document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(450)
+        medir("ac_swatch", modo, "[...document.querySelectorAll('[data-c=ac]')].filter(b=>!['#ffe14a','#ffd84d'].includes(b.dataset.v.toLowerCase()))[0].click()", "window.__cutaiT.col('ac','#ffe14a')")
+        if modo == "dinamico":
+            pg.evaluate("window.__cutaiT.col('ac','#00ffff')"); pg.wait_for_timeout(300)
+            medir("ac_igual_ao_padrao", modo, "window.__cutaiT.col('ac','#ffd84d')", "0")
+        for k in ("font",):
+            js = f"""(()=>{{const e=document.querySelector('[data-k={k}]');if(!e)return;e.dataset.old=e.value;const fam=('{k}'==='font')?'DejaVu Serif':'DejaVu Sans Mono';e.add(new Option(fam,fam));e.value=fam;e.dispatchEvent(new Event('input',{{bubbles:true}}));e.dispatchEvent(new Event('change',{{bubbles:true}}))}})()"""
+            volta = f"""(()=>{{const e=document.querySelector('[data-k={k}]');e.value=e.dataset.old;e.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"""
+            medir(k, modo, js, volta)
+            pg.wait_for_timeout(600)
+        for k in ("ls", "lhm", "sw", "sh", "cy", "cx", "per", "size", "so", "op", "gl"):
+            alvo = "mx" if k in ("sw", "lhm") else "(+e.value>(mx+mn)/2)?mn:mx"
+            js = f"""(()=>{{const e=document.querySelector('[data-k={k}]');if(!e)return;e.dataset.old=e.value;const mx=+e.max,mn=+e.min;e.value={alvo};e.dispatchEvent(new Event('input',{{bubbles:true}}))}})()"""
+            volta = f"""(()=>{{const e=document.querySelector('[data-k={k}]');if(e){{e.value=e.dataset.old;e.dispatchEvent(new Event('input',{{bubbles:true}}))}}}})()"""
+            (medir_max if k == "lhm" else medir)(k, modo, js, volta)
+        if modo == "dinamico":
+            pg.evaluate("window.__cutaiT.dyn('glws')"); pg.wait_for_timeout(500)
+            js2 = "(()=>{const e=document.querySelector('[data-k=f2]');e.dataset.old=e.value;e.add(new Option('DejaVu Sans Mono','DejaVu Sans Mono'));e.value='DejaVu Sans Mono';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()"
+            pg.evaluate("document.getElementById('v').currentTime=1.6"); pg.wait_for_timeout(500)
+            medir_max("f2_estilo_serifado", modo, "window.__cutaiT.col('f2','DejaVu Sans Mono')", "window.__cutaiT.col('f2','Playfair Display')", tuple(0.3*i for i in range(1, 17)))
+            pg.evaluate("window.__cutaiT.dyn('essi')"); pg.evaluate("document.getElementById('v').currentTime=0.95"); pg.wait_for_timeout(500)
+        js = "(()=>{const e=document.querySelector('[data-k=up]');if(!e)return;e.checked=!e.checked;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()"
+        medir("up", modo, js, js)
+        if modo == "classico":
+            pg.evaluate("window.__cutaiT.sty('accent')"); pg.wait_for_timeout(400)
+            js2 = "(()=>{const e=document.querySelector('[data-k=f2]');e.dataset.old=e.value;e.add(new Option('DejaVu Sans Mono','DejaVu Sans Mono'));e.value='DejaVu Sans Mono';e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()"
+            medir_max("f2_estilo_accent", modo, "window.__cutaiT.col('f2','DejaVu Sans Mono')", "window.__cutaiT.col('f2','Playfair Display')", tuple(0.3*i for i in range(1, 17)))
+    oculto = oculto_dyn
+    sem_efeito = sorted(k for k, v in mud.items() if k.split("|")[0] != "ruido" and v < 40 and not (k == "per|dinamico" and oculto))
+    return {"mudou_px": mud, "sem_efeito": sem_efeito, "n_sem_efeito": len(sem_efeito), "per_oculto_no_dinamico": oculto, "ruido_zero": mud.get("ruido|dinamico") == 0 and mud.get("ruido|classico") == 0,
+            "erros": [e for e in erros if "fonts" not in str(e) and "blob" not in str(e) and "ERR_NAME" not in str(e)]}
+
+def cen_aviso_legenda(b):
+    """Dívidas 3 e 5: editar o TEXTO da legenda também dispara Manter/Reaplicar; #chg removido e 'Trocar vídeo' abre o seletor."""
+    pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
+    pelo_assistente(pg); pg.wait_for_timeout(800)
+    pg.evaluate("window.CutAIWz.abrir(3)"); pg.wait_for_timeout(500)
+    antes = pg.evaluate("document.getElementById('rpd').open")
+    pg.evaluate("window.__cutaiT.mutTx()")
+    pg.click("#wzgo"); pg.wait_for_timeout(500)
+    aviso = pg.evaluate("document.getElementById('rpd').open")
+    pg.click("#rpk"); pg.wait_for_timeout(400)
+    chg = pg.evaluate("document.getElementById('chg') === null")
+    n = pg.evaluate("(()=>{let n=0;const f=document.getElementById('fi');f.addEventListener('click',e=>{n++;e.preventDefault()},true);document.getElementById('mtr').click();return n})()")
+    return {"aviso_antes_de_editar": antes, "aviso_apos_editar_texto": aviso, "chg_removido": chg, "trocar_video_abre_seletor": n == 1,
+            "erros": [e for e in erros if "fonts" not in str(e) and "blob" not in str(e) and "ERR_NAME" not in str(e)]}
+
+CEN = {"aviso_legenda": cen_aviso_legenda, "cores_fonte": cen_cores_fonte, "nav_e_reprocessar": cen_nav_e_reprocessar, "rota_projetos": cen_rota_projetos, "app_unico": cen_app_unico, "legenda_cor_dinamica": cen_legenda_cor_dinamica, "cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
        "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console, "cortes_fala": cen_cortes_fala, "emenda_ios": lambda b: cen_emenda_ios(b, 1), "emenda_ios_sem_desbloqueio": lambda b: cen_emenda_ios(b, 2)}
 
 # Critérios de aceite: (cenário, caminho) → (operador, valor). Usados em --ci.
