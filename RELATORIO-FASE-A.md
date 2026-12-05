@@ -48,3 +48,13 @@ Não feito da Fase 0: navegação inferior de 4 destinos, stepper no editor, avi
 - Cenário `nav_e_reprocessar` passou (nav, rodapé, assistente via nav, aviso, manter, reaplicar). `contraste` 0 falhas, `folhas` 40%/0 cortadas, `layout` 60 fps.
 - Varredura de 10 cenários (assistente_etapas, offline, cortes, sincronia, ferramentas, guias, exportacao, arquivos, recuperacao, app_unico): nenhum acusou exceção, mas a checagem foi só por ausência de falha no filtro, não leitura de cada métrica.
 - Ainda pendente na Fase 0: stepper no editor, ✕ com confirmação, `#/editor/aba`, transições, comparação de tokens. A navegação inferior existe só na tela de Projetos (no editor/assistente já há barra de ferramentas e rodapé próprios).
+
+## Adendo 5 — As 6 dívidas resolvidas
+1. **Fonte no modo dinâmico**: `dynS()` usa `S.font`, `S.f2` (estilos serifados) e `S.up`. Prova: `cores_fonte`.
+2. **Flags explícitas** (`tcSet/acSet/fontSet/f2Set/lsSet/swSet/shSet/lhmSet`, com fallback para projetos antigos) no lugar da heurística `#ffd84d`. Prova: `ac_igual_ao_padrao` muda a legenda.
+3. **Aviso Manter/Reaplicar** passa a considerar cortes **e** texto da legenda (`sig()` = `S.segs`, `S.cpo`, `S.tw`). Prova: `aviso_legenda`.
+4. **`!important`: 19 → 4**, todos em `prefers-reduced-motion` (mantidos de propósito). Prova: comparação de estilos computados em 8 estados (390 e 1100 px × assistente, editor, folha, projetos): 0 diferenças reais.
+5. **`#chg` removido**; "Trocar vídeo" (menu Mais) abre o seletor direto. Prova: `aviso_legenda`.
+6. **Suíte completa por partes**: `tests/ci_por_partes.py` (um processo por cenário). Resultado: **OK, 117 limites em 33 cenários**.
+
+**Auditoria `cores_fonte`** (cada controle × modo dinâmico/clássico, por diferença de pixels): 0 controles sem efeito. Consertados no dinâmico: cor do texto, opacidade (`op`, via sobrescrita temporária de `globalAlpha`), espaçamento (`ls`), contorno (`sw`), sombra (`sh`), entrelinha (`lhm`). "Palavras por tela" (`per`) não se aplica ao dinâmico e fica oculto nesse modo. Teste de fonte usa DejaVu (as fontes do app não vêm no zip e o sandbox não tem rede) — confirmar fontes reais no aparelho.
