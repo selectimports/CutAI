@@ -6,12 +6,13 @@ Rodar localmente: `bash tests/media/gerar.sh && pip install -r tests/requirement
 - `limites.json`: limites que bloqueiam o CI. Apertar a cada fase.
 - `linha-de-base.json`: valores do app original, antes de qualquer fase.
 
-## Estado por fase
-- Fase 1 (testes e linha de base): feita. Linha de base do app original em `linha-de-base.json`.
-- Fase 2.1 (cortes sem travada): **quase**. No corte, o vídeo reserva (já tocando, com velocidade ajustada em malha fechada para chegar exatamente em `n.a`) vira o principal (`xfSwap`), sem seek no vídeo visível. Folga de 120 ms nas bordas e trecho mínimo de 250 ms aplicados. Medido (headless, 1 núcleo): quadros visíveis acima de 50 ms nas emendas de 8/8 (máx. 70,8 ms) para 0–1/8 (máx. 48–61 ms); 0 recuos ao caminho antigo em 4 rodadas; 9/9 bipes ouvidos pelo assistente; reserva chega ≤59 ms adiantado (dentro da folga). O áudio ainda vem do `<video>`: o motor com AudioBuffer/relógio mestre NÃO foi feito, então "nenhum quadro acima de 50 ms" ainda não é garantido.
-- Fase 2.2 (sincronia): **tratada pelo caminho nativo, sem calibração do usuário**. O grafo WebAudio (que atrasava o som ~90 ms no headless) agora é descartado (`freshVideo()`) ao fim do processamento do assistente, ao fechar o assistente e ao fim da exportação, quando não há música. O editor passa a tocar com áudio nativo do `<video>`, sincronizado pelo navegador. O salto antigo (`JC`) não cria mais o grafo. Verificado: o vídeo ativo não tem fonte WebAudio (`audio_nativo`), exatamente um vídeo com som, pausa/retomada/segunda passada OK pelos dois caminhos. NÃO verificável aqui: o sincronismo nativo em si (o headless não expõe) e o caso com música/fade (o grafo volta e o atraso pode voltar). Legenda × quadro: mediana −34 ms.
-- Fase 2.3 (Bluetooth): não feita.
-- Fases 3 a 7: não iniciadas.
+## Como rodar tudo (recomendado)
+`python3 tests/ci_por_partes.py` — um processo por cenário (cabe em shells com limite de tempo), junta os resultados e aplica `limites.json`. Saída: `tests/saida/ci_por_partes.json`.
+Um cenário: `python3 tests/harness.py --only <nome>` (resultado em `tests/saida/ultima.json`). Cuidado: não rode dois ao mesmo tempo (porta 8765).
+
+## Cenários da reforma (app único, legendas, timeline, qualidade, acessibilidade)
+`app_unico` (a–f), `rota_projetos`, `nav_e_reprocessar`, `transicoes`, `consistencia_visual`, `alinhamento`, `timeline_pro`, `cores_fonte`, `legenda_cor_dinamica`, `legenda_matriz`, `legenda_escopo`, `legenda_barra`, `legenda_final`, `qualidade`, `abas_editor`, `acessibilidade`, `aviso_legenda`.
+Ganchos de teste (`?teste=1` → `window.__cutaiT`): `mode`, `dyn`, `col`, `cs`, `sel`, `qset`, `rk`, `big`, `undo`, `pxs`, `tlGeo`, `snapPx`, `ph`, `mut`, `mutTx`.
 
 ## Só em aparelho real
 HEVC/MOV no iPhone, Bluetooth, MediaRecorder no Safari, pinça, memória e 4K.
