@@ -233,12 +233,16 @@ function latExtra(){return LATM&&!LATneed&&playing&&!exp?Math.max(0,AL()-.06):0}
 try{navigator.mediaDevices&&navigator.mediaDevices.addEventListener("devicechange",function(){if(LATM&&!LATneed){LATneed=true;toast("A saída de áudio mudou. Se o som atrasar, refaça o ajuste em Mais > Latência do áudio.")}})}catch(e){}
 var XW=null; /* Fase 10 (cortes): espera na emenda — {a: início do próximo trecho, t0: quando começou} */
 function loop(){if(sel!==CPi){CPi=sel;cpSync()}var _sl=sel>=0;if(_sl!==SLC){SLC=_sl;$("app").classList.toggle("sel",_sl)}if(playing&&S.segs.length){var c=V.currentTime,i=segAt(c);wdTick(c);JC(i,c);xfPrep(i,c);if(i<0){var n=S.segs.filter(function(g){return g.a>c})[0];if(n){if(!exp&&XW&&XW.a===n.a&&performance.now()-XW.t0<200&&c<n.a-.05){if(VB&&!VB.seeking&&VB.currentTime>=n.a-.02&&!VB.paused){VB._hold=1;try{VB.pause()}catch(e){}}}else{XW=null;V.currentTime=n.a}}else endPlay()}else if(cpA(S.segs[i]),c>=S.segs[i].b-(S.segs[i].hold?.08:.03)){if(cpH(i)){}else if(S.segs[i+1]){var _nx=S.segs[i+1];var _sw=_nx.a-S.segs[i].b>.04&&xfSwap(_nx);if(_sw)XW=null;else if(_nx.a-S.segs[i].b>.04){if(!XW||XW.a!==_nx.a)XW={a:_nx.a,t0:performance.now()};if(!exp&&performance.now()-XW.t0<200&&c<_nx.a-.05){}else{XW=null;xfJump(_nx);V.currentTime=JE(_nx.a)}}else V.currentTime=JE(_nx.a)}else endPlay()}}
-t=playing&&FM>=0&&performance.now()-FMt<120&&Math.abs(FM-V.currentTime)<.15?FM:(V.currentTime||0);draw();var _n=performance.now();if(!playing||CP||_n-LT>45){LT=_n;tld()}if(hasV){var _s="<b>"+fmt(et(t))+"</b> / "+fmt(tot());if(_s!==TMS){TMS=_s;$("tm").innerHTML=_s}}if(GENm&&!PGLOCK){$("pg").hidden=false;$("pgb").style.width=Math.min(100,et(t)/Math.max(.1,tot())*100)+"%"}if(exp)$("xb").style.width=Math.min(100,et(t)/Math.max(.1,tot())*100)+"%";requestAnimationFrame(loop)}
+t=playing&&FM>=0&&performance.now()-FMt<120&&Math.abs(FM-V.currentTime)<.15?FM:(V.currentTime||0);draw();var _n=performance.now();if(!playing||_n-LT>(CP?66:45)){LT=_n;tld()} /* Fase 11: no celular a timeline era redesenhada a cada frame; 66 ms basta p/ o playhead */if(hasV){var _s="<b>"+fmt(et(t))+"</b> / "+fmt(tot());if(_s!==TMS){TMS=_s;$("tm").innerHTML=_s}}if(GENm&&!PGLOCK){$("pg").hidden=false;$("pgb").style.width=Math.min(100,et(t)/Math.max(.1,tot())*100)+"%"}if(exp)$("xb").style.width=Math.min(100,et(t)/Math.max(.1,tot())*100)+"%";requestAnimationFrame(loop)}
 function endPlay(){pause();if(exp){exp.stop()}if(GENm)finishGen()}
 var WL=null,EXPp=false;
 async function wlGet(){try{if(navigator.wakeLock)WL=await navigator.wakeLock.request("screen")}catch(e){}if(TM)window.__wl=(window.__wl||0)+1}
 function wlRel(){try{WL&&WL.release()}catch(e){}WL=null;if(TM)window.__wlr=(window.__wlr||0)+1}
-document.addEventListener("visibilitychange",function(){if(!exp)return;if(document.hidden){try{exp.pause()}catch(e){}pause();EXPp=true}else if(EXPp){EXPp=false;wlGet();try{exp.resume()}catch(e){}play();toast("Exportação retomada.")}});
+/* Fase 11 (defeito 6): antes o pause só acontecia durante a exportação (if(!exp)return) —
+   sair do app deixava o vídeo tocando e o CutAI aparecia na Central de Controle como
+   reprodutor de áudio. Agora pausa sempre que a página some, e nunca retoma sozinho. */
+document.addEventListener("visibilitychange",function(){if(document.hidden){try{exp&&exp.pause()}catch(e){}pause();if(exp)EXPp=true}else if(EXPp){EXPp=false;wlGet();try{exp.resume()}catch(e){}play();toast("Exportação retomada.")}});
+document.addEventListener("pagehide",function(){try{exp&&exp.pause()}catch(e){}pause();});
 function xName(){var v=($("xnm")&&$("xnm").value||S.name||"").trim().replace(/[\\/:*?"<>|]+/g,"-").slice(0,60);return v||"cutai-edicao"}
 function xDone(b,nm){var u=URL.createObjectURL(b),v=$("xvp");v.src=u;$("xin").textContent=nm+" · "+(b.size/1048576).toFixed(1)+" MB";var f=new File([b],nm,{type:b.type}),can=!!(navigator.canShare&&navigator.canShare({files:[f]}));$("xsh").hidden=!can;
 $("xsv").onclick=function(){(window.claude&&claude.use?claude.use("downloads"):Promise.resolve(null)).then(function(d){if(!d){var al=document.createElement("a");al.href=u;al.download=nm;al.click();toast("Vídeo salvo.");vfy(b);return}return d.save({filename:nm,data:b}).then(function(){toast("Vídeo salvo.");vfy(b)})}).catch(function(e){toast(e&&e.code==="declined"?"Download cancelado.":"Não foi possível salvar o vídeo.")})};
@@ -407,10 +411,26 @@ GENm=true;gtw=[];glast=S.segs[0].a;this.textContent="Parar e salvar legenda";gm.
 DC.start({language:"pt-BR"}).then(function(){gm.textContent="Ouvindo o vídeo… volume alto, sem fone.";pause();V.currentTime=S.segs[0].a;play()}).catch(function(e){GENm=false;$("gen").textContent="Gerar legenda com IA";gm.textContent=e&&e.code==="not_granted"?"Permita o microfone para transcrever.":"Não consegui iniciar a transcrição."})};
 document.querySelectorAll("[data-cc]").forEach(function(i){i.onchange=function(){S[i.dataset.cc]=i.value;commit()}});
 var dT=null,mv=false,dC=false,dC0=null,tapSel=false,GDk2="";
-$("sw").addEventListener("click",function(e){if(mv){e.stopImmediatePropagation();mv=false;tapSel=false;return}if(tapSel){tapSel=false;e.stopImmediatePropagation();if(playing)pause()}},true);
+/* Fase 11 (defeito 11): tocar na legenda abre a folha Editar legenda já sincronizada com ela */
+function openEdLeg(){try{openTab("cp");var b=document.querySelector('#csub [data-u="e"]');if(b)b.click();edlegSync(true)}catch(e){}}
+/* Fase 11 (defeito 11): ligação nos dois sentidos — o que muda na prévia reflete ao vivo
+   nos controles da folha (tamanho, posição) e vice-versa. Só escreve quando o valor muda. */
+function syncPosUI(){try{var e=eff(),sz=Math.round(e.size/540*100);var s1=$("edsize");if(s1&&+s1.value!==sz){s1.value=sz;var o1=$("edsizeo");if(o1)o1.textContent=sz+"%";}
+var cy=e.y/100;Array.prototype.forEach.call(document.querySelectorAll("#edleg [data-pos]"),function(b){var v=b.dataset.pos==="top"?.24:b.dataset.pos==="center"?.5:.65;b.setAttribute("aria-pressed",String(Math.abs(cy-v)<.06))});
+var px=$("wpx"),py=$("wpy"),pk=$("wpk");if(px&&+px.value!==Math.round(e.x)){px.value=Math.round(e.x);if(px.nextElementSibling)px.nextElementSibling.textContent=Math.round(e.x)+"%";}
+if(py&&+py.value!==Math.round(e.y)){py.value=Math.round(e.y);if(py.nextElementSibling)py.nextElementSibling.textContent=Math.round(e.y)+"%";}
+var pkv=Math.round(e.size/(S.leg.B*540)*100);if(pk&&+pk.value!==pkv){pk.value=pkv;if(pk.nextElementSibling)pk.nextElementSibling.textContent=pkv+"%";}}catch(err){}}
+/* Fase 11 (defeito 11): pinça com 2 dedos na prévia redimensiona a legenda ao vivo */
+var PNCH={pts:{},d0:0,s0:0,on:false};
+$("sw").addEventListener("pointerdown",function(e){PNCH.pts[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(PNCH.pts);if(ids.length===2&&dC){var a=PNCH.pts[ids[0]],b=PNCH.pts[ids[1]];PNCH.d0=Math.hypot(a.x-b.x,a.y-b.y);PNCH.s0=eff().size;PNCH.on=true}});
+$("sw").addEventListener("pointermove",function(e){if(!PNCH.on||!PNCH.pts[e.pointerId])return;PNCH.pts[e.pointerId]={x:e.clientX,y:e.clientY};var ids=Object.keys(PNCH.pts);if(ids.length<2)return;var a=PNCH.pts[ids[0]],b=PNCH.pts[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y);if(PNCH.d0>20){var nz=Math.max(20,Math.min(120,PNCH.s0*d/PNCH.d0));setEff(null,null,Math.round(nz));syncPosUI()}});
+$("sw").addEventListener("pointerup",function(e){if(PNCH.pts[e.pointerId])delete PNCH.pts[e.pointerId];if(PNCH.on&&Object.keys(PNCH.pts).length<2){PNCH.on=false;PNCH.endT=performance.now();commit()}});
+$("sw").addEventListener("pointercancel",function(e){if(PNCH.pts[e.pointerId])delete PNCH.pts[e.pointerId];if(PNCH.on)PNCH.endT=performance.now();PNCH.on=false});
+$("sw").addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#sbx,#sbm"))return;if(mv){e.stopImmediatePropagation();mv=false;tapSel=false;return}if(tapSel){tapSel=false;e.stopImmediatePropagation();if(playing)pause()}},true);
 $("sw").addEventListener("pointerdown",function(e){var r=C.getBoundingClientRect(),y=(e.clientY-r.top)/r.height;dT=null;mv=false;S.titles.forEach(function(T,i){if(t>=T.s&&t<T.s+(T.d||3)&&Math.abs(y-(T.y||.3))<.07)dT=i});dC=false;var _hb=dT===null&&window.__cutaiBB?window.__cutaiBB():null;if(dT===null&&_hb){var rr=$("sw").getBoundingClientRect(),kk=rr.width/W0,B=_hb,dx=(e.clientX-rr.left)/kk-B.cx,dy=(e.clientY-rr.top)/kk-B.cy,mg=14/kk;if(dx>=B.x0-B.cx-mg&&dx<=B.x1-B.cx+mg&&dy>=B.y0-B.cy-mg&&dy<=B.y1-B.cy+mg){dC=true;dC0={x:e.clientX,y:e.clientY,eff:eff()}}}if(dT!==null||dC){if(dT!==null){selT=dT;sync()}$("sw").setPointerCapture(e.pointerId)}});
-$("sw").addEventListener("pointermove",function(e){if(dT===null&&!dC)return;mv=true;var r=C.getBoundingClientRect();if(dC){if(dC0){var dx=(e.clientX-dC0.x)/r.width*100,dy=(e.clientY-dC0.y)/r.height*100,nx0=Math.max(5,Math.min(95,dC0.eff.x+dx)),ny0=Math.max(8,Math.min(95,dC0.eff.y+dy)),sn=window.CutAICapSnap(nx0,ny0,window.__cutaiBB(),r,false),gk=(sn.gx==null?"":"x"+sn.gx.toFixed(1))+(sn.gy==null?"":"y"+sn.gy.toFixed(1));if(gk&&gk!==GDk2){try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}GDk2=gk;setEff(Math.round(sn.x*10)/10,Math.round(sn.y*10)/10,null);window.CutAIGdShow(sn.gx,sn.gy,sn.lab,sn.lx,sn.ly)}return}var T=S.titles[dT];T.y=Math.min(.95,Math.max(.05,(e.clientY-r.top)/r.height));T.x=Math.min(.9,Math.max(.1,(e.clientX-r.left)/r.width))});
-$("sw").addEventListener("pointerup",function(e){if(e.target.closest&&e.target.closest("#sbx,#sbm"))return;if((dT!==null||dC)&&mv)commit();if(dC){window.CutAIGdHide();GDk2="";}if(dC&&!mv){var jj=clipAt(t);tapSel=true;if(jj>=0)cSel(jj);else editNow()}else if(!dC&&dT===null&&!mv){if(selC>=0)cSel(-1);else if(words().length&&clipAt(t)<0){var _rr=C.getBoundingClientRect(),_yy=(e.clientY-_rr.top)/_rr.height;if(_yy>.5)editNow()}}dT=null;dC=false;dC0=null});
+$("sw").addEventListener("pointermove",function(e){if(dT===null&&!dC)return;if(PNCH.on)return;mv=true;var r=C.getBoundingClientRect();if(dC){if(dC0){var dx=(e.clientX-dC0.x)/r.width*100,dy=(e.clientY-dC0.y)/r.height*100,nx0=Math.max(5,Math.min(95,dC0.eff.x+dx)),ny0=Math.max(8,Math.min(95,dC0.eff.y+dy)),sn=window.CutAICapSnap(nx0,ny0,window.__cutaiBB(),r,false),gk=(sn.gx==null?"":"x"+sn.gx.toFixed(1))+(sn.gy==null?"":"y"+sn.gy.toFixed(1));if(gk&&gk!==GDk2){try{navigator.vibrate&&navigator.vibrate(8)}catch(x){}}GDk2=gk;setEff(Math.round(sn.x*10)/10,Math.round(sn.y*10)/10,null);syncPosUI();window.CutAIGdShow(sn.gx,sn.gy,sn.lab,sn.lx,sn.ly)}return}var T=S.titles[dT];T.y=Math.min(.95,Math.max(.05,(e.clientY-r.top)/r.height));T.x=Math.min(.9,Math.max(.1,(e.clientX-r.left)/r.width))});
+$("sw").addEventListener("pointerup",function(e){if(PNCH.on||Object.keys(PNCH.pts).length||(PNCH.endT&&performance.now()-PNCH.endT<500)){dT=null;dC=false;dC0=null;return;} /* Fase 11: fim da pinça não é toque fora — não desselecionar */
+if(e.target.closest&&e.target.closest("#sbx,#sbm"))return;if((dT!==null||dC)&&mv)commit();if(dC){window.CutAIGdHide();GDk2="";}if(dC&&!mv){var jj=clipAt(t);tapSel=true;if(jj>=0){cSel(jj);openEdLeg()}else editNow()}else if(!dC&&dT===null&&!mv){if(selC>=0)cSel(-1);else if(words().length&&clipAt(t)<0){var _rr=C.getBoundingClientRect(),_yy=(e.clientY-_rr.top)/_rr.height;if(_yy>.5)editNow()}}dT=null;dC=false;dC0=null});
 /* 19 estilos + editor de falas */
 /* v3: galeria antiga removida — ver gal() no fim do arquivo (45 presets) */
 
@@ -826,10 +846,18 @@ if(!CDR.base){CDR.base=W2.map(function(x){return{w:x.w,s:x.s,e:x.e}})}S.tw=CDR.b
 TK.addEventListener("pointerup",function(){if(CDR){if(CDR.moved){S.twS=S.script;commit()}setTimeout(function(){CDR=null},0)}},false);
 TK.addEventListener("pointercancel",function(){CDR=null},false);
 /* caixa de seleção na prévia */
-var sw=$("sw"),bx=document.createElement("div");bx.id="sbx";bx.hidden=true;bx.innerHTML='<button class="sx" type="button" aria-label="Excluir legenda"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="sr" type="button" aria-label="Girar"><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button><button class="ss" type="button" aria-label="Redimensionar"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="sm" type="button" aria-label="Mover"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>';sw.appendChild(bx);
+var sw=$("sw"),bx=document.createElement("div");bx.id="sbx";bx.hidden=true;bx.innerHTML='<button class="sx" type="button" aria-label="Excluir legenda"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button><button class="sr" type="button" aria-label="Editar legenda"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="ss" type="button" aria-label="Redimensionar"><svg class="i" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg></button><button class="sm" type="button" aria-label="Mover"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg></button>';sw.appendChild(bx);
 var sbm=document.createElement("div");sbm.id="sbm";sbm.hidden=true;sbm.innerHTML='<button type="button" data-sc="c">Este trecho</button><button type="button" data-sc="a">Todas</button><button type="button" data-sc="r" hidden>Redefinir</button>';sw.appendChild(sbm);
 sbm.addEventListener("pointerdown",function(e){e.stopPropagation()});
 sbm.addEventListener("click",function(e){e.stopPropagation();var b=e.target.closest("button");if(!b)return;var a=b.dataset.sc;if(a==="c"){selAll=false;toast("Mudanças valem só para este trecho.")}else if(a==="a"){selAll=true;toast("Mudanças valem para todas as legendas.")}else if(a==="r"){var K=cpoKey();if(K!=null&&S.cpo){delete S.cpo[K];commit();toast("Trecho voltou ao estilo geral.")}}sbk="";sync()});
+/* Fase 11 (defeito 11): os botões da caixa de seleção existiam sem nenhum handler.
+   Excluir apaga o trecho; Editar abre a folha; a alça de canto redimensiona arrastando;
+   a alça de mover arrasta a legenda (o gesto já existia no canvas e continua valendo). */
+var RSZ=null;
+bx.addEventListener("pointerdown",function(e){var b=e.target.closest("button");if(!b)return;if(b.classList.contains("ss")){e.stopPropagation();RSZ={x:e.clientX,y:e.clientY,s:eff().size};try{bx.setPointerCapture(e.pointerId)}catch(_){}}else if(b.classList.contains("sx")||b.classList.contains("sr")){e.stopPropagation()}});
+bx.addEventListener("pointermove",function(e){if(!RSZ)return;var d=Math.max(e.clientX-RSZ.x,e.clientY-RSZ.y);var nz=Math.max(20,Math.min(120,RSZ.s+d*.25));setEff(null,null,Math.round(nz));syncPosUI()});
+bx.addEventListener("pointerup",function(e){if(RSZ){RSZ=null;commit()}});
+bx.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;e.stopPropagation();if(b.classList.contains("sx")){cDel(selC)}else if(b.classList.contains("sr")){openEdLeg()}});
 var sbk="";window.CutAISb=function(){sbk=""};
 var PBk="",PBb=null,PBc=null,PLj=-1,PLs="";window.CutAIPB=function(){PBk=""};
 function blockBox(j){if(j==null||j<0||!hasV||exp)return null;var C=CL(),W=words();if(!C[j]||!W[C[j][0]])return null;var c=C[j],f=W[c[0]],l=W[c[1]-1];
@@ -840,7 +868,17 @@ for(k=c[0];k<c[1];k++){var tp=Math.max(W[k].s+.01,Math.min(W[k].e-.01,W[k].s+.3)
 catch(e){bb=null}finally{t=ts;X=Xs;EK=Es;CBr=cb}
 PBk=sg;PBb=bb;return bb}
 window.__cutaiBB=function(){return blockBox(clipAt(t))};
-function plc(){if(!bx.hidden)bx.hidden=true;if(!sbm.hidden)sbm.hidden=true;PLs="";return}
+/* Fase 11 (defeito 11): a caixa de seleção #sbx existia (HTML/CSS/botões) mas plc()
+   a escondia em TODOS os frames e nenhum código a exibia — por isso tocar na legenda
+   não mostrava nada. Agora ela aparece sobre a legenda selecionada, com borda + alças. */
+function plc(){var show=false,bb=null;if(selC>=0&&hasV&&!exp){var j=clipAt(t);if(j===selC){bb=blockBox(j);if(bb)show=true}}
+if(!show){if(!bx.hidden)bx.hidden=true;if(!sbm.hidden)sbm.hidden=true;PLs="";return}
+var r=$("sw").getBoundingClientRect(),cr=C.getBoundingClientRect();var sx=cr.width/W0,sy=cr.height/H0,ox=cr.left-r.left,oy=cr.top-r.top,pad=8;
+bx.style.left=Math.max(0,ox+bb.x0*sx-pad)+"px";bx.style.top=Math.max(0,oy+bb.y0*sy-pad)+"px";
+bx.style.width=((bb.x1-bb.x0)*sx+pad*2)+"px";bx.style.height=((bb.y1-bb.y0)*sy+pad*2)+"px";
+if(bx.hidden)bx.hidden=false;if(sbm.hidden)sbm.hidden=false;
+var sc=sbm.querySelectorAll("button");if(sc[0])sc[0].setAttribute("aria-pressed",String(!selAll));if(sc[1])sc[1].setAttribute("aria-pressed",String(!!selAll));if(sc[2])sc[2].hidden=cpoKey()==null;
+syncPosUI()}
 
 (function(){var c=document.getElementById("csub");if(!c)return;function f(){c.classList.toggle("ini",c.scrollLeft+c.clientWidth>=c.scrollWidth-4||c.scrollWidth<=c.clientWidth+2)}c.addEventListener("scroll",f,{passive:true});window.addEventListener("resize",f);setTimeout(f,300);setInterval(f,1000)})();
 if(TM)window.__cutaiT={ex:function(){return exp?exp.state:null},presets:function(){return(CutAILeg.presets||[]).map(function(p){return p.id})},leg:function(){return S.leg},col:function(k,v){if(k==="tc"){S.leg.ov.global.cor=v}else if(k==="ac"){S.leg.ov.global.corDestaque=v}else if(k==="f2"){S.leg.ov.global.fonteDestaque=v}else if(k==="font"){S.leg.ov.global.fonte=v}else{S[k]=v;S[k+"Set"]=true}PBk="";draw()},mode:function(b){if(b===true){S.leg.preset="dinamica-classica"}else if(b===false){S.leg.preset="branco-1"}delete S.leg.perUser;var _pm=(window.CutAILeg&&CutAILeg.presetById(S.leg.preset));if(_pm&&_pm.per)S.leg.per=_pm.per;PBk="";draw();return"leg"},mutTx:function(){if(S.tw&&S.tw[0])S.tw[0].w=S.tw[0].w+"x"},dyn:function(id){if(typeof id==="string"&&window.CutAILeg&&CutAILeg.DYS_MAP[id]){S.leg.preset=CutAILeg.DYS_MAP[id];delete S.leg.perUser;var _py=CutAILeg.presetById(S.leg.preset);if(_py&&_py.per)S.leg.per=_py.per;PBk="";draw();return true}return false},mut:function(){var g=S.segs[S.segs.length-1];S.segs=S.segs.slice(0,-1).concat([{a:g.a,b:g.b-.2}])},cs:function(i){cSel(i)},pxs:function(){return PXS},big:function(f){if(f){EK=RK();C.width=Math.round(W0*EK);C.height=Math.round(H0*EK);PBk="";draw();return[C.width,C.height]}restoreC();PBk="";draw();return[C.width,C.height]},undo:function(){document.getElementById("un").click()},rk:function(){var k=RK();return{k:k,w:Math.round(W0*k),h:Math.round(H0*k)}},res:function(v){if(v!=null){S.res=+v;PBk="";sync();draw()}return{k:RK(),w:Math.round(W0*RK()),h:Math.round(H0*RK()),res:+S.res||0,bitrate:BR(),hevc:MediaRecorder.isTypeSupported("video/mp4;codecs=hev1")||MediaRecorder.isTypeSupported("video/mp4;codecs=hvc1")}},exp4k:function(){return window.__exp4k||null},qset:function(sq,up,idl,qs){S.sq=sq?1:0;S.up2=up?1:0;S.idl=idl?1:0;S.qs=qs==null?50:qs;PBk="";sync();draw()},snapPx:function(o){return window.CutAISnap(o)},ph:function(){var r=TK.getBoundingClientRect();return KT.map(function(b){return{k:b.k,w:b.x1-b.x0,h:b.y1-b.y0,cx:r.left+(b.x0+b.x1)/2,cy:r.top+(b.y0+b.y1)/2}})},tlGeo:function(){var w=TL.clientWidth,Et=EP(t),P=function(x){return w/2+(EP(x)-Et)*PXS},rc=TL.getBoundingClientRect(),kc=TK.getBoundingClientRect(),o={GW:GW,left:rc.left,top:rc.top,w:w,VY:30,VH:64,AY:102,AH:40,clips:S.segs.map(function(g){return[P(g.a),P(g.b)]}),botoes:GB.map(function(b){return{k:b.k,x0:b.x0,x1:b.x1,y0:b.y0,y1:b.y1}})};if(selC>=0){var W=words(),C=CL();if(C[selC]){var s0=W[C[selC][0]].s,e0=W[C[selC][1]-1].e,Q=function(q){return kc.width/2+(EP(q)-Et)*PXS};o.cap={x0:kc.left+Q(s0),x1:kc.left+Q(e0),y:kc.top+32,s0:s0,e0:e0}}}return o},sty:function(c,tp){var m={accent:"marcador",karaoke:"karaoke",outline:"contorno",marker:"marcador",stack:"empilhado",plain:"simples",box:"caixa-vermelha"};if(tp)S.leg.preset=tp;else if(c&&m[c])S.leg.preset=m[c];delete S.leg.perUser;var _ps=(window.CutAILeg&&CutAILeg.presetById(S.leg.preset));if(_ps&&_ps.per)S.leg.per=_ps.per;PBk="";draw()},snap:function(nx,ny,w,h){return JSON.stringify([snapMove(nx,ny,blockBox(clipAt(t)),{width:w,height:h},false),blockBox(clipAt(t))])},eff:function(){return eff()},set:function(x,y,z){setEff(x,y,z)},w3:function(){return JSON.stringify(words().slice(0,4))+"|"+JSON.stringify(CL().slice(0,3))+"|t="+t},st:function(){return{segs:JSON.parse(JSON.stringify(S.segs)),tot:tot(),ep:EP(dur),n:S.tw?S.tw.length:0,words:words().length,blocks:CL().length,wsig:words().map(function(x){return x.w+"|"+x.s.toFixed(2)+"|"+x.e.toFixed(2)}).join(";"),hi:hi,hl:H.length}},sel:function(i){sel=i;selC=-1;sync()},th:function(){return[TH.length,!!TH.fromFallback]},lb:function(){return window.__lb||[]},op:function(e){return OP(e)},tl:function(){return{tot:tot(),epEnd:EP(dur),clips:S.segs.map(function(g){return[EP(g.a),EP(g.a)+(g.b-g.a)/(g.sp||1)]}),sk:EP(S.segs.length?S.segs[S.segs.length-1].b:0)}},wf:function(i,ov){var w=words();if(!w[i])return null;S.wf=S.wf||{};S.wf[hk(w[i].s)]=ov;PBk="";draw();return{palavra:w[i].w,s:w[i].s}},tl2:function(){return{sel:sel,selSet:selSet.slice(),snap:S.snap===0?0:1,fps:S.fps||30,marks:(S.marks||[]).slice(),acc:(document.getElementById("tlacc")||{children:[]}).children.length,bub:!!(document.getElementById("tlbub")&&!document.getElementById("tlbub").hidden)}},xf:function(){return{trocas:window.__xf||0,espera:!!XW}},tlAct:function(a,v){if(a==="dup")dupClip();else if(a==="nudge")nudgeClip(v||0);else if(a==="mark")addMark();else if(a==="snap"){S.snap=S.snap===0?1:0;commit()}else if(a==="sel"){sel=v;selSet=[v];sync();tlAccSync()}else if(a==="multi"){selSet=v||[];sel=selSet[0]!=null?selSet[0]:-1;sync();tlAccSync()}else if(a==="qf")return qF(v);else if(a==="cut")cutJump(v||1);return{sel:sel,selSet:selSet.slice(),segs:JSON.parse(JSON.stringify(S.segs)),marks:(S.marks||[]).slice()}},lat:function(){return AL()},latx:function(){return latExtra()},need:function(){return LATneed},bb:function(){return blockBox(clipAt(t))},t:function(){return t},cl:function(){return clipAt(t)},n:function(){return CL().length}};
@@ -959,7 +997,7 @@ function swr(on,id,t,d){return'<label class="wzrow"><span class="wzsw"><input ty
 function opt(on,name,id,t,d,extra){return'<label class="wzopt'+(on?" on":"")+'"><input type="radio" name="'+name+'" id="'+id+'"'+(on?" checked":"")+'><i class="wzrad"></i><span><b>'+t+'</b><small>'+d+'</small>'+(extra||"")+'</span></label>'}
 function hv(){return Math.round((.7-S.leg.pos.cy)*100)}
 function gallery(){var all=(window.CutAILeg&&CutAILeg.presets)||[];if(!all.length)return"";return all.map(function(P){return'<button type="button" class="wzcard" data-p="'+P.id+'" aria-pressed="'+(S.leg.preset===P.id)+'"><canvas width="360" height="200"></canvas><small>'+(P.nome||P.id)+'</small></button>'}).join("")}
-function thumbs(){var _all=(window.CutAILeg&&CutAILeg.presets)||[];if(!_all.length||!window.Legendas)return;var _rw=words(),_sig=S.leg.preset+"|"+(_rw.length?_rw.length+"|"+_rw[0].s:"demo");if(_sig===thumbs.k)return;thumbs.k=_sig;document.querySelectorAll("#wzg .wzcard").forEach(function(b){var P=CutAILeg.presetById(b.dataset.p);if(!P)return;var c=b.querySelector("canvas");if(!c)return;var g=c.getContext("2d");g.clearRect(0,0,360,200);g.fillStyle="#0b0b0e";g.fillRect(0,0,360,200);var ws,tt;if(_rw.length){var gs=CutAILeg.groupsFor(_rw,{preset:P.id,ov:{},pos:{cx:.5,cy:.5},B:.09,per:P.per||3},[]);ws=(gs[0]&&gs[0].length)?gs[0]:_rw.slice(0,3);tt=ws[0].s+.05}else{ws=Legendas.chunk("sua legenda aqui",{});tt=.6}try{Legendas.render(g,P,[ws],tt,360,200,{cx:180,cy:100,B:36})}catch(e){}b.setAttribute("aria-pressed",String(S.leg.preset===P.id))})}
+function thumbs(){var _all=(window.CutAILeg&&CutAILeg.presets)||[];if(!_all.length||!window.Legendas)return;var _rw=words(),_sig=S.leg.preset+"|"+(_rw.length?_rw.length+"|"+_rw[0].s:"demo");if(_sig===thumbs.k)return;thumbs.k=_sig;document.querySelectorAll("#wzg .wzcard").forEach(function(b){var P=CutAILeg.presetById(b.dataset.p);if(!P)return;var c=b.querySelector("canvas");if(!c)return;var g=c.getContext("2d");g.clearRect(0,0,360,200);g.fillStyle="#0b0b0e";g.fillRect(0,0,360,200);var ws,tt;if(_rw.length){var gs=CutAILeg.groupsFor(_rw,{preset:P.id,ov:{},pos:{cx:.5,cy:.5},B:.09,per:P.per||3},[]);ws=(gs[0]&&gs[0].length)?gs[0]:_rw.slice(0,3);tt=(ws[0].s+ws[ws.length-1].e)/2}else{ws=Legendas.chunk("sua legenda aqui",{});tt=.6}var _bz=(P.st&&P.st.base&&P.st.base.z)||1,_Bn=Math.min(64,36/Math.max(.5,_bz));try{Legendas.render(g,P,[ws],tt,360,200,{cx:180,cy:100,B:_Bn})}catch(e){}b.setAttribute("aria-pressed",String(S.leg.preset===P.id))})}
 var TXP=null;function txStart(){if(S.tw&&S.tw.length)return Promise.resolve();if(TXP)return TXP;if(GENm||WB){q("gen").click();return Promise.resolve()}TXP=Promise.resolve(whisper()).catch(function(){}).then(function(){TXP=null});return TXP}
 var PVP=false,TS=0,ATk="",PO=null,POk="",PVV=null,PVk="",pvR=0,SMP=["Essa","é","a","sua","legenda","em","movimento","no","seu","vídeo"];
 function poster(){if(!hasV||!V.src||POk===V.src)return;POk=V.src;PO=null;var v=document.createElement("video"),dn=false;v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";
@@ -1008,7 +1046,7 @@ function navMark(){window.CutAIMark&&window.CutAIMark()}
 var RT=["importar","estilo","extras","processar","pronto"],RTq=false,RTf=true;
 function rtSet(){if(RTq)return;var d9=document.getElementById("db");if(d9&&!d9.hidden)return;var ed=window.CutAIEd,h=root.hidden?"#/editor/"+(ed?ed.tab():"cu"):"#/assistente/"+RT[st];if(location.hash===h)return;try{if(RTf)history.replaceState(null,"",h);else history.pushState(null,"",h)}catch(e){}RTf=false;navMark()}
 window.CutAIRt=rtSet;document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rc]");if(b&&window.CutAILib)window.CutAILib.abrir(b.dataset.rc,false)});
-window.addEventListener("popstate",function(){var m=/^#\/(\w+)(?:\/(\w+))?/.exec(location.hash||""),r=m&&m[1],r2=m&&m[2];if(!r||busy)return;RTq=true;try{if(r==="editor"){if(!root.hidden)close();if(r2&&window.CutAIEd)window.CutAIEd.set(r2);return}var k=RT.indexOf(r==="assistente"?r2:r);if(k<0)return;if(root.hidden)open();st=hasV?Math.max(1,Math.min(k,ok[3]?4:3)):0;draw()}finally{RTq=false;navMark()}});
+window.addEventListener("popstate",function(){var m=/^#\/(\w+)(?:\/(\w+))?/.exec(location.hash||""),r=m&&m[1],r2=m&&m[2];if(!r||busy)return;RTq=true;try{if(r==="editor"){if(!root.hidden)close();if(r2&&window.CutAIEd)window.CutAIEd.set(r2);return}var k=RT.indexOf(r==="assistente"?r2:r);if(k<0)return;if(root.hidden){if(hasV&&S.segs&&S.segs.length)return; /* Fase 11 (defeito 7): projeto em edição — o botão voltar não pode jogar o usuário de volta para "Escolha o vídeo" e parecer que o projeto sumiu */open();}st=hasV?Math.max(1,Math.min(k,ok[3]?4:3)):0;draw()}finally{RTq=false;navMark()}});
 var WZSNAP="";function sig(){try{return JSON.stringify([S.segs,S.cpo||0,S.tw||0,S.wf||0,S.rl||0])}catch(e){return""}}
 function open(){var db0=document.getElementById("db");if(db0&&location.hash!=="#/projetos")db0.hidden=true;st=hasV?1:0;ok[0]=hasV;root.hidden=false;draw()}
 root.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".wzpc2"))return;pvPlay()},true);root.addEventListener("input",function(e){if(e.target&&e.target.id==="wzsk"&&PVV&&PVV.duration)PVV.currentTime=e.target.value/1000*PVV.duration});
@@ -1102,7 +1140,13 @@ slot.appendChild($("qcard"));var row=$("qsq").closest(".r");if(row)row.hidden=tr
 function dim(){var k=RK();return Math.round(W0*k)+"\u00d7"+Math.round(H0*k)}
 function qs(){c1.setAttribute("aria-pressed",String(!!S.sq));c2.setAttribute("aria-pressed",String(!!S.up2));c3.setAttribute("aria-pressed",String(S.idl!==0));
 var on=[];if(S.sq)on.push("Studio Quality");if(S.up2)on.push("Upscale");if(on.length&&S.idl!==0)on.push("Identity Lock");
-hint.textContent=on.length?"Ligado: "+on.join(" + ")+". Exporta em "+dim()+" px.":"Desligado. Exporta em "+dim()+" px.";
+/* Fase 11 (defeito 9): antes o texto dizia "Studio Quality ligado. Exporta em 540x960" —
+   incoerente com a promessa. Agora cada combinação diz a saída real e o que faz. */
+var _out=dim();
+if(S.up2)hint.textContent="Upscale ligado: saída real "+_out+" px (ampliada a partir de 540\u00d7960)."+(S.sq?" Studio Quality também ligado (cor e nitidez).":"");
+else if(S.sq)hint.textContent="Studio Quality ligado (cor e nitidez melhores). Saída real: "+_out+" px — ligue Upscale para 1080\u00d71920.";
+else hint.textContent="Desligado. Saída real: "+_out+" px.";
+if(S.idl!==0)hint.textContent+=" Identity Lock ligado (preserva o rosto).";
 var tb=document.querySelector('#nv [data-tab=qa]');if(tb)tb.dataset.state=(S.sq||S.up2)?"on":"off"}
 c1.onclick=function(){$("qsq").checked=!S.sq;$("qsq").dispatchEvent(new Event("change"));if(S.sq&&S.qs==null)S.qs=50;qs();sync()};
 c2.onclick=function(){S.up2=S.up2?0:1;if(S.up2&&S.qs==null)S.qs=50;commit();qs();sync()};
@@ -1294,9 +1338,10 @@ function galThumbs() {
     var ws, tt;
     if (rw.length) {
       var gs = CutAILeg.groupsFor(rw, { preset: P.id, ov: {}, pos: { cx: .5, cy: .5 }, B: .09, per: P.per || 3 }, []);
-      ws = (gs[0] && gs[0].length) ? gs[0] : rw.slice(0, 3); tt = ws[0].s + .05;
+      ws = (gs[0] && gs[0].length) ? gs[0] : rw.slice(0, 3); tt = (ws[0].s + ws[ws.length - 1].e) / 2; /* Fase 11: antes tt = início+0.05 s — animações tipo "letters" (0.75 s) mostravam só 1-2 letras */
     } else { ws = Legendas.chunk("sua legenda aqui", {}); tt = .6; }
-    try { Legendas.render(g, P, [ws], tt, 360, 200, { cx: 180, cy: 100, B: 36 }); } catch (e) {}
+    var _bz = (P.st && P.st.base && P.st.base.z) || 1, _Bn = Math.min(64, 36 / Math.max(.5, _bz)); /* Fase 11: normaliza o tamanho da prévia — presets com z pequeno (ex.: 0.56) ficavam minúsculos */
+    try { Legendas.render(g, P, [ws], tt, 360, 200, { cx: 180, cy: 100, B: _Bn }); } catch (e) {}
     b.setAttribute("aria-pressed", String(S.leg.preset === P.id));
   });
 }
@@ -1485,13 +1530,13 @@ function edlegSync(force) {
     if (ls) { var v4 = st.ls != null ? Math.round(st.ls * 100) : 0; ls.value = Math.max(-2, Math.min(12, v4)); if ($("edlso")) $("edlso").textContent = CutAILeg.humanLabel("ls", +ls.value); }
     var cx = $("edcaixa"); if (cx) cx.checked = !!P.box;
   }
-  var sz = $("edsize"), so = $("edsizeo");
-  if (sz) { sz.value = Math.round(S.leg.B * 100); if (so) so.textContent = Math.round(S.leg.B * 100) + "%"; }
+  var _ef = eff(), sz = $("edsize"), so = $("edsizeo");
+  if (sz) { var _szv = Math.round(_ef.size / 540 * 100); sz.value = _szv; if (so) so.textContent = _szv + "%"; } /* Fase 11: tamanho efetivo (trecho selecionado) e não só o global */
   var pe = $("edper"), po = $("edpero");
   if (pe) { var _pv = S.leg.perUser ? (S.leg.per || 3) : (((window.CutAILeg && CutAILeg.presetById(S.leg.preset)) || {}).per || S.leg.per || 3); pe.value = _pv; if (po) po.textContent = _pv + (_pv === 1 ? " palavra" : " palavras"); }
   Array.prototype.forEach.call(document.querySelectorAll("#edleg [data-pos]"), function (b) {
     var cy = b.dataset.pos === "top" ? .24 : b.dataset.pos === "center" ? .5 : .65;
-    b.setAttribute("aria-pressed", String(Math.abs(S.leg.pos.cy - cy) < .06));
+    b.setAttribute("aria-pressed", String(Math.abs(_ef.y / 100 - cy) < .06)); /* Fase 11: posição efetiva (trecho selecionado) */
   });
 }
 function buildCats() {
@@ -1644,7 +1689,7 @@ function buildSwatches() {
   });
   var edsize = $("edsize");
   if (edsize) {
-    edsize.addEventListener("input", function () { S.leg.B = +edsize.value / 100; if ($("edsizeo")) $("edsizeo").textContent = edsize.value + "%"; try { draw(); } catch (e) {} });
+    edsize.addEventListener("input", function () { setEff(null, null, +edsize.value / 100 * 540); if ($("edsizeo")) $("edsizeo").textContent = edsize.value + "%"; try { draw(); } catch (e) {} }); /* Fase 11: slider edita o tamanho efetivo (trecho ou global) */
     edsize.addEventListener("change", function () { commit(); });
   }
   var edper = $("edper");
@@ -1654,8 +1699,7 @@ function buildSwatches() {
   }
   Array.prototype.forEach.call(document.querySelectorAll("#edleg [data-pos]"), function (b) {
     b.addEventListener("click", function () {
-      S.leg.pos.cy = b.dataset.pos === "top" ? .24 : b.dataset.pos === "center" ? .5 : .65;
-      S.leg.pos.cx = .5;
+      setEff(50, b.dataset.pos === "top" ? 24 : b.dataset.pos === "center" ? 50 : 65, null); /* Fase 11: posição efetiva (trecho ou global) */
       edApplyAndDraw();
     });
   });

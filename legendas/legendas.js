@@ -181,8 +181,8 @@ function layout(c, P, grp, W, H, o) {
   var yc = [0], j;
   for (j = 1; j < lines.length; j++) {
     var pv = lines[j - 1], cu = lines[j], stc = R[cu.role] || R.base;
-    var gb = stc.gb != null ? stc.gb : (P.gap != null ? P.gap : .12);
-    if (cu.role === pv.role && P.lgap != null) gb = P.lgap; else if (cu.role === pv.role && stc.gb == null) gb = .08;
+    var gb = stc.gb != null ? stc.gb : (P.gap != null ? P.gap : .22); /* Fase 11: padrão 0.12 -> 0.22; gb explícito do preset prevalece */
+    if (cu.role === pv.role && P.lgap != null) gb = P.lgap; else if (cu.role === pv.role && stc.gb == null) gb = .12; /* Fase 11: mesmo papel 0.08 -> 0.12 */
     yc[j] = yc[j - 1] + pv.cap / 2 + cu.cap / 2 + gb * B + (gb > 0 ? (pv.desc ? .2 * pv.sz : .03 * pv.sz) : 0);
   }
   var Hn = yc[lines.length - 1] - yc[0] + (lines[0].cap + lines[lines.length - 1].cap) / 2, maxHh = H * (P.maxh || .34);

@@ -650,5 +650,149 @@
  "folhas.degrade_ok": [
   "==",
   true
+ ],
+ "f11.abas_nao_vazias.an.paH": [
+  ">=",
+  1
+ ],
+ "f11.abas_nao_vazias.tx.paH": [
+  ">=",
+  1
+ ],
+ "f11.abas_nao_vazias.cp.paH": [
+  ">=",
+  1
+ ],
+ "f11.abas_nao_vazias.cu.paH": [
+  ">=",
+  1
+ ],
+ "f11.abas_nao_vazias.qa.paH": [
+  ">=",
+  1
+ ],
+ "f11.abas_nao_vazias.pj.paH": [
+  ">=",
+  1
+ ],
+ "f11.destaque_visivel.corHero.h": [
+  ">=",
+  40
+ ],
+ "f11.destaque_visivel.corHeroBtns": [
+  "==",
+  12
+ ],
+ "f11.destaque_visivel.corHero.dentroDetails": [
+  "==",
+  false
+ ],
+ "f11.destaque_visivel.pnSemRolagemH": [
+  "==",
+  true
+ ],
+ "f11.grade_sem_sobreposicao.cartoes": [
+  "==",
+  45
+ ],
+ "f11.grade_sem_sobreposicao.sobreposicoes": [
+  "==",
+  0
+ ],
+ "f11.grade_sem_sobreposicao.nomesCortados": [
+  "==",
+  0
+ ],
+ "f11.grade_sem_sobreposicao.minimalBoldTinta": [
+  ">=",
+  500
+ ],
+ "f11.pausa_fundo.pausado": [
+  "==",
+  true
+ ],
+ "f11.pausa_fundo.mediaSessionLimpo": [
+  "==",
+  true
+ ],
+ "f11.selecao_previa.toque.selC": [
+  ">=",
+  0
+ ],
+ "f11.selecao_previa.toque.sbxVisivel": [
+  "==",
+  true
+ ],
+ "f11.selecao_previa.toque.subEditarLegenda": [
+  "==",
+  "true"
+ ],
+ "f11.selecao_previa.arrastar.x_depois": [
+  ">=",
+  51
+ ],
+ "f11.selecao_previa.alca.size_depois": [
+  ">=",
+  49
+ ],
+ "f11.selecao_previa.pinca.size_depois": [
+  ">=",
+  56
+ ],
+ "f11.selecao_previa.deselecionar.selC": [
+  "==",
+  -1
+ ],
+ "f11.selecao_previa.excluir.clips_depois": [
+  "==",
+  17
+ ],
+ "f11.sem_perda_reload.temVideo": [
+  "==",
+  true
+ ],
+ "f11.sem_perda_reload.nPalavras": [
+  "==",
+  38
+ ],
+ "f11.sem_perda_reload.size_depois": [
+  "==",
+  64.8
+ ],
+ "f11.motor_linhas.linhas": [
+  "==",
+  2
+ ],
+ "f11.motor_linhas.vaoEmB": [
+  ">=",
+  0.18
+ ],
+ "f11.cortes_sem_corte.cortados": [
+  "==",
+  []
+ ],
+ "f11.larguras_360_430.360x844.an.paH": [
+  ">=",
+  1
+ ],
+ "f11.larguras_360_430.360x844.tx.paH": [
+  ">=",
+  1
+ ],
+ "f11.larguras_360_430.360x844.pnSemRolagemH": [
+  "==",
+  true
+ ],
+ "f11.larguras_360_430.430x844.an.paH": [
+  ">=",
+  1
+ ],
+ "f11.larguras_360_430.430x844.tx.paH": [
+  ">=",
+  1
+ ],
+ "f11.larguras_360_430.430x844.pnSemRolagemH": [
+  "==",
+  true
  ]
 }
