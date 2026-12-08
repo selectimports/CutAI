@@ -1,0 +1,1762 @@
+[
+ {
+  "id": "branco-1",
+  "nome": "Branco 1",
+  "cat": "Limpas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Essa é a sua legenda em movimento",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.9,
+    "ls": -0.06,
+    "sp": 0.22,
+    "an": "blur"
+   }
+  },
+  "act": {
+   "mode": "dim",
+   "dim": 0.62
+  }
+ },
+ {
+  "id": "branco-destaque",
+  "nome": "Branco Destaque",
+  "cat": "Limpas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Pare de perder dinheiro hoje",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.88,
+    "ls": -0.03,
+    "tt": "u",
+    "an": "pop"
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#FFE14D",
+   "sc": 1.12
+  }
+ },
+ {
+  "id": "fernando-luz",
+  "nome": "Fernando Luz",
+  "cat": "Premium",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "longest",
+  "v": "speak",
+  "demo": "Talvez você esteja aqui",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.95,
+    "ls": -0.045,
+    "tt": "l",
+    "an": "pop"
+   },
+   "hero": {
+    "w": 400,
+    "i": 1,
+    "z": 1.05,
+    "ls": -0.03
+   }
+  }
+ },
+ {
+  "id": "dynamic-bold",
+  "nome": "Dynamic Bold",
+  "cat": "Virais",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "isso vale *meses* de trabalho",
+  "st": {
+   "sm": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.62,
+    "ls": -0.03,
+    "tt": "l",
+    "an": "rise"
+   },
+   "hero": {
+    "z": 1.55,
+    "c": "#c8ff3c",
+    "an": "pop",
+    "ls": -0.045,
+    "kick": 0.2
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "hero": {
+      "c": "#ffe14a"
+     }
+    }
+   },
+   {
+    "st": {
+     "hero": {
+      "c": "#ff7ad9"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "minimal-bold",
+  "nome": "Minimal Bold",
+  "cat": "Limpas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "você esteja passando por isso",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 700,
+    "z": 0.56,
+    "ls": 0.09,
+    "tt": "u",
+    "an": "letters",
+    "sp": 0.34
+   }
+  }
+ },
+ {
+  "id": "smart-type",
+  "nome": "Smart Type",
+  "cat": "Virais",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "vale a pena *COMPARTILHAR* isso",
+  "st": {
+   "sm": {
+    "f": "Poppins",
+    "w": 500,
+    "z": 0.4,
+    "ls": 0.06,
+    "an": "rise"
+   },
+   "hero": {
+    "z": 1.4,
+    "w": 800,
+    "tt": "u",
+    "c": "#2cff48",
+    "ls": -0.03,
+    "gl": {
+     "c": "#00ff22",
+     "b": 0.5
+    },
+    "an": "pop",
+    "sh": null,
+    "kick": 0.22
+   }
+  }
+ },
+ {
+  "id": "editorial-amarelo",
+  "nome": "Editorial Amarelo",
+  "cat": "Elegantes",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "dois *meses* sem postar",
+  "st": {
+   "sm": {
+    "f": "Playfair Display",
+    "w": 400,
+    "i": 1,
+    "z": 0.82,
+    "tt": "l",
+    "an": "blur"
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 800,
+    "i": 0,
+    "z": 1.9,
+    "tt": "l",
+    "ls": -0.02,
+    "c": "#ffd23c",
+    "an": "blur",
+    "kick": 0.12
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "hero": {
+      "c": "#fff"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "mint-pop",
+  "nome": "Mint Pop",
+  "cat": "Criativas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "uns dois meses e eu",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 500,
+    "z": 0.92,
+    "ls": -0.02,
+    "tt": "l",
+    "c": "#e9fff0",
+    "an": "pop"
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#7dffb5",
+   "sc": 1.1
+  },
+  "jit": {
+   "r": 1.2,
+   "x": 0.03,
+   "y": 0.02
+  }
+ },
+ {
+  "id": "amarelo-glow",
+  "nome": "Amarelo Glow",
+  "cat": "Virais",
+  "origem": "app",
+  "per": 2,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "isso vai mudar",
+  "st": {
+   "base": {
+    "f": "Outfit",
+    "w": 800,
+    "z": 1.08,
+    "ls": -0.045,
+    "tt": "l",
+    "c": "#ffe14a",
+    "gl": {
+     "c": "#ffd000",
+     "b": 0.5
+    },
+    "an": "blur",
+    "sh": null
+   }
+  }
+ },
+ {
+  "id": "essential-italico",
+  "nome": "Essential Itálico",
+  "cat": "Premium",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "chamado *Essential* Captions.",
+  "st": {
+   "sm": {
+    "f": "Inter",
+    "w": 600,
+    "i": 1,
+    "z": 0.62,
+    "ls": -0.04,
+    "an": "rise",
+    "al": "rand"
+   },
+   "hero": {
+    "f": "Inter",
+    "w": 900,
+    "i": 1,
+    "z": 2.15,
+    "ls": -0.06,
+    "an": "mask",
+    "kick": 0.16
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "sm": {
+      "al": "l"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "laranja-serifa",
+  "nome": "Laranja Glow + Serifa",
+  "cat": "Premium",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "meio *vazio* simples demais?",
+  "st": {
+   "pre": {
+    "f": "Poppins",
+    "w": 500,
+    "z": 0.64,
+    "tt": "l",
+    "ls": -0.02,
+    "an": "rise"
+   },
+   "hero": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 2.2,
+    "tt": "l",
+    "ls": -0.05,
+    "c": [
+     "#ffc23a",
+     "#f08a0a"
+    ],
+    "gl": {
+     "c": "rgba(255,150,20,.75)",
+     "b": 0.3
+    },
+    "an": "blur",
+    "kick": 0.2
+   },
+   "post": {
+    "f": "Playfair Display",
+    "w": 800,
+    "i": 1,
+    "z": 1.1,
+    "c": "#F5C37A",
+    "tt": "l",
+    "an": "blur",
+    "ls": -0.02
+   }
+  }
+ },
+ {
+  "id": "dinamica-classica",
+  "nome": "Dinâmica Clássica",
+  "cat": "Premium",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "se eu fosse *começar* agora",
+  "st": {
+   "sm": {
+    "f": "Poppins",
+    "w": 600,
+    "z": 0.64,
+    "i": "rand",
+    "ls": -0.03,
+    "an": "rise",
+    "al": "rand",
+    "ox": 0.02
+   },
+   "hero": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 2.0,
+    "ls": -0.035,
+    "an": "blur",
+    "kick": 0.14
+   }
+  }
+ },
+ {
+  "id": "contorno",
+  "nome": "Contorno Adesivo",
+  "cat": "Clássicas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Isso muda tudo agora",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.9,
+    "tt": "u",
+    "an": "pop",
+    "ls": -0.01,
+    "s": {
+     "w": 0.07,
+     "c": "#000"
+    },
+    "s2": {
+     "w": 0.14,
+     "c": "#fff"
+    },
+    "sh": {
+     "c": "rgba(0,0,0,.5)",
+     "b": 0.2,
+     "y": 0.06
+    },
+    "kick": 0.14
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#ffffff",
+   "sc": 1.08
+  },
+  "jit": {
+   "r": 1.6,
+   "x": 0.03,
+   "y": 0.02
+  }
+ },
+ {
+  "id": "marcador",
+  "nome": "Marcador",
+  "cat": "Clássicas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Essa é a sua legenda",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.88,
+    "tt": "u",
+    "an": "pop",
+    "s": {
+     "w": 0.07,
+     "c": "#000"
+    }
+   }
+  },
+  "act": {
+   "mode": "marker",
+   "c": "#FFE14D",
+   "tc": "#111",
+   "sc": 1.06
+  }
+ },
+ {
+  "id": "karaoke",
+  "nome": "Karaokê",
+  "cat": "Clássicas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "dim",
+  "demo": "Cante junto com a palavra",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.9,
+    "tt": "u",
+    "an": "fade",
+    "s": {
+     "w": 0.07,
+     "c": "#000"
+    }
+   }
+  },
+  "act": {
+   "mode": "karaoke",
+   "c": "#ffd84d",
+   "keep": true
+  },
+  "dm": 0.5
+ },
+ {
+  "id": "empilhado",
+  "nome": "Empilhado",
+  "cat": "Clássicas",
+  "origem": "app",
+  "per": 3,
+  "layout": "col",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Uma palavra por vez",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.95,
+    "tt": "u",
+    "an": "pop",
+    "ls": -0.01,
+    "s": {
+     "w": 0.07,
+     "c": "#000"
+    },
+    "kick": 0.16
+   },
+   "alt": {
+    "c": "#FFE14D"
+   }
+  },
+  "act": {
+   "mode": "dim",
+   "dim": 0.65
+  },
+  "lgap": 0.12,
+  "cyc": true
+ },
+ {
+  "id": "simples",
+  "nome": "Simples",
+  "cat": "Limpas",
+  "origem": "app",
+  "per": 4,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Essa legenda é discreta e clara",
+  "st": {
+   "base": {
+    "f": "Montserrat",
+    "w": 600,
+    "z": 0.64,
+    "ls": -0.005,
+    "an": "rise",
+    "s": {
+     "w": 0.075,
+     "c": "rgba(0,0,0,.85)"
+    },
+    "sh": {
+     "c": "rgba(0,0,0,.45)",
+     "b": 0.3,
+     "y": 0.06
+    }
+   }
+  },
+  "act": {
+   "mode": "dim",
+   "dim": 0.8
+  }
+ },
+ {
+  "id": "acento-serifado",
+  "nome": "Acento Serifado",
+  "cat": "Elegantes",
+  "origem": "app",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "O *segredo* está aqui",
+  "st": {
+   "sm": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.62,
+    "tt": "u",
+    "ls": 0.04,
+    "an": "rise"
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 800,
+    "i": 1,
+    "z": 2.1,
+    "tt": "l",
+    "c": "#ffd84d",
+    "an": "blur",
+    "ls": -0.02,
+    "kick": 0.14
+   }
+  }
+ },
+ {
+  "id": "caixa-vermelha",
+  "nome": "Caixa Vermelha",
+  "cat": "Clássicas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "group",
+  "demo": "Atenção a este detalhe",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.82,
+    "tt": "u",
+    "an": "track",
+    "sh": null,
+    "kick": 0.1
+   }
+  },
+  "box": {
+   "scope": "block",
+   "c": [
+    "#ff4a3d",
+    "#c1121c"
+   ],
+   "b2": "rgba(255,255,255,.3)",
+   "in": 0.2,
+   "bw2": 0.02,
+   "px": 0.55,
+   "py": 0.3,
+   "r": 0.14,
+   "sh": "rgba(120,0,0,.5)"
+  },
+  "fit": 0.84,
+  "act": {
+   "mode": "color",
+   "c": "#fff3b0",
+   "sc": 1.05
+  }
+ },
+ {
+  "id": "vidro",
+  "nome": "Vidro",
+  "cat": "Premium",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "group",
+  "demo": "Uma legenda com acabamento de vidro",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 700,
+    "z": 0.8,
+    "ls": -0.02,
+    "an": "rise",
+    "sh": null
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#ffffff",
+   "sc": 1.06
+  },
+  "box": {
+   "scope": "block",
+   "c": "rgba(20,20,24,.52)",
+   "b": "rgba(255,255,255,.24)",
+   "bw": 0.025,
+   "px": 0.6,
+   "py": 0.34,
+   "r": 0.5,
+   "sh": "rgba(0,0,0,.35)"
+  },
+  "fit": 0.8
+ },
+ {
+  "id": "neon",
+  "nome": "Neon",
+  "cat": "Criativas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Brilhando no escuro agora",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 700,
+    "z": 0.9,
+    "ls": -0.02,
+    "c": "#eaf8ff",
+    "gl": {
+     "c": "#7ee8ff",
+     "b": 0.5,
+     "act": true
+    },
+    "an": "blur",
+    "sh": null
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#ff5ad2",
+   "sc": 1.08
+  }
+ },
+ {
+  "id": "jornal",
+  "nome": "Jornal",
+  "cat": "Clássicas",
+  "origem": "app",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "group",
+  "demo": "Últimas notícias do dia",
+  "st": {
+   "base": {
+    "f": "DM Serif Display",
+    "w": 400,
+    "z": 0.88,
+    "c": "#1a1a19",
+    "an": "fade",
+    "sh": null
+   }
+  },
+  "act": {
+   "mode": "underline",
+   "c": "#9a2a22",
+   "h": 0.09
+  },
+  "box": {
+   "scope": "block",
+   "c": [
+    "#f7f4ea",
+    "#e8e3d3"
+   ],
+   "b": "#1a1a19",
+   "bw": 0.045,
+   "b2": "#1a1a19",
+   "in": 0.22,
+   "bw2": 0.014,
+   "px": 0.62,
+   "py": 0.34,
+   "r": 0.06,
+   "sh": "rgba(0,0,0,.35)"
+  },
+  "fit": 0.82
+ },
+ {
+  "id": "amarelo-cinema",
+  "nome": "Amarelo Cinema",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 5,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "Como ter *essa cor* no iPhone",
+  "st": {
+   "pre": {
+    "f": "Anton",
+    "w": 400,
+    "z": 1.75,
+    "tt": "u",
+    "c": "#FFD21A",
+    "ls": 0.005,
+    "an": "mask",
+    "sh": {
+     "c": "rgba(0,0,0,.5)",
+     "b": 0.22,
+     "y": 0.05
+    }
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 500,
+    "i": 1,
+    "z": 1.5,
+    "tt": "l",
+    "c": "#F4ECDD",
+    "ls": -0.035,
+    "an": "blur",
+    "gb": -0.4,
+    "sh": {
+     "c": "rgba(0,0,0,.7)",
+     "b": 0.34,
+     "y": 0.08
+    },
+    "kick": 0.1
+   },
+   "post": {
+    "f": "Anton",
+    "w": 400,
+    "z": 1.75,
+    "tt": "u",
+    "c": "#FFD21A",
+    "ls": 0.005,
+    "an": "mask",
+    "gb": -0.3,
+    "sh": {
+     "c": "rgba(0,0,0,.5)",
+     "b": 0.22,
+     "y": 0.05
+    }
+   }
+  },
+  "fit": 0.92,
+  "vars": [
+   {
+    "st": {
+     "pre": {
+      "c": "#F4ECDD"
+     },
+     "post": {
+      "c": "#F4ECDD"
+     },
+     "hero": {
+      "c": "#FFD21A"
+     }
+    }
+   },
+   {
+    "st": {
+     "hero": {
+      "z": 1.75,
+      "an": "letters"
+     },
+     "pre": {
+      "an": "blur"
+     },
+     "post": {
+      "an": "blur"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "creme-cinema",
+  "nome": "Creme Cinema",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 5,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "você só aperta *O REC*",
+  "st": {
+   "pre": {
+    "f": "Playfair Display",
+    "w": 600,
+    "i": 1,
+    "z": 1.25,
+    "tt": "l",
+    "c": "#FFD21A",
+    "ls": -0.03,
+    "an": "blur"
+   },
+   "hero": {
+    "f": "Anton",
+    "w": 400,
+    "z": 2.55,
+    "tt": "u",
+    "c": "#F4ECDD",
+    "ls": 0.005,
+    "an": "mask",
+    "gb": -0.12,
+    "sh": {
+     "c": "rgba(0,0,0,.7)",
+     "b": 0.34,
+     "y": 0.08
+    },
+    "kick": 0.2
+   },
+   "post": {
+    "f": "Playfair Display",
+    "w": 600,
+    "i": 1,
+    "z": 1.25,
+    "tt": "l",
+    "c": "#FFD21A",
+    "ls": -0.03,
+    "an": "blur"
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "hero": {
+      "c": "#FFD21A"
+     },
+     "pre": {
+      "c": "#F4ECDD"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "bicolor-cinema",
+  "nome": "Bicolor Cinema",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 2,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "Apple Log",
+  "st": {
+   "base": {
+    "f": "Anton",
+    "w": 400,
+    "z": 1.9,
+    "tt": "u",
+    "c": "#FFD21A",
+    "an": "mask",
+    "sh": {
+     "c": "rgba(0,0,0,.5)",
+     "b": 0.22,
+     "y": 0.05
+    }
+   },
+   "alt": {
+    "c": "#F4ECDD",
+    "dl": 0.02
+   }
+  },
+  "cyc": true,
+  "vars": [
+   {
+    "cyc": false,
+    "st": {
+     "base": {
+      "tail": {
+       "c": "#F4ECDD",
+       "r": 0.5
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "mini-amarelo",
+  "nome": "Mini Amarelo",
+  "cat": "Limpas",
+  "origem": "novo",
+  "per": 2,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "gravação aplicativo câmera",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 0.62,
+    "tt": "l",
+    "c": "#FFD21A",
+    "ls": -0.02,
+    "an": "rise"
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "base": {
+      "c": "#fff"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "essential-tight",
+  "nome": "Essential Tight",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "tá vendo essas *legendas* aqui?",
+  "st": {
+   "sm": {
+    "f": "Inter",
+    "w": 700,
+    "z": 0.6,
+    "ls": -0.045,
+    "an": "mask",
+    "al": "rand",
+    "ox": 0.02
+   },
+   "hero": {
+    "f": "Inter",
+    "w": 800,
+    "z": 2.25,
+    "ls": -0.07,
+    "an": "mask",
+    "dl": 0.03,
+    "kick": 0.14
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "sm": {
+      "al": "l"
+     },
+     "hero": {
+      "an": "blur"
+     }
+    }
+   },
+   {
+    "st": {
+     "hero": {
+      "i": 1,
+      "ls": -0.06
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "vazio-glow",
+  "nome": "Vazio Glow",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "meio *vazio* simples",
+  "st": {
+   "sm": {
+    "f": "Poppins",
+    "w": 600,
+    "z": 0.58,
+    "tt": "l",
+    "ls": -0.02,
+    "an": "rise",
+    "al": "l",
+    "ox": 0.02
+   },
+   "post": {
+    "al": "r",
+    "ox": -0.02
+   },
+   "hero": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 2.4,
+    "tt": "l",
+    "ls": -0.05,
+    "c": [
+     "#ffc83d",
+     "#ff8a00"
+    ],
+    "gl": {
+     "c": "rgba(255,140,0,.8)",
+     "b": 0.38
+    },
+    "an": "spring",
+    "kick": 0.22
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "sm": {
+      "al": "r"
+     },
+     "post": {
+      "al": "l"
+     }
+    }
+   },
+   {
+    "st": {
+     "hero": {
+      "c": [
+       "#ff8ad8",
+       "#ff2e9a"
+      ],
+      "gl": {
+       "c": "rgba(255,60,170,.8)",
+       "b": 0.38
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "titulos-virais",
+  "nome": "Títulos Virais",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "títulos *virais*",
+  "st": {
+   "pre": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 1.7,
+    "tt": "l",
+    "ls": -0.045,
+    "c": "#ffa31a",
+    "gl": {
+     "c": "#ff8a00",
+     "b": 0.28
+    },
+    "an": "blur",
+    "sh": null
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 600,
+    "i": 1,
+    "z": 2.0,
+    "tt": "l",
+    "ls": -0.03,
+    "c": "#fff",
+    "gb": -0.14,
+    "an": "blur",
+    "kick": 0.12
+   },
+   "post": {
+    "f": "Poppins",
+    "w": 800,
+    "z": 1.7,
+    "tt": "l",
+    "ls": -0.045,
+    "c": "#ffa31a",
+    "gl": {
+     "c": "#ff8a00",
+     "b": 0.28
+    },
+    "an": "blur",
+    "sh": null
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "pre": {
+      "c": "#fff",
+      "gl": null
+     },
+     "post": {
+      "c": "#fff",
+      "gl": null
+     },
+     "hero": {
+      "c": "#ffa31a",
+      "gl": {
+       "c": "#ff8a00",
+       "b": 0.3
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "fantasma",
+  "nome": "Fantasma",
+  "cat": "Limpas",
+  "origem": "novo",
+  "per": 4,
+  "layout": "flow",
+  "pick": "none",
+  "v": "dim",
+  "demo": "se você grava e sente que",
+  "st": {
+   "base": {
+    "f": "Poppins",
+    "w": 600,
+    "z": 0.64,
+    "tt": "l",
+    "ls": -0.01,
+    "an": "blur",
+    "d": 0.6
+   }
+  },
+  "dm": 0.2,
+  "vars": [
+   {
+    "st": {
+     "base": {
+      "an": "letters"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "numero-serifa",
+  "nome": "Número + Serifa",
+  "cat": "Elegantes",
+  "origem": "novo",
+  "per": 2,
+  "layout": "flow",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "*2* minutos",
+  "st": {
+   "base": {
+    "f": "Playfair Display",
+    "w": 500,
+    "i": 1,
+    "z": 0.8,
+    "c": "#F3ECDE",
+    "tt": "l",
+    "an": "blur",
+    "ls": -0.01
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 600,
+    "i": 1,
+    "z": 1.35,
+    "c": "#fff",
+    "tt": "l",
+    "ls": -0.03,
+    "an": "blur"
+   },
+   "num": {
+    "z": 3.3,
+    "ls": -0.04,
+    "tt": "n",
+    "kick": 0.18
+   }
+  }
+ },
+ {
+  "id": "serifa-creme",
+  "nome": "Serifa Creme",
+  "cat": "Elegantes",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "as minhas *legendas,*",
+  "st": {
+   "pre": {
+    "f": "Poppins",
+    "w": 700,
+    "z": 0.66,
+    "ls": -0.03,
+    "tt": "l",
+    "an": "rise"
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 500,
+    "i": 1,
+    "z": 2.15,
+    "tt": "l",
+    "c": "#F3EAD7",
+    "ls": -0.035,
+    "an": "blur",
+    "gb": -0.04,
+    "kick": 0.1
+   },
+   "post": {
+    "f": "Poppins",
+    "w": 700,
+    "z": 0.66,
+    "ls": -0.03,
+    "tt": "l",
+    "an": "rise"
+   }
+  }
+ },
+ {
+  "id": "numero-laranja",
+  "nome": "Número Laranja",
+  "cat": "Virais",
+  "origem": "novo",
+  "per": 2,
+  "layout": "flow",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "*15* agentes",
+  "st": {
+   "base": {
+    "f": "Montserrat",
+    "w": 800,
+    "z": 1.0,
+    "tt": "u",
+    "ls": 0.02,
+    "sp": 0.3,
+    "an": "rise"
+   },
+   "hero": {},
+   "num": {
+    "z": 2.3,
+    "ls": -0.03,
+    "c": [
+     "#ffa23c",
+     "#e8451c"
+    ],
+    "an": "pop",
+    "kick": 0.2
+   }
+  }
+ },
+ {
+  "id": "legenda-limpa",
+  "nome": "Legenda Limpa",
+  "cat": "Limpas",
+  "origem": "novo",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "também não consegue subir uma campanha",
+  "st": {
+   "base": {
+    "f": "Montserrat",
+    "w": 700,
+    "z": 0.68,
+    "ls": -0.01,
+    "an": "fade",
+    "sh": {
+     "c": "rgba(0,0,0,.6)",
+     "b": 0.3,
+     "y": 0.06
+    }
+   }
+  }
+ },
+ {
+  "id": "pilula-deslizante",
+  "nome": "Pílula Deslizante",
+  "cat": "Premium",
+  "origem": "novo",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "dim",
+  "demo": "se eu fosse começar agora",
+  "st": {
+   "base": {
+    "f": "Inter",
+    "w": 800,
+    "z": 1.0,
+    "tt": "l",
+    "ls": -0.035,
+    "an": "fade"
+   }
+  },
+  "act": {
+   "mode": "pill",
+   "c": "#7c5cff",
+   "r": 0.32,
+   "sh": "rgba(124,92,255,.5)"
+  },
+  "dm": 0.55
+ },
+ {
+  "id": "amarelo-viral",
+  "nome": "Amarelo Viral",
+  "cat": "Virais",
+  "origem": "novo",
+  "per": 2,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "perder dinheiro hoje",
+  "st": {
+   "base": {
+    "f": "Anton",
+    "w": 400,
+    "z": 1.85,
+    "tt": "u",
+    "an": "pop",
+    "s": {
+     "w": 0.07,
+     "c": "#000"
+    },
+    "sh": {
+     "c": "#000",
+     "b": 0,
+     "y": 0.06
+    },
+    "kick": 0.14
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#FFE600",
+   "sc": 1.1
+  },
+  "vars": [
+   {
+    "act": {
+     "mode": "color",
+     "c": "#00E5FF",
+     "sc": 1.1
+    }
+   }
+  ],
+  "jit": {
+   "r": 1.8,
+   "x": 0.03,
+   "y": 0.02
+  }
+ },
+ {
+  "id": "bebas-vermelho",
+  "nome": "Bebas Vermelho",
+  "cat": "Virais",
+  "origem": "novo",
+  "per": 2,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "isso muda tudo",
+  "st": {
+   "base": {
+    "f": "Bebas Neue",
+    "w": 400,
+    "z": 2.4,
+    "tt": "u",
+    "ls": 0.02,
+    "an": "pop",
+    "kick": 0.12
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#ff3b30",
+   "sc": 1.06
+  },
+  "vars": [
+   {
+    "act": {
+     "mode": "color",
+     "c": "#ffd400",
+     "sc": 1.06
+    }
+   }
+  ]
+ },
+ {
+  "id": "barra-noticia",
+  "nome": "Barra de Notícia",
+  "cat": "Virais",
+  "origem": "novo",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "últimas notícias",
+  "st": {
+   "base": {
+    "f": "Oswald",
+    "w": 600,
+    "z": 1.1,
+    "tt": "u",
+    "ls": 0.02,
+    "an": "rise",
+    "sh": null
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#ffd400"
+  },
+  "box": {
+   "scope": "line",
+   "c": "rgba(0,0,0,.82)",
+   "px": 0.42,
+   "py": 0.13,
+   "r": 0.1
+  },
+  "lgap": 0.3
+ },
+ {
+  "id": "script-romantico",
+  "nome": "Script Romântico",
+  "cat": "Criativas",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "Feito com *amor* para você",
+  "st": {
+   "sm": {
+    "f": "Poppins",
+    "w": 600,
+    "z": 0.5,
+    "tt": "u",
+    "ls": 0.22,
+    "an": "fade",
+    "gl": {
+     "c": "#ff5aaa",
+     "b": 0.4
+    },
+    "sh": null
+   },
+   "hero": {
+    "f": "Great Vibes",
+    "w": 400,
+    "z": 2.6,
+    "c": "#ffd1e6",
+    "gl": {
+     "c": "#ff5aaa",
+     "b": 0.45
+    },
+    "an": "letters",
+    "sp": 0.3,
+    "sh": null,
+    "kick": 0.08,
+    "d": 1.0
+   }
+  }
+ },
+ {
+  "id": "ouro-italico",
+  "nome": "Ouro Itálico",
+  "cat": "Elegantes",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "se eu fosse *começar* agora",
+  "st": {
+   "sm": {
+    "f": "Inter",
+    "w": 800,
+    "z": 0.85,
+    "tt": "l",
+    "ls": -0.03,
+    "an": "rise"
+   },
+   "hero": {
+    "f": "Playfair Display",
+    "w": 800,
+    "i": 1,
+    "z": 2.5,
+    "tt": "l",
+    "ls": -0.03,
+    "c": "#f6f13b",
+    "an": "blur",
+    "kick": 0.16
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "hero": {
+      "c": "#fff"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "vogue",
+  "nome": "Vogue",
+  "cat": "Elegantes",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "Uma nova *HISTÓRIA* começa aqui",
+  "st": {
+   "sm": {
+    "f": "Cinzel",
+    "w": 600,
+    "z": 0.58,
+    "tt": "u",
+    "ls": 0.2,
+    "an": "fade"
+   },
+   "hero": {
+    "f": "Cinzel",
+    "w": 800,
+    "z": 2.0,
+    "tt": "u",
+    "ls": 0.02,
+    "an": "track",
+    "kick": 0.06
+   }
+  }
+ },
+ {
+  "id": "manchete",
+  "nome": "Manchete",
+  "cat": "Elegantes",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "Essa *CAMPANHA* ela tem",
+  "st": {
+   "sm": {
+    "f": "Playfair Display",
+    "w": 700,
+    "z": 0.74,
+    "an": "fade"
+   },
+   "hero": {
+    "f": "Bodoni Moda",
+    "w": 800,
+    "z": 2.2,
+    "tt": "u",
+    "c": "#fff",
+    "gl": {
+     "c": "rgba(255,140,50,.55)",
+     "b": 0.35
+    },
+    "an": "zoom",
+    "sh": null,
+    "kick": 0.14
+   }
+  }
+ },
+ {
+  "id": "impacto",
+  "nome": "Impacto",
+  "cat": "Virais",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "que pagar o teto *DO INSS*",
+  "st": {
+   "sm": {
+    "f": "Montserrat",
+    "w": 700,
+    "z": 0.92,
+    "tt": "l",
+    "an": "rise"
+   },
+   "hero": {
+    "f": "Archivo Black",
+    "w": 400,
+    "z": 2.1,
+    "tt": "u",
+    "an": "pop",
+    "kick": 0.2
+   }
+  },
+  "vars": [
+   {
+    "st": {
+     "hero": {
+      "c": "#ffe600"
+     }
+    }
+   }
+  ]
+ },
+ {
+  "id": "divertido",
+  "nome": "Divertido",
+  "cat": "Criativas",
+  "origem": "novo",
+  "per": 3,
+  "layout": "flow",
+  "pick": "none",
+  "v": "speak",
+  "demo": "bom dia meu bem",
+  "st": {
+   "base": {
+    "f": "Pacifico",
+    "w": 400,
+    "z": 1.5,
+    "an": "tilt",
+    "sh": {
+     "c": "#7c1d6f",
+     "b": 0,
+     "x": 0.05,
+     "y": 0.05
+    }
+   }
+  },
+  "act": {
+   "mode": "color",
+   "c": "#ff7ab8",
+   "sc": 1.1
+  },
+  "vars": [
+   {
+    "act": {
+     "mode": "color",
+     "c": "#7fe3ff",
+     "sc": 1.1
+    }
+   }
+  ],
+  "jit": {
+   "r": 3,
+   "x": 0.04,
+   "y": 0.03
+  }
+ },
+ {
+  "id": "cinema-dourado",
+  "nome": "Cinema Dourado",
+  "cat": "Elegantes",
+  "origem": "novo",
+  "per": 3,
+  "layout": "stack",
+  "pick": "auto",
+  "v": "speak",
+  "demo": "O que você *sempre* quis",
+  "st": {
+   "sm": {
+    "f": "Cormorant Garamond",
+    "w": 600,
+    "i": 1,
+    "z": 1.0,
+    "tt": "l",
+    "c": "#f4e9d2",
+    "an": "fade"
+   },
+   "hero": {
+    "f": "Bodoni Moda",
+    "w": 700,
+    "i": 1,
+    "z": 2.4,
+    "tt": "l",
+    "ls": -0.02,
+    "c": [
+     "#fff2c4",
+     "#d9a441"
+    ],
+    "gl": {
+     "c": "rgba(217,164,65,.5)",
+     "b": 0.25
+    },
+    "an": "blur",
+    "sh": null,
+    "kick": 0.1
+   }
+  }
+ }
+]

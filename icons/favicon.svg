@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fce733"/>
+      <stop offset="1" stop-color="#fbba1a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="#0e0e10"/>
+  <!-- borda de traços amarelos (traços curtos, espaçados) -->
+  <rect x="30" y="30" width="452" height="452" rx="92" fill="none" stroke="#ffe14a" stroke-width="11" stroke-dasharray="30 28"/>
+  <!-- C em gradiente: arco de 270 graus, abertura à direita -->
+  <path d="M 313 166 A 110 110 0 1 0 313 346" fill="none" stroke="url(#g)" stroke-width="62" stroke-linecap="round"/>
+  <!-- play no centro do C -->
+  <path d="M 258 214 L 258 298 Q 258 310 268 304 L 322 262 Q 332 256 322 250 L 268 208 Q 258 202 258 214 Z" fill="url(#g)"/>
+</svg>

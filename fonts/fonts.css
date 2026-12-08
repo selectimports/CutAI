@@ -1,5 +1,146 @@
-/* Fontes do CutAI.
-   Este arquivo é gerado por `node tools/baixar-fontes.mjs` (baixa woff2 latin e latin-ext e escreve os @font-face aqui).
-   Enquanto as fontes não forem baixadas, o app usa as fontes do Google (link no index.html) e, sem internet,
-   cai para fontes do sistema com métrica parecida. */
-:root{--fonte-fallback:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+/* Fontes do app — geradas automaticamente. Uso: font-family: "Playfair Display", serif; */
+/* Playfair Display */
+@font-face{font-family:"Playfair Display";src:url("fonts/elegantes/Playfair_Display/PlayfairDisplay-Italic-VariableFont_wght.woff") format("woff");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/elegantes/Playfair_Display/PlayfairDisplay-VariableFont_wght.woff") format("woff");font-weight:400 900;font-style:normal;font-display:swap}
+
+/* Cormorant Garamond */
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/elegantes/Cormorant_Garamond/CormorantGaramond-Italic-VariableFont_wght.woff") format("woff");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url("fonts/elegantes/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.woff") format("woff");font-weight:300 700;font-style:normal;font-display:swap}
+
+/* Bodoni Moda */
+@font-face{font-family:"Bodoni Moda";src:url("fonts/elegantes/Bodoni_Moda/BodoniModa-Italic-VariableFont_opsz-wght.woff") format("woff");font-weight:400 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Bodoni Moda";src:url("fonts/elegantes/Bodoni_Moda/BodoniModa-VariableFont_opsz-wght.woff") format("woff");font-weight:400 900;font-style:normal;font-display:swap}
+
+/* DM Serif Display */
+@font-face{font-family:"DM Serif Display";src:url("fonts/elegantes/DM_Serif_Display/DMSerifDisplay-Italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Serif Display";src:url("fonts/elegantes/DM_Serif_Display/DMSerifDisplay-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Cinzel */
+@font-face{font-family:"Cinzel";src:url("fonts/elegantes/Cinzel/Cinzel-VariableFont_wght.woff") format("woff");font-weight:400 900;font-style:normal;font-display:swap}
+
+/* Prata */
+@font-face{font-family:"Prata";src:url("fonts/elegantes/Prata/Prata-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Lora */
+@font-face{font-family:"Lora";src:url("fonts/elegantes/Lora/Lora-Italic-VariableFont_wght.woff") format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Lora";src:url("fonts/elegantes/Lora/Lora-VariableFont_wght.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* Libre Baskerville */
+@font-face{font-family:"Libre Baskerville";src:url("fonts/elegantes/Libre_Baskerville/LibreBaskerville-Italic-VariableFont_wght.woff") format("woff");font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url("fonts/elegantes/Libre_Baskerville/LibreBaskerville-VariableFont_wght.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* Abril Fatface */
+@font-face{font-family:"Abril Fatface";src:url("fonts/elegantes/Abril_Fatface/AbrilFatface-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Anton */
+@font-face{font-family:"Anton";src:url("fonts/titulos/Anton/Anton-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Bebas Neue */
+@font-face{font-family:"Bebas Neue";src:url("fonts/titulos/Bebas_Neue/BebasNeue-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Oswald */
+@font-face{font-family:"Oswald";src:url("fonts/titulos/Oswald/Oswald-VariableFont_wght.woff") format("woff");font-weight:200 700;font-style:normal;font-display:swap}
+
+/* League Spartan */
+@font-face{font-family:"League Spartan";src:url("fonts/titulos/League_Spartan/LeagueSpartan-VariableFont_wght.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Archivo Black */
+@font-face{font-family:"Archivo Black";src:url("fonts/titulos/Archivo_Black/ArchivoBlack-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Barlow Condensed */
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Black.woff") format("woff");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-BlackItalic.woff") format("woff");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-BoldItalic.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraBold.woff") format("woff");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraBoldItalic.woff") format("woff");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraLight.woff") format("woff");font-weight:275;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraLightItalic.woff") format("woff");font-weight:275;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Light.woff") format("woff");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-LightItalic.woff") format("woff");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-MediumItalic.woff") format("woff");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-SemiBold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-SemiBoldItalic.woff") format("woff");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-Thin.woff") format("woff");font-weight:250;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("fonts/titulos/Barlow_Condensed/BarlowCondensed-ThinItalic.woff") format("woff");font-weight:250;font-style:italic;font-display:swap}
+
+/* Teko */
+@font-face{font-family:"Teko";src:url("fonts/titulos/Teko/Teko-VariableFont_wght.woff") format("woff");font-weight:300 700;font-style:normal;font-display:swap}
+
+/* Black Ops One */
+@font-face{font-family:"Black Ops One";src:url("fonts/titulos/Black_Ops_One/BlackOpsOne-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Poppins */
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Black.woff") format("woff");font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-BlackItalic.woff") format("woff");font-weight:900;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Bold.woff") format("woff");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-BoldItalic.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-ExtraBold.woff") format("woff");font-weight:800;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-ExtraBoldItalic.woff") format("woff");font-weight:800;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-ExtraLight.woff") format("woff");font-weight:275;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-ExtraLightItalic.woff") format("woff");font-weight:275;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Italic.woff") format("woff");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Light.woff") format("woff");font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-LightItalic.woff") format("woff");font-weight:300;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Medium.woff") format("woff");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-MediumItalic.woff") format("woff");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-SemiBold.woff") format("woff");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-SemiBoldItalic.woff") format("woff");font-weight:600;font-style:italic;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-Thin.woff") format("woff");font-weight:250;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/legendas/Poppins/Poppins-ThinItalic.woff") format("woff");font-weight:250;font-style:italic;font-display:swap}
+
+/* Montserrat */
+@font-face{font-family:"Montserrat";src:url("fonts/legendas/Montserrat/Montserrat-Italic-VariableFont_wght.woff") format("woff");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Montserrat";src:url("fonts/legendas/Montserrat/Montserrat-VariableFont_wght.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Inter */
+@font-face{font-family:"Inter";src:url("fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff") format("woff");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Inter";src:url("fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Roboto */
+@font-face{font-family:"Roboto";src:url("fonts/legendas/Roboto/Roboto-Italic-VariableFont_wdth-wght.woff") format("woff");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Roboto";src:url("fonts/legendas/Roboto/Roboto-VariableFont_wdth-wght.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* DM Sans */
+@font-face{font-family:"DM Sans";src:url("fonts/legendas/DM_Sans/DMSans-Italic-VariableFont_opsz-wght.woff") format("woff");font-weight:100 1000;font-style:italic;font-display:swap}
+@font-face{font-family:"DM Sans";src:url("fonts/legendas/DM_Sans/DMSans-VariableFont_opsz-wght.woff") format("woff");font-weight:100 1000;font-style:normal;font-display:swap}
+
+/* Manrope */
+@font-face{font-family:"Manrope";src:url("fonts/legendas/Manrope/Manrope-VariableFont_wght.woff") format("woff");font-weight:200 800;font-style:normal;font-display:swap}
+
+/* Nunito Sans */
+@font-face{font-family:"Nunito Sans";src:url("fonts/legendas/Nunito_Sans/NunitoSans-Italic-VariableFont_YTLC-opsz-wdth-wght.woff") format("woff");font-weight:200 1000;font-style:italic;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url("fonts/legendas/Nunito_Sans/NunitoSans-VariableFont_YTLC-opsz-wdth-wght.woff") format("woff");font-weight:200 1000;font-style:normal;font-display:swap}
+
+/* Sora */
+@font-face{font-family:"Sora";src:url("fonts/legendas/Sora/Sora-VariableFont_wght.woff") format("woff");font-weight:100 800;font-style:normal;font-display:swap}
+
+/* Outfit */
+@font-face{font-family:"Outfit";src:url("fonts/legendas/Outfit/Outfit-VariableFont_wght.woff") format("woff");font-weight:100 900;font-style:normal;font-display:swap}
+
+/* Dancing Script */
+@font-face{font-family:"Dancing Script";src:url("fonts/manuscritas/Dancing_Script/DancingScript-VariableFont_wght.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* Pacifico */
+@font-face{font-family:"Pacifico";src:url("fonts/manuscritas/Pacifico/Pacifico-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Caveat */
+@font-face{font-family:"Caveat";src:url("fonts/manuscritas/Caveat/Caveat-VariableFont_wght.woff") format("woff");font-weight:400 700;font-style:normal;font-display:swap}
+
+/* Great Vibes */
+@font-face{font-family:"Great Vibes";src:url("fonts/manuscritas/Great_Vibes/GreatVibes-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Kaushan Script */
+@font-face{font-family:"Kaushan Script";src:url("fonts/manuscritas/Kaushan_Script/KaushanScript-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+/* Sacramento */
+@font-face{font-family:"Sacramento";src:url("fonts/manuscritas/Sacramento/Sacramento-Regular.woff") format("woff");font-weight:400;font-style:normal;font-display:swap}
+
+
+/* JetBrains Mono — 33ª fonte (exceção documentada v3: preserva o estilo "Máquina"; OFL 1.1, ver fonts/fonts/JetBrainsMono/OFL.txt) */
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono/JetBrainsMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/JetBrainsMono/JetBrainsMono-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
