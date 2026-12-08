@@ -3,8 +3,8 @@
    index.html / app.js / styles.css / legendas: rede primeiro (a versão nova
    aparece na PRIMEIRA abertura). Fontes e ícones: cache primeiro, e só o
    essencial é pré-carregado (Inter + preset ativo entram no cache no uso). */
-var V = "cutai-v3-fase11-a";
-var CORE = ["./", "index.html", "styles.css", "app.js", "legendas/legendas.js", "legendas-adapter.js", "cloud-sync.js", "fonts/fonts.css", "manifest.webmanifest", "fonts/fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff", "fonts/fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff", "legendas/presets.json", "fonts/fonts/legendas/Poppins/Poppins-ExtraBold.woff", "fonts/fonts/legendas/Poppins/Poppins-Bold.woff"];
+var V = "cutai-v3-fase12-a";
+var CORE = ["./", "index.html", "styles.css", "app.js", "legendas/legendas.js", "legendas-adapter.js", "anim-grid.js", "cloud-sync.js", "fonts/fonts.css", "manifest.webmanifest", "fonts/fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff", "fonts/fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff", "legendas/presets.json", "fonts/fonts/legendas/Poppins/Poppins-ExtraBold.woff", "fonts/fonts/legendas/Poppins/Poppins-Bold.woff"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
     return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () { }); }));
