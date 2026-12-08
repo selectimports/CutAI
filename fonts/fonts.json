@@ -1,0 +1,746 @@
+{
+  "categorias": [
+    {
+      "id": "elegantes",
+      "nome": "Elegantes e luxuosas",
+      "familias": [
+        {
+          "nome": "Playfair Display",
+          "css": "\"Playfair Display\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Playfair_Display/PlayfairDisplay-Italic-VariableFont_wght.woff",
+              "peso": "400 900",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/elegantes/Playfair_Display/PlayfairDisplay-VariableFont_wght.woff",
+              "peso": "400 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Cormorant Garamond",
+          "css": "\"Cormorant Garamond\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Cormorant_Garamond/CormorantGaramond-Italic-VariableFont_wght.woff",
+              "peso": "300 700",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/elegantes/Cormorant_Garamond/CormorantGaramond-VariableFont_wght.woff",
+              "peso": "300 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Bodoni Moda",
+          "css": "\"Bodoni Moda\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Bodoni_Moda/BodoniModa-Italic-VariableFont_opsz-wght.woff",
+              "peso": "400 900",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/elegantes/Bodoni_Moda/BodoniModa-VariableFont_opsz-wght.woff",
+              "peso": "400 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "DM Serif Display",
+          "css": "\"DM Serif Display\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/DM_Serif_Display/DMSerifDisplay-Italic.woff",
+              "peso": "400",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/elegantes/DM_Serif_Display/DMSerifDisplay-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Cinzel",
+          "css": "\"Cinzel\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Cinzel/Cinzel-VariableFont_wght.woff",
+              "peso": "400 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Prata",
+          "css": "\"Prata\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Prata/Prata-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Lora",
+          "css": "\"Lora\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Lora/Lora-Italic-VariableFont_wght.woff",
+              "peso": "400 700",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/elegantes/Lora/Lora-VariableFont_wght.woff",
+              "peso": "400 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Libre Baskerville",
+          "css": "\"Libre Baskerville\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Libre_Baskerville/LibreBaskerville-Italic-VariableFont_wght.woff",
+              "peso": "400 700",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/elegantes/Libre_Baskerville/LibreBaskerville-VariableFont_wght.woff",
+              "peso": "400 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Abril Fatface",
+          "css": "\"Abril Fatface\", serif",
+          "genérica": "serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/elegantes/Abril_Fatface/AbrilFatface-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "titulos",
+      "nome": "Títulos virais e impactantes",
+      "familias": [
+        {
+          "nome": "Anton",
+          "css": "\"Anton\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Anton/Anton-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Bebas Neue",
+          "css": "\"Bebas Neue\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Bebas_Neue/BebasNeue-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Oswald",
+          "css": "\"Oswald\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Oswald/Oswald-VariableFont_wght.woff",
+              "peso": "200 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "League Spartan",
+          "css": "\"League Spartan\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/League_Spartan/LeagueSpartan-VariableFont_wght.woff",
+              "peso": "100 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Archivo Black",
+          "css": "\"Archivo Black\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Archivo_Black/ArchivoBlack-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Barlow Condensed",
+          "css": "\"Barlow Condensed\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Black.woff",
+              "peso": "900",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-BlackItalic.woff",
+              "peso": "900",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Bold.woff",
+              "peso": "700",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-BoldItalic.woff",
+              "peso": "700",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraBold.woff",
+              "peso": "800",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraBoldItalic.woff",
+              "peso": "800",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraLight.woff",
+              "peso": "275",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-ExtraLightItalic.woff",
+              "peso": "275",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Italic.woff",
+              "peso": "400",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Light.woff",
+              "peso": "300",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-LightItalic.woff",
+              "peso": "300",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Medium.woff",
+              "peso": "500",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-MediumItalic.woff",
+              "peso": "500",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-SemiBold.woff",
+              "peso": "600",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-SemiBoldItalic.woff",
+              "peso": "600",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-Thin.woff",
+              "peso": "250",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/titulos/Barlow_Condensed/BarlowCondensed-ThinItalic.woff",
+              "peso": "250",
+              "estilo": "italic",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Teko",
+          "css": "\"Teko\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Teko/Teko-VariableFont_wght.woff",
+              "peso": "300 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Black Ops One",
+          "css": "\"Black Ops One\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/titulos/Black_Ops_One/BlackOpsOne-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legendas",
+      "nome": "Legendas profissionais",
+      "familias": [
+        {
+          "nome": "Poppins",
+          "css": "\"Poppins\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Black.woff",
+              "peso": "900",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-BlackItalic.woff",
+              "peso": "900",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Bold.woff",
+              "peso": "700",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-BoldItalic.woff",
+              "peso": "700",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-ExtraBold.woff",
+              "peso": "800",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-ExtraBoldItalic.woff",
+              "peso": "800",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-ExtraLight.woff",
+              "peso": "275",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-ExtraLightItalic.woff",
+              "peso": "275",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Italic.woff",
+              "peso": "400",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Light.woff",
+              "peso": "300",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-LightItalic.woff",
+              "peso": "300",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Medium.woff",
+              "peso": "500",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-MediumItalic.woff",
+              "peso": "500",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-SemiBold.woff",
+              "peso": "600",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-SemiBoldItalic.woff",
+              "peso": "600",
+              "estilo": "italic",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-Thin.woff",
+              "peso": "250",
+              "estilo": "normal",
+              "variavel": false
+            },
+            {
+              "arquivo": "fonts/legendas/Poppins/Poppins-ThinItalic.woff",
+              "peso": "250",
+              "estilo": "italic",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Montserrat",
+          "css": "\"Montserrat\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Montserrat/Montserrat-Italic-VariableFont_wght.woff",
+              "peso": "100 900",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/legendas/Montserrat/Montserrat-VariableFont_wght.woff",
+              "peso": "100 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Inter",
+          "css": "\"Inter\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff",
+              "peso": "100 900",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff",
+              "peso": "100 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Roboto",
+          "css": "\"Roboto\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Roboto/Roboto-Italic-VariableFont_wdth-wght.woff",
+              "peso": "100 900",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/legendas/Roboto/Roboto-VariableFont_wdth-wght.woff",
+              "peso": "100 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "DM Sans",
+          "css": "\"DM Sans\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/DM_Sans/DMSans-Italic-VariableFont_opsz-wght.woff",
+              "peso": "100 1000",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/legendas/DM_Sans/DMSans-VariableFont_opsz-wght.woff",
+              "peso": "100 1000",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Manrope",
+          "css": "\"Manrope\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Manrope/Manrope-VariableFont_wght.woff",
+              "peso": "200 800",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Nunito Sans",
+          "css": "\"Nunito Sans\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Nunito_Sans/NunitoSans-Italic-VariableFont_YTLC-opsz-wdth-wght.woff",
+              "peso": "200 1000",
+              "estilo": "italic",
+              "variavel": true
+            },
+            {
+              "arquivo": "fonts/legendas/Nunito_Sans/NunitoSans-VariableFont_YTLC-opsz-wdth-wght.woff",
+              "peso": "200 1000",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Sora",
+          "css": "\"Sora\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Sora/Sora-VariableFont_wght.woff",
+              "peso": "100 800",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Outfit",
+          "css": "\"Outfit\", sans-serif",
+          "genérica": "sans-serif",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/legendas/Outfit/Outfit-VariableFont_wght.woff",
+              "peso": "100 900",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manuscritas",
+      "nome": "Manuscritas e criativas",
+      "familias": [
+        {
+          "nome": "Dancing Script",
+          "css": "\"Dancing Script\", cursive",
+          "genérica": "cursive",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/manuscritas/Dancing_Script/DancingScript-VariableFont_wght.woff",
+              "peso": "400 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Pacifico",
+          "css": "\"Pacifico\", cursive",
+          "genérica": "cursive",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/manuscritas/Pacifico/Pacifico-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Caveat",
+          "css": "\"Caveat\", cursive",
+          "genérica": "cursive",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/manuscritas/Caveat/Caveat-VariableFont_wght.woff",
+              "peso": "400 700",
+              "estilo": "normal",
+              "variavel": true
+            }
+          ]
+        },
+        {
+          "nome": "Great Vibes",
+          "css": "\"Great Vibes\", cursive",
+          "genérica": "cursive",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/manuscritas/Great_Vibes/GreatVibes-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Kaushan Script",
+          "css": "\"Kaushan Script\", cursive",
+          "genérica": "cursive",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/manuscritas/Kaushan_Script/KaushanScript-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        },
+        {
+          "nome": "Sacramento",
+          "css": "\"Sacramento\", cursive",
+          "genérica": "cursive",
+          "licenca": "OFL-1.1",
+          "arquivos": [
+            {
+              "arquivo": "fonts/manuscritas/Sacramento/Sacramento-Regular.woff",
+              "peso": "400",
+              "estilo": "normal",
+              "variavel": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
