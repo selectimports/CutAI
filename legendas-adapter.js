@@ -125,6 +125,10 @@
     var out = [], start = 0, br = quebras.filter(function (q) { return q > 0 && q < words.length; }).sort(function (a, b) { return a - b; });
     br.forEach(function (b) { out.push.apply(out, Legendas.group(words.slice(start, b), per)); start = b; });
     out.push.apply(out, Legendas.group(words.slice(start), per));
+    /* Fase 12 — Defeito 13: o último grupo de cada segmento manual não tinha cut
+       (group() só marca cut dentro do segmento) e guardava o hold de .35 s —
+       sobreposição de até ~0,39 s na quebra manual. Marcar cut como group() faz. */
+    out.forEach(function (gr, i) { if (out[i + 1]) gr.cut = out[i + 1][0].s; });
     return out;
   }
   function groupsFor(words, leg, quebras) {

@@ -154,11 +154,11 @@ def cen_selecao_previa(b):
       {"x": c2["x"]-60, "y": c2["y"], "id": 1}, {"x": c2["x"]+60, "y": c2["y"], "id": 2}]})
     pg.wait_for_timeout(150)
     cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
-    pg.wait_for_timeout(400)
+    pg.wait_for_timeout(700)  # Fase 12: o app ignora toque fora até 500 ms após a pinça (Fase 11: fim da pinça não é toque fora); 400 ms caía dentro da guarda
     out["pinca"] = {"size_antes": size_p0, "size_depois": pg.evaluate("window.__cutaiT.eff().size"),
       "selC": pg.evaluate("window.__cutai.st().selC")}
     g = pg.evaluate("()=>{const c=document.getElementById('c').getBoundingClientRect();"
-      "return {x:c.left+c.width/2,y:c.top+30}}")
+      "return {x:c.left+20,y:c.top+100}}")  # Fase 12: o ponto antigo (centro, topo+30) caía no botão A- da barra #wfb, que sobrepõe o topo da prévia; o tap fora tem que ser em área vazia do canvas
     pg.touchscreen.tap(g["x"], g["y"])
     pg.wait_for_timeout(400)
     out["deselecionar"] = pg.evaluate("()=>({selC:window.__cutai.st().selC,"

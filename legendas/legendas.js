@@ -38,6 +38,8 @@ function mix(a, b, k) {
   return "rgba(" + Math.round(lerp(A[0], B[0], k)) + "," + Math.round(lerp(A[1], B[1], k)) + "," + Math.round(lerp(A[2], B[2], k)) + "," + (+lerp(A[3], B[3], k).toFixed(3)) + ")";
 }
 function ink(c) { var A = pcol(c); return (.2126 * A[0] + .7152 * A[1] + .0722 * A[2]) > 150 ? "#111" : "#fff" }
+/* Fase 12 — Adendo B: gira o matiz de uma cor hex (animação "Arco-íris"). */
+function hueShift(col, deg) { var A = pcol(col); if (A[3] < 1) return col; var r = A[0] / 255, g2 = A[1] / 255, b = A[2] / 255, mx = Math.max(r, g2, b), mn = Math.min(r, g2, b), l = (mx + mn) / 2, d = mx - mn, h = 0, s2 = 0; if (d) { s2 = l > .5 ? d / (2 - mx - mn) : d / (mx + mn); if (mx === r) h = ((g2 - b) / d + (g2 < b ? 6 : 0)) * 60; else if (mx === g2) h = ((b - r) / d + 2) * 60; else h = ((r - g2) / d + 4) * 60; } h = (((h + deg) % 360) + 360) % 360; var q = l < .5 ? l * (1 + s2) : l + s2 - l * s2, p2 = 2 * l - q; function f(t2) { if (t2 < 0) t2 += 1; if (t2 > 1) t2 -= 1; if (t2 < 1 / 6) return p2 + (q - p2) * 6 * t2; if (t2 < 1 / 2) return q; if (t2 < 2 / 3) return p2 + (q - p2) * (2 / 3 - t2) * 6; return p2; } var hx = function (v) { return ("0" + Math.round(v * 255).toString(16)).slice(-2); }; return "#" + hx(f(h / 360 + 1 / 3)) + hx(f(h / 360)) + hx(f(h / 360 - 1 / 3)); }
 function hash(x) { var r = Math.sin((x + 1.37) * 12.9898) * 43758.5453; return r - Math.floor(r) }
 function nz(s) { return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "") }
 function rrect(c, x, y, w, h, r) {
@@ -91,7 +93,7 @@ function canFilter(c) {
 
 /* ---------- estilos e presets ---------- */
 var DEF = { f: "Poppins", w: 700, i: 0, z: 1, ls: 0, tt: "n", c: "#ffffff", sp: .26, an: "rise", sh: { c: "rgba(0,0,0,.5)", b: .22, y: .05 }, op: 1, rot: 0 };
-var ANDUR = { none: .01, fade: .28, rise: .4, drop: .4, pop: .42, blur: .5, mask: .52, slide: .46, zoom: .46, track: .6, spring: .7, wipe: .5, tilt: .5, letters: .75 };
+var ANDUR = { none: .01, fade: .28, rise: .4, drop: .4, pop: .42, blur: .5, mask: .52, slide: .46, zoom: .46, track: .6, spring: .7, wipe: .5, tilt: .5, letters: .75, stamp: .38, ghost: .9, wave: .55, flip: .5, shake: .45, sparkle: .7, impact: .4, paper: .6, blink: .5, rainbow: .8, shrink: .35, echo: .5, twinkle: .6, fairy: .7, tw: .75, slideup: .46, swap: .5, jump: .5, popup: .45, stars: .6, drop3d: .5, draw: .5, punch: .45, flash: .5, skate: .6 }; /* Fase 12 — Adendo B + Adendo 3 (zip do usuário): 25 modos novos em canvas 2D */
 function merge(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; if (b) for (k in b) o[k] = b[k]; return o }
 function prep(P) {
   if (P._R) return P;
@@ -141,9 +143,16 @@ function wrapLines(ws, maxW) {
 var LC = {}, LCN = 0;
 function layout(c, P, grp, W, H, o) {
   var B = o.B || W * .1, cx = o.cx == null ? W / 2 : o.cx, cy = o.cy == null ? H * .62 : o.cy;
-  var key = [P.id, W, H, B, cx, cy, EPOCH, CFG.noLS ? 1 : 0, grp.map(function (x) { return x.w + (x.em ? "*" : "") }).join(" ")].join("|");
+  /* Fase 12 — o cache de layout (LC) era chaveado só pelas palavras, sem o
+     instante/seed do grupo — e o layout guarda referências aos objetos de
+     palavra (src.s/src.e), que o draw() usa para o tempo da animação. Desenhar
+     as MESMAS palavras com tempos DIFERENTES (ex.: miniatura vs. prévia, ou
+     uma nova transcrição com as mesmas palavras) reutilizava o layout com os
+     tempos antigos e a legenda sumia/adiantava. A chave agora inclui o seed. */
+  var seed = grp.seed != null ? grp.seed : hash(grp[0].s);
+  var key = [P.id, W, H, B, cx, cy, EPOCH, CFG.noLS ? 1 : 0, seed, grp.map(function (x) { return x.w + (x.em ? "*" : "") }).join(" ")].join("|");
   if (LC[key]) return LC[key];
-  var R = P._R, n = grp.length, seed = grp.seed != null ? grp.seed : hash(grp[0].s), lay = P.layout || "flow";
+  var R = P._R, n = grp.length, lay = P.layout || "flow";
   var hr = pickHero(grp, P.pick || "auto"), maxW = W * (P.fit || .88), words = [], i;
   for (i = 0; i < n; i++) {
     var role, isH = hr && i >= hr[0] && i <= hr[1];
@@ -218,7 +227,7 @@ function layout(c, P, grp, W, H, o) {
 
 /* ---------- animações de entrada ---------- */
 function animState(an, p, sz) {
-  var s = { a: 1, s: 1, dx: 0, dy: 0, bl: 0, mk: 0, ls: 0, rot: 0, wp: 1, lt: null, gp: 1 }, e;
+  var s = { a: 1, s: 1, dx: 0, dy: 0, bl: 0, mk: 0, ls: 0, rot: 0, wp: 1, lt: null, gp: 1, sx: 1, hu: 0, sp: 0 }, e; /* Fase 12: sx=escala X (virar), hu=matiz (arco-íris), sp=faíscas */
   if (p <= 0) { s.a = 0; return s } if (p > 1) p = 1;
   switch (an) {
     case "none": break;
@@ -235,6 +244,35 @@ function animState(an, p, sz) {
     case "wipe": s.wp = EA.out3(p); s.a = 1; break;
     case "letters": s.lt = p; s.a = 1; break;
     case "tilt": e = EA.out5(p); s.rot = -(1 - e) * 7; s.dy = (1 - e) * .25 * sz; s.a = e; s.s = .9 + .1 * e; break;
+    /* Fase 12 — Adendo B: modos novos (só canvas 2D, sem mudar os 45 presets). */
+    case "stamp": e = EA.out3(p); s.s = 1.7 - .7 * e; s.rot = (1 - e) * 8; s.a = Math.min(1, p * 8); break; /* Carimbado */
+    case "ghost": s.lt = p; s.bl = (1 - p) * sz * .22; s.dy = (1 - EA.out3(p)) * .1 * sz; break; /* Escritor fantasma */
+    case "wave": s.rot = Math.sin(p * Math.PI * 3) * (1 - p) * 12; s.dy = Math.sin(p * Math.PI * 2) * (1 - p) * .2 * sz; s.a = Math.min(1, p * 4); break; /* Onda torta (zip do usuário, Adendo 3) */
+    case "flip": e = EA.out5(p); s.sx = Math.max(.05, Math.cos((1 - e) * Math.PI / 2)); s.a = Math.min(1, p * 3); s.dy = (1 - e) * .15 * sz; break; /* Virar para frente */
+    case "shake": s.dx = Math.sin(p * 80) * (1 - p) * .12 * sz; s.dy = Math.cos(p * 67) * (1 - p) * .08 * sz; s.a = Math.min(1, p * 5); break; /* Tremor granulado (zip do usuário, Adendo 3) */
+    case "sparkle": e = EA.out3(p); s.a = e; s.sp = 1 - p; s.s = .92 + .08 * e; break; /* Faíscas */
+    case "impact": e = EA.out5(p); s.s = 1.4 - .4 * e; s.bl = (1 - e) * .15 * sz; s.a = Math.min(1, p * 4); break; /* Impacto brilhante (zip do usuário, Adendo 3) */
+    case "paper": e = EA.out5(p); s.dx = -(1 - e) * 1.1 * sz; s.dy = -(1 - e) * .7 * sz; s.rot = -(1 - e) * 22; s.a = Math.min(1, p * 3.5); break; /* Avião de papel */
+    case "blink": s.a = cl(.25 + .75 * p + .45 * Math.sin(p * Math.PI * 5) * (1 - p), 0, 1); break; /* Piscar */
+    case "rainbow": e = EA.out3(p); s.a = e; s.hu = 360 * p; s.s = .94 + .06 * e; break; /* Arco-íris */
+    case "shrink": e = EA.out5(p); s.s = 1.5 - .5 * e; s.a = Math.min(1, p * 5); break; /* Encolher rápido */
+    case "echo": e = EA.out3(p); s.s = 1.6 - .6 * e; s.a = e; s.bl = (1 - e) * .3 * sz; break; /* Eco de projeção (zip do usuário, Adendo 3) */
+    case "twinkle": s.a = .55 + .45 * EA.out3(p); s.gp = .5 + 1.6 * Math.abs(Math.sin(p * Math.PI * 4)) * (1 - p); break; /* Cintilar */
+    /* Adendo 3 — modos do zip do usuário (todos usam só campos que o paintWord
+       já suporta: lt/wp/ls/dx/dy/rot/bl/s/a). Verificados pelo teste
+       animacoes_efeitos_motor: cada um muda pixels entre t=.30 e t=.50. */
+    case "fairy": e = EA.out3(p); s.a = e; s.bl = (1 - e) * .4 * sz; s.dy = -(1 - e) * .2 * sz; s.ls = (1 - e) * .12; break; /* Pó de fada */
+    case "tw": s.lt = p; s.a = 1; break; /* Máquina de escrever (letra a letra; mesmo motor de "letters") */
+    case "slideup": e = EA.out5(p); s.dy = (1 - e) * .8 * sz; s.a = Math.min(1, p * 3); break; /* Deslizar para cima */
+    case "swap": e = EA.out5(p); s.s = .4 + .6 * e; s.rot = (1 - e) * -25; s.a = Math.min(1, p * 4); break; /* Troca única */
+    case "jump": s.dy = -Math.sin(p * Math.PI) * .45 * sz; s.a = Math.min(1, p * 5); break; /* Salto de palavras */
+    case "popup": e = .3 + .7 * EA.back(p, 3); s.s = e; s.a = Math.min(1, p * 6); break; /* Pop-up */
+    case "stars": e = EA.out5(p); s.dx = (1 - e) * 1.2 * sz; s.dy = -(1 - e) * .6 * sz; s.rot = (1 - e) * 15; s.a = Math.min(1, p * 3); break; /* Estrelas cadentes */
+    case "drop3d": e = EA.out5(p); s.s = 2.2 - 1.2 * e; s.a = Math.min(1, p * 2); s.bl = (1 - e) * .12 * sz; break; /* Posicionamento 3D */
+    case "draw": s.wp = EA.out3(p); s.a = 1; break; /* Desenhar texto (revelação; mesmo motor de "wipe") */
+    case "punch": e = .2 + .8 * EA.back(p, 2.8); s.s = e; s.bl = (1 - p) * .1 * sz; s.a = Math.min(1, p * 5); break; /* Soco etéreo */
+    case "flash": s.a = p < .6 ? (Math.floor(p * 12) % 2 ? 1 : .15) : 1; break; /* Piscar e trocar */
+    case "skate": e = EA.out5(p); s.dx = -(1 - e) * 1.5 * sz; s.rot = (1 - e) * -10; s.a = Math.min(1, p * 3); break; /* Patinação graciosa */
     default: s.a = EA.out3(p);
   }
   return s;
@@ -249,10 +287,15 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
   if (act && actK > 0 && (act.mode === "color" || act.mode === "marker") && typeof fill === "string") {
     fill = act.mode === "marker" ? mix(fill, act.tc || ink(act.c), actK) : mix(fill, act.c, actK);
   }
+  /* Fase 12 — Adendo B: efeito "Fogo" (gradiente laranja/amarelo que pisca com
+     o tempo; vale só para a palavra ativa, via actK) e matiz da animação
+     "Arco-íris" (S.hu gira a cor durante a entrada). */
+  if (act && actK > 0 && act.mode === "fire") { var _fl = .5 + .5 * Math.sin(t * 11 + (w.src ? w.src.s * 7 : 0)); fill = _fl > .5 ? ["#ff6a00", "#ffd21f"] : ["#ff5f00", "#ffae1c"]; }
+  if (S.hu) { if (typeof fill === "string") fill = hueShift(fill, S.hu); else if (Array.isArray(fill)) fill = [hueShift(fill[0], S.hu), hueShift(fill[1], S.hu)]; }
   c.save(); c.globalAlpha = cl(a, 0, 1);
   var px = w.dcx + S.dx * k, py = w.base - cap / 2 + S.dy * k;
   if (S.mk) { c.beginPath(); c.rect(w.dcx - wpx / 2 - sz * .3, w.base - sz * 1.02, wpx + sz * .6, sz * 1.45); c.clip() }
-  c.translate(px, py); if (S.rot || st.rot) c.rotate((S.rot + (st.rot || 0)) * Math.PI / 180); c.scale(sc, sc);
+  c.translate(px, py); if (S.rot || st.rot) c.rotate((S.rot + (st.rot || 0)) * Math.PI / 180); c.scale(sc * (S.sx == null ? 1 : S.sx), sc);
   var x0 = -wpx / 2, y0 = cap / 2;
   if (S.wp < 1) { c.beginPath(); c.rect(x0 - sz * .3, -sz * 1.2, (wpx + sz * .6) * S.wp, sz * 2.6); c.clip() }
   if (Array.isArray(fill)) { var gr = c.createLinearGradient(0, -cap * .62, 0, cap * .62 + (w.desc ? sz * .18 : 0)); gr.addColorStop(0, fill[0]); gr.addColorStop(1, fill[1]); solid = fill[0]; fill = gr }
@@ -260,6 +303,9 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
   var useF = S.bl > .6 && canFilter(c);
   if (useF) c.filter = "blur(" + (S.bl * k * DS).toFixed(2) + "px)";
   var shd = st.sh, gl = st.gl;
+  /* Fase 12 — Adendo B: "Fogo" e "Neon" forçam brilho na palavra ativa. */
+  if (act && actK > 0 && act.mode === "fire") gl = { c: "#ff8c1a", b: .45 + .15 * Math.sin(t * 11) };
+  else if (act && actK > 0 && act.mode === "neon") gl = { c: (act.c && typeof act.c === "string" ? act.c : "#59e0ff"), b: .6 };
   if (!shd && bst > .3 && lightFill && !gl && !st.s) shd = AUTOSH;
   else if (shd && bst > 0) shd = { c: scaleA(shd.c, 1 + bst * .8), b: shd.b * (1 + bst * .5), y: shd.y, x: shd.x };
   if (S.bl > .6 && !useF) {
@@ -297,6 +343,20 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
     c.shadowColor = gc; c.shadowBlur = gl.b * sz * dsw * (S.gp || 1); c.fillStyle = fill; put(false); put(false); nosh();
   } else if (shd && !st.s && !st.s2) sdw(shd);
   c.fillStyle = fill; put(false); nosh();
+  /* Fase 12 — Adendo B: faíscas do "Faíscas" (estrelas de 4 pontas em
+     posições fixas por palavra, piscando com t). */
+  if (S.sp > .02) {
+    var _sd = hash((w.src ? w.src.s * 13 : 0) + w.txt.length * 3 + 1);
+    c.save(); c.globalAlpha = cl(a, 0, 1) * S.sp;
+    for (var _si = 0; _si < 5; _si++) {
+      var _hx = hash(_sd * 91 + _si * 7.3), _hy = hash(_sd * 57 + _si * 13.7);
+      var _sx = x0 + (_hx - .5) * (wpx + sz * 1.1), _sy = -cap * .95 + _hy * cap * 1.5;
+      var _sr = (2 + _hx * 4) * sz * .055 * (.5 + .5 * Math.sin(t * 9 + _si * 2.1));
+      c.strokeStyle = _si % 2 ? "#ffe14a" : "#fff"; c.lineWidth = Math.max(1, sz * .035);
+      c.beginPath(); c.moveTo(_sx - _sr, _sy); c.lineTo(_sx + _sr, _sy); c.moveTo(_sx, _sy - _sr); c.lineTo(_sx, _sy + _sr); c.stroke();
+    }
+    c.restore();
+  }
   if (act && act.mode === "karaoke" && !perChar) {
     var wd = w.src, pr = cl((t - wd.s) / Math.max(.12, wd.e - wd.s), 0, 1); if (act.keep && t > wd.e) pr = 1;
     var kk = act.keep ? (t >= wd.s ? 1 : 0) : actK;
@@ -336,9 +396,18 @@ function variedFor(P, grp) {
 function draw(c, P, grp, t, W, H, o) {
   if (!grp || !grp.length) return null;
   o = o || {}; P = prep(P); P = vary(P, grp.seed != null ? grp.seed : hash(grp[0].s));
-  var s0 = grp[0].s, hold = P.hold == null ? .35 : P.hold, eN = grp[grp.length - 1].e + hold, lead = P.lead == null ? .04 : P.lead, outD = P.out || .2;
-  if (grp.cut != null) { var ec = grp.cut + (P.xf || .08); if (ec < eN) { eN = ec; outD = P.xf || .08 } }
-  if (t < s0 - lead - .001 || t > eN) return null;
+  /* Fase 12 — Defeito 13 (legendas sobrepostas no início das frases):
+     antes, o grupo anterior ficava visível até cut + (P.xf || .08) com fade de
+     saída, enquanto o grupo novo já entrava com lead de .04 s antes da 1ª
+     palavra — um crossfade de ~0,12 s em TODA troca de grupo. Agora a
+     transição é limpa: o grupo anterior some completamente no instante em
+     que o próximo começa (eN = cut, sem cauda) e o grupo novo nunca aparece
+     antes da sua 1ª palavra (lead = 0, ignorado mesmo se o preset o definir —
+     nenhum dos 45 presets define lead/xf/hold/out). O fade de saída (outD)
+     continua, mas termina exatamente em cut, antes do novo grupo aparecer. */
+  var s0 = grp[0].s, hold = P.hold == null ? .35 : P.hold, eN = grp[grp.length - 1].e + hold, lead = 0, outD = P.out || .2;
+  if (grp.cut != null) { eN = grp.cut; outD = .001 } /* corte duro: outA fica 1 até cut e some; fade de saída com outD=xf deixaria um buraco visível (grupo some antes do próximo aparecer) */
+  if (t < s0 - lead - .001 || t > eN || (grp.cut != null && t >= eN)) return null;
   var L = layout(c, P, grp, W, H, o), n = L.words.length, B = L.B;
   var tr = c.getTransform ? c.getTransform() : null, DS = tr ? Math.hypot(tr.a, tr.b) || 1 : 1;
   var outA = EA.out3(cl((eN - t) / outD, 0, 1)), inB = cl((t - (s0 - lead)) / .18, 0, 1);
@@ -403,7 +472,10 @@ function draw(c, P, grp, t, W, H, o) {
   for (oi = 0; oi < n; oi++) {
     j = ord[oi];
     var w = L.words[j], st = w.st, dur = st.d || ANDUR[st.an] || .4, t0;
-    if (speak) t0 = w.src.s - lead - (st.dl || 0); else t0 = s0 - lead + j * stag + (st.dl || 0);
+    /* Fase 12 — Defeito 13: nenhuma palavra pode começar antes do seu próprio s.
+       st.dl positivo adiantava a entrada (bicolor-cinema alt dl=.02, essential-tight
+       hero dl=.03) e deixava 1–2 quadros de sobreposição mesmo com lead=0. */
+    if (speak) t0 = Math.max(w.src.s, w.src.s - lead - (st.dl || 0)); else t0 = Math.max(s0, s0 - lead + j * stag + (st.dl || 0));
     var S = animState(st.an, (t - t0) / dur, w.sz * w.k), al = S.a * outA * (st.op == null ? 1 : st.op);
     if (st.kick) { var dk = t - w.src.s; if (dk >= 0 && dk < .7) { S.s *= 1 + st.kick * Math.exp(-9 * dk) * Math.sin(15 * dk); S.gp = 1 + 1.4 * Math.exp(-8 * dk) } }
     if (dimm) { var br = sm((t - w.src.s + .03) / .22); al *= lerp(P.dm == null ? .3 : P.dm, 1, br) }
@@ -477,5 +549,14 @@ function play(cv, P, ch, o) {
   id = requestAnimationFrame(go); return function () { dead = true; cancelAnimationFrame(id) };
 }
 if (g.document && document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { EPOCH++ });
-g.Legendas = { sample: sample, render: render, luma: luma, draw: draw, variedFor: variedFor, chunk: chunk, group: group, at: at, load: load, play: play, config: CFG, fonts: FAM, _layout: layout, _prep: prep, _pick: pickHero };
+/* Fase 12 — Adendo B: listas que as grades do app usam. Nomes em pt-BR, descritivos;
+   nada aqui muda os 45 presets — são ADIÇÕES ao motor. */
+var ANIMS = [
+ ["none", "Nenhum"], ["fade", "Aparecer"], ["rise", "Subir"], ["drop", "Cair"], ["pop", "Pular"], ["blur", "Desfocar"], ["mask", "Revelar"], ["slide", "Deslizar"], ["zoom", "Aproximar"], ["track", "Espaçar"], ["spring", "Mola"], ["wipe", "Varredura"], ["tilt", "Inclinar"], ["letters", "Letra a letra"],
+ ["fairy", "Pó de fada"], ["echo", "Eco de projeção"], ["tw", "Máquina de escrever"], ["slideup", "Deslizar para cima"], ["swap", "Troca única"], ["jump", "Salto de palavras"], ["popup", "Pop-up"], ["stars", "Estrelas cadentes"], ["wave", "Onda torta"], ["drop3d", "Posicionamento 3D"], ["draw", "Desenhar texto"], ["punch", "Soco etéreo"], ["flash", "Piscar e trocar"], ["skate", "Patinação graciosa"], ["shake", "Tremor granulado"], ["impact", "Impacto brilhante"],
+ ["stamp", "Carimbo"], ["ghost", "Fantasma"], ["flip", "Virar"], ["sparkle", "Faíscas"], ["paper", "Avião de papel"], ["blink", "Piscar"], ["rainbow", "Arco-íris"], ["shrink", "Encolher"], ["twinkle", "Cintilar"]]; /* Fase 12: 39 modos — 14 originais + 16 do zip (Adendo 3) + 9 do Adendo B. A grade mostra os 21 da curadoria do usuário (anim-grid.js); os demais continuam no motor e nos presets que os usam. */
+var EFEITOS = [
+ ["none", "Nenhum"], ["color", "Cor de destaque"], ["marker", "Marcador"], ["underline", "Sublinhado"], ["pill", "Pílula"], ["dim", "Escurecer resto"], ["karaoke", "Karaokê"],
+ ["glow", "Brilho"], ["stroke", "Traço"], ["shadow", "Sombra"], ["fire", "Fogo"], ["neon", "Neon"]];
+g.Legendas = { sample: sample, render: render, luma: luma, draw: draw, variedFor: variedFor, chunk: chunk, group: group, at: at, load: load, play: play, config: CFG, fonts: FAM, anims: ANIMS, efeitos: EFEITOS, _layout: layout, _prep: prep, _pick: pickHero };
 })(typeof window !== "undefined" ? window : this);

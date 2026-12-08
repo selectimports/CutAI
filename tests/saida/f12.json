@@ -1,0 +1,744 @@
+{
+  "sem_sobreposicao_grupos": {
+    "porPreset": {
+      "dynamic-bold/normal": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.46,
+            "ambos": 0
+          },
+          {
+            "cut": 2.42,
+            "ambos": 0
+          },
+          {
+            "cut": 3.38,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 1245264,
+          "em_e_mais_0345": 91320
+        }
+      },
+      "dynamic-bold/rapido": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.04,
+            "ambos": 0
+          },
+          {
+            "cut": 1.58,
+            "ambos": 0
+          },
+          {
+            "cut": 2.12,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 1330210,
+          "em_e_mais_0345": 91765
+        }
+      },
+      "branco-1/normal": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.46,
+            "ambos": 0
+          },
+          {
+            "cut": 2.42,
+            "ambos": 0
+          },
+          {
+            "cut": 3.38,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 419119,
+          "em_e_mais_0345": 23752
+        }
+      },
+      "branco-1/rapido": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.04,
+            "ambos": 0
+          },
+          {
+            "cut": 1.58,
+            "ambos": 0
+          },
+          {
+            "cut": 2.12,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 383550,
+          "em_e_mais_0345": 23752
+        }
+      },
+      "karaoke/normal": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.46,
+            "ambos": 0
+          },
+          {
+            "cut": 2.42,
+            "ambos": 0
+          },
+          {
+            "cut": 3.38,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 997515,
+          "em_e_mais_0345": 137368
+        }
+      },
+      "karaoke/rapido": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.04,
+            "ambos": 0
+          },
+          {
+            "cut": 1.58,
+            "ambos": 0
+          },
+          {
+            "cut": 2.12,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 997515,
+          "em_e_mais_0345": 137368
+        }
+      },
+      "caixa-vermelha/normal": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.46,
+            "ambos": 0
+          },
+          {
+            "cut": 2.42,
+            "ambos": 0
+          },
+          {
+            "cut": 3.38,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 1776547,
+          "em_e_mais_0345": 193668
+        }
+      },
+      "caixa-vermelha/rapido": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.04,
+            "ambos": 0
+          },
+          {
+            "cut": 1.58,
+            "ambos": 0
+          },
+          {
+            "cut": 2.12,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 1776547,
+          "em_e_mais_0345": 193653
+        }
+      },
+      "minimal-bold/normal": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.46,
+            "ambos": 0
+          },
+          {
+            "cut": 2.42,
+            "ambos": 0
+          },
+          {
+            "cut": 3.38,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 212829,
+          "em_e_mais_0345": 16865
+        }
+      },
+      "minimal-bold/rapido": {
+        "ambos": 0,
+        "prevDepoisCut": 0,
+        "proxAntesInicio": 0,
+        "meioGrupoVisivel": true,
+        "amostras": 147,
+        "fronteiras": [
+          {
+            "cut": 1.04,
+            "ambos": 0
+          },
+          {
+            "cut": 1.58,
+            "ambos": 0
+          },
+          {
+            "cut": 2.12,
+            "ambos": 0
+          }
+        ],
+        "fadeFinal": {
+          "em_e_mais_005": 169804,
+          "em_e_mais_0345": 16865
+        }
+      }
+    },
+    "ambos_max": 0,
+    "prev_depois_cut_max": 0,
+    "prox_antes_inicio_max": 0,
+    "quebraManual": {
+      "cut": 2.4,
+      "ambos": 0,
+      "prevDepoisCut": 0,
+      "proxAntesInicio": 0
+    },
+    "fade_final_ok": true,
+    "meio_grupo_ok": true,
+    "erros": []
+  },
+  "animacoes_efeitos_motor": {
+    "animacoes": {
+      "none": {
+        "nome": "Nenhum",
+        "diff_30_50": 0,
+        "sum_60": 335699,
+        "erro": null
+      },
+      "fade": {
+        "nome": "Aparecer",
+        "diff_30_50": 508,
+        "sum_60": 254745,
+        "erro": null
+      },
+      "rise": {
+        "nome": "Subir",
+        "diff_30_50": 690,
+        "sum_60": 253539,
+        "erro": null
+      },
+      "drop": {
+        "nome": "Cair",
+        "diff_30_50": 679,
+        "sum_60": 253546,
+        "erro": null
+      },
+      "pop": {
+        "nome": "Pular",
+        "diff_30_50": 484,
+        "sum_60": 281773,
+        "erro": null
+      },
+      "blur": {
+        "nome": "Desfocar",
+        "diff_30_50": 1034,
+        "sum_60": 186842,
+        "erro": null
+      },
+      "mask": {
+        "nome": "Revelar",
+        "diff_30_50": 824,
+        "sum_60": 316916,
+        "erro": null
+      },
+      "slide": {
+        "nome": "Deslizar",
+        "diff_30_50": 687,
+        "sum_60": 265360,
+        "erro": null
+      },
+      "zoom": {
+        "nome": "Aproximar",
+        "diff_30_50": 551,
+        "sum_60": 250076,
+        "erro": null
+      },
+      "track": {
+        "nome": "Espaçar",
+        "diff_30_50": 735,
+        "sum_60": 181976,
+        "erro": null
+      },
+      "spring": {
+        "nome": "Mola",
+        "diff_30_50": 528,
+        "sum_60": 214025,
+        "erro": null
+      },
+      "wipe": {
+        "nome": "Varredura",
+        "diff_30_50": 383,
+        "sum_60": 191675,
+        "erro": null
+      },
+      "tilt": {
+        "nome": "Inclinar",
+        "diff_30_50": 619,
+        "sum_60": 227740,
+        "erro": null
+      },
+      "letters": {
+        "nome": "Letra a letra",
+        "diff_30_50": 618,
+        "sum_60": 105615,
+        "erro": null
+      },
+      "fairy": {
+        "nome": "Pó de fada",
+        "diff_30_50": 2077,
+        "sum_60": 169334,
+        "erro": null
+      },
+      "echo": {
+        "nome": "Eco de projeção",
+        "diff_30_50": 1829,
+        "sum_60": 290385,
+        "erro": null
+      },
+      "tw": {
+        "nome": "Máquina de escrever",
+        "diff_30_50": 618,
+        "sum_60": 105615,
+        "erro": null
+      },
+      "slideup": {
+        "nome": "Deslizar para cima",
+        "diff_30_50": 860,
+        "sum_60": 225038,
+        "erro": null
+      },
+      "swap": {
+        "nome": "Troca única",
+        "diff_30_50": 640,
+        "sum_60": 177201,
+        "erro": null
+      },
+      "jump": {
+        "nome": "Salto de palavras",
+        "diff_30_50": 719,
+        "sum_60": 289537,
+        "erro": null
+      },
+      "popup": {
+        "nome": "Pop-up",
+        "diff_30_50": 644,
+        "sum_60": 269596,
+        "erro": null
+      },
+      "stars": {
+        "nome": "Estrelas cadentes",
+        "diff_30_50": 956,
+        "sum_60": 194434,
+        "erro": null
+      },
+      "wave": {
+        "nome": "Onda torta",
+        "diff_30_50": 773,
+        "sum_60": 238541,
+        "erro": null
+      },
+      "drop3d": {
+        "nome": "Posicionamento 3D",
+        "diff_30_50": 1200,
+        "sum_60": 281572,
+        "erro": null
+      },
+      "draw": {
+        "nome": "Desenhar texto",
+        "diff_30_50": 383,
+        "sum_60": 191675,
+        "erro": null
+      },
+      "punch": {
+        "nome": "Soco etéreo",
+        "diff_30_50": 945,
+        "sum_60": 240032,
+        "erro": null
+      },
+      "flash": {
+        "nome": "Piscar e trocar",
+        "diff_30_50": 711,
+        "sum_60": 335699,
+        "erro": null
+      },
+      "skate": {
+        "nome": "Patinação graciosa",
+        "diff_30_50": 839,
+        "sum_60": 187330,
+        "erro": null
+      },
+      "shake": {
+        "nome": "Tremor granulado",
+        "diff_30_50": 490,
+        "sum_60": 310513,
+        "erro": null
+      },
+      "impact": {
+        "nome": "Impacto brilhante",
+        "diff_30_50": 515,
+        "sum_60": 349511,
+        "erro": null
+      },
+      "stamp": {
+        "nome": "Carimbo",
+        "diff_30_50": 941,
+        "sum_60": 524609,
+        "erro": null
+      },
+      "ghost": {
+        "nome": "Fantasma",
+        "diff_30_50": 1182,
+        "sum_60": 86802,
+        "erro": null
+      },
+      "flip": {
+        "nome": "Virar",
+        "diff_30_50": 623,
+        "sum_60": 186903,
+        "erro": null
+      },
+      "sparkle": {
+        "nome": "Faíscas",
+        "diff_30_50": 672,
+        "sum_60": 158381,
+        "erro": null
+      },
+      "paper": {
+        "nome": "Avião de papel",
+        "diff_30_50": 993,
+        "sum_60": 205874,
+        "erro": null
+      },
+      "blink": {
+        "nome": "Piscar",
+        "diff_30_50": 536,
+        "sum_60": 241759,
+        "erro": null
+      },
+      "rainbow": {
+        "nome": "Arco-íris",
+        "diff_30_50": 574,
+        "sum_60": 143290,
+        "erro": null
+      },
+      "shrink": {
+        "nome": "Encolher",
+        "diff_30_50": 473,
+        "sum_60": 406329,
+        "erro": null
+      },
+      "twinkle": {
+        "nome": "Cintilar",
+        "diff_30_50": 463,
+        "sum_60": 272355,
+        "erro": null
+      }
+    },
+    "efeitos": {
+      "none": {
+        "nome": "Nenhum",
+        "diff_vs_sem_efeito": 0,
+        "sum_65": 865474,
+        "erro": null
+      },
+      "color": {
+        "nome": "Cor de destaque",
+        "diff_vs_sem_efeito": 3037,
+        "sum_65": 865474,
+        "erro": null
+      },
+      "marker": {
+        "nome": "Marcador",
+        "diff_vs_sem_efeito": 7614,
+        "sum_65": 1964165,
+        "erro": null
+      },
+      "underline": {
+        "nome": "Sublinhado",
+        "diff_vs_sem_efeito": 405,
+        "sum_65": 940384,
+        "erro": null
+      },
+      "pill": {
+        "nome": "Pílula",
+        "diff_vs_sem_efeito": 5984,
+        "sum_65": 2091081,
+        "erro": null
+      },
+      "dim": {
+        "nome": "Escurecer resto",
+        "diff_vs_sem_efeito": 304,
+        "sum_65": 840337,
+        "erro": null
+      },
+      "karaoke": {
+        "nome": "Karaokê",
+        "diff_vs_sem_efeito": 1273,
+        "sum_65": 876270,
+        "erro": null
+      },
+      "glow": {
+        "nome": "Brilho",
+        "diff_vs_sem_efeito": 17670,
+        "sum_65": 1484460,
+        "erro": null
+      },
+      "stroke": {
+        "nome": "Traço",
+        "diff_vs_sem_efeito": 4467,
+        "sum_65": 1299767,
+        "erro": null
+      },
+      "shadow": {
+        "nome": "Sombra",
+        "diff_vs_sem_efeito": 1627,
+        "sum_65": 914703,
+        "erro": null
+      },
+      "fire": {
+        "nome": "Fogo",
+        "diff_vs_sem_efeito": 22469,
+        "sum_65": 1573141,
+        "erro": null
+      },
+      "neon": {
+        "nome": "Neon",
+        "diff_vs_sem_efeito": 21576,
+        "sum_65": 1539082,
+        "erro": null
+      }
+    },
+    "animacoes_ok": true,
+    "efeitos_ok": true,
+    "total_animacoes": 39,
+    "total_efeitos": 12,
+    "erros": []
+  },
+  "grade_animacoes": {
+    "cards": [
+      "none",
+      "rise",
+      "fade",
+      "blur",
+      "pop",
+      "fairy",
+      "echo",
+      "tw",
+      "slideup",
+      "swap",
+      "jump",
+      "popup",
+      "stars",
+      "wave",
+      "drop3d",
+      "draw",
+      "punch",
+      "flash",
+      "skate",
+      "shake",
+      "impact"
+    ],
+    "falta": [],
+    "animam": {
+      "fairy": {
+        "id": "fairy",
+        "diff": 5066
+      },
+      "stars": {
+        "id": "stars",
+        "diff": 5386
+      },
+      "tw": {
+        "id": "tw",
+        "diff": 3668
+      },
+      "popup": {
+        "id": "popup",
+        "diff": 3843
+      },
+      "wave": {
+        "id": "wave",
+        "diff": 3615
+      },
+      "none": {
+        "id": "none",
+        "diff": 3227
+      }
+    },
+    "fx_total": 12,
+    "modelos_total": 45,
+    "aplicar": {
+      "an": "fairy",
+      "edan": "fairy",
+      "pressed": "true"
+    },
+    "erros": [],
+    "grade_ok": true
+  },
+  "folha_legendas": {
+    "abas": {
+      "g": {
+        "secoes": 9,
+        "altura": 781
+      },
+      "m": {
+        "secoes": 3,
+        "altura": 1691
+      },
+      "n": {
+        "secoes": 3,
+        "altura": 531
+      },
+      "s": {
+        "secoes": 2,
+        "altura": 1007
+      },
+      "f": {
+        "secoes": 3,
+        "altura": 361
+      },
+      "a": {
+        "secoes": 3,
+        "altura": 649
+      },
+      "e": {
+        "secoes": 11,
+        "altura": 2033
+      }
+    },
+    "grade": {
+      "total": 45,
+      "colunas": 4,
+      "sobreposicoes": 0
+    },
+    "carrossel": {
+      "total": 45,
+      "visiveis": 3,
+      "vivas": 3,
+      "pintadas": 3
+    },
+    "cores": {
+      "cor": {
+        "principal": 12,
+        "destaque": 12,
+        "plus": 0
+      },
+      "traco": {
+        "principal": 12,
+        "destaque": 12,
+        "plus": 2
+      },
+      "brilho": {
+        "principal": 12,
+        "destaque": 12,
+        "plus": 2
+      },
+      "fundo": {
+        "principal": 12,
+        "destaque": 12,
+        "plus": 2
+      },
+      "sombra": {
+        "principal": 12,
+        "destaque": 12,
+        "plus": 2
+      }
+    },
+    "fav": {
+      "id": "branco-1",
+      "depois": [
+        "branco-1"
+      ],
+      "badge": true
+    },
+    "lista": {
+      "linhas": 18,
+      "depois1": "1 selecionada",
+      "depoisTodos": "18 selecionadas"
+    },
+    "selecao": {
+      "visivel": true,
+      "tracejada": true,
+      "selC": 1,
+      "temEditar": true,
+      "temExtras": true,
+      "mais": {
+        "aberto": true,
+        "editar": true,
+        "extras": true,
+        "duplicar": true,
+        "excluir": true
+      }
+    },
+    "erros": [],
+    "folha_ok": true
+  }
+}

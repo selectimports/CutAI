@@ -279,7 +279,7 @@ $("tsel").setAttribute("aria-pressed",String(tool==="sel"));$("trz").setAttribut
 $("s1").textContent=hasV?fmt(dur):"–";$("s2").textContent=hasV?fmt(tot()):"–";$("s3").textContent=hasV?f1(Math.max(0,dur-tot()))+" s":"–";
 var l=$("tll");l.innerHTML="";if(!S.titles.length){l.innerHTML='<div class="tli"><span style="color:var(--mu)">Nenhum título ainda.</span></div>'}S.titles.forEach(function(T,i){var d=document.createElement("div");d.className="tli";d.innerHTML="<span></span><button class=\"ib\" aria-label=\"Remover título\"><svg class=\"i\"><use href=\"#i-x\"/></svg></button>";d.firstChild.textContent=fmt(T.s)+"  "+T.text;d.firstChild.style.cursor="pointer";if(i===selT)d.style.background="rgba(129,86,161,.2)";d.firstChild.onclick=function(){selT=i;sync()};d.lastChild.onclick=function(){S.titles.splice(i,1);selT=-1;commit()};l.appendChild(d)});var TT=S.titles[selT];$("te").hidden=!TT;if(TT)document.querySelectorAll("[data-tk]").forEach(function(e){e.value=TT[e.dataset.tk]||({sz:34,d:3,y:.3})[e.dataset.tk]})}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#mai"))setTab("ai")});
-function setTab(n){tab=n;window.CutAIEd={tab:function(){return tab},set:function(x){setTab(x)},open:function(x){openTab(x)}};setTimeout(function(){window.CutAIRt&&window.CutAIRt()},0);$("pn").dataset.t=n;document.querySelectorAll("#nv button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.tab===n||(n==="ai"&&b.dataset.tab==="pj")))});document.querySelectorAll(".pa").forEach(function(p){p.classList.toggle("on",p.dataset.p===n)});var _b=document.querySelector('#nv [data-tab="'+n+'"]');$("sht").textContent=_b?_b.textContent:"";if(n==="an")setTimeout(function(){sync()},0)}
+function setTab(n){tab=n;window.CutAIEd={tab:function(){return tab},set:function(x){setTab(x)},open:function(x){openTab(x)}};setTimeout(function(){window.CutAIRt&&window.CutAIRt()},0);$("pn").dataset.t=n;document.querySelectorAll("#nv button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.tab===n&&!b.dataset.sub||(n==="ai"&&b.dataset.tab==="pj")))});document.querySelectorAll(".pa").forEach(function(p){p.classList.toggle("on",p.dataset.p===n)});var _b=document.querySelector('#nv [data-tab="'+n+'"]:not([data-sub])')||document.querySelector('#nv [data-tab="'+n+'"]');$("sht").textContent=_b?_b.textContent:""; /* Fase 12: prefere o botão sem data-sub */if(n==="an")setTimeout(function(){sync()},0)}
 function addT(tx){tx=tx.trim().slice(0,40);if(!tx)return false;S.titles.push({text:tx,s:Math.max(0,t)});selT=S.titles.length-1;return true}
 function msg(x,w){var d=document.createElement("div");d.className="b "+w;d.textContent=x;$("cm").appendChild(d);$("cm").scrollTop=1e5;return d}
 function ask(q,qq){if(!qq)msg(q,"u");var n=q.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""),done=[],snap=JSON.stringify(S);
@@ -441,7 +441,7 @@ var gsg="";
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function gl(){if(GL2)return GL2();var sg=(S.leg.per||3)+"|"+S.script+"|"+(S.tw?S.tw.length:0);if(sg===gsg)return;gsg=sg;var el=$("gl");if(!S.tw||!S.tw.length){el.innerHTML='<p class="hint" style="display:block;padding:12px;margin:0">As falas aparecem aqui depois de gerar a legenda.</p>';return}
 var W=words(),per=Math.max(1,S.leg.per||3),h="";for(var i=0;i<W.length&&i<900;i+=per){var g=W.slice(i,i+per);h+='<div class="r gr"><span class="tc">'+fmt(g[0].s)+'</span><input type="text" value="'+esc(g.map(function(x){return S.hw&&S.hw[hk(x.s)]?"*"+x.w+"*":x.w}).join(" "))+'" data-g="'+i+'" aria-label="Fala em '+fmt(g[0].s)+'"></div>'}el.innerHTML=h}
-$("gl").addEventListener("change",function(e){return;var i=+e.target.dataset.g;if(isNaN(i))return;var W=words().map(function(x){return{w:x.w,s:x.s,e:x.e}}),per=Math.max(1,S.leg.per||3),n=Math.min(per,W.length-i),nw=e.target.value.trim().split(/\s+/).filter(Boolean),s0=W[i].s,e0=W[i+n-1].e,L=nw.reduce(function(a,x){return a+x.length+1},0),c=s0,rep=(S.hw=S.hw||{},W.slice(i,i+n).forEach(function(q){delete S.hw[hk(q.s)]}),nw.map(function(x){var mk=x.indexOf("*")>-1,w2=x.replace(/\*/g,"")||"·",d=(e0-s0)*(w2.length+1)/L,o={w:w2,s:c,e:c+d};if(mk)S.hw[hk(c)]=1;c+=d;return o}));W.splice.apply(W,[i,n].concat(rep));S.tw=W;S.script=W.map(function(x){return x.w}).join(" ");S.twS=S.script;wc=null;commit();gsg="";gl()});
+$("gl").addEventListener("change",function(e){var i=+e.target.dataset.g; /* Fase 12: edição do texto da linha reativada */if(isNaN(i))return;var W=words().map(function(x){return{w:x.w,s:x.s,e:x.e}}),per=Math.max(1,S.leg.per||3),n=Math.min(per,W.length-i),nw=e.target.value.trim().split(/\s+/).filter(Boolean),s0=W[i].s,e0=W[i+n-1].e,L=nw.reduce(function(a,x){return a+x.length+1},0),c=s0,rep=(S.hw=S.hw||{},W.slice(i,i+n).forEach(function(q){delete S.hw[hk(q.s)]}),nw.map(function(x){var mk=x.indexOf("*")>-1,w2=x.replace(/\*/g,"")||"·",d=(e0-s0)*(w2.length+1)/L,o={w:w2,s:c,e:c+d};if(mk)S.hw[hk(c)]=1;c+=d;return o}));W.splice.apply(W,[i,n].concat(rep));S.tw=W;S.script=W.map(function(x){return x.w}).join(" ");S.twS=S.script;wc=null;commit();gsg="";gl()});
 function editNow(){mv=true;pause();document.querySelector("[data-tab=cp]").click();var W=words(),per=Math.max(1,S.leg.per||3),k=0;var _j=clipAt(t);if(_j<0&&CL().length){cSel(0);var _w=words();if(_w.length){V.currentTime=_w[0].s+.01;t=V.currentTime}}for(var i=0;i<W.length;i++)if(W[i].s<=t)k=i;var el=document.querySelector('[data-g="'+Math.floor(k/per)*per+'"]');if(el){el.scrollIntoView({block:"center"});el.focus()}}
 var _s2=sync;sync=function(){_s2();gal();gl()};sync();
 /* galeria dos modelos do vídeo */
@@ -640,7 +640,16 @@ $("tsel").onclick=function(){tool="sel";sync()};$("trz").onclick=function(){tool
 var down=false,PX0=0,PT0=0,sx=function(e){var r=TL.getBoundingClientRect();return Math.max(0,Math.min(dur,CP?OP(EP(t)+(e.clientX-r.left-r.width/2)/PXS):OP((e.clientX-r.left)/r.width*tot())))};
 TL.onpointerdown=function(e){if(!hasV)return;if(CP&&gbHit(e))return;TL.setPointerCapture(e.pointerId);var x=sx(e),px=CP?PXS:TL.getBoundingClientRect().width/dur;if(tool==="raz"){V.currentTime=x;t=x;splitAt(x);return}ed=null;var g=S.segs[sel];if(g){if(Math.abs(x-g.a)*px<22)ed=[sel,"a"];else if(Math.abs(x-g.b)*px<22)ed=[sel,"b"]}down=true;PX0=e.clientX;PT0=V.currentTime;if(CP&&playing)pause();if(ed&&g)EH=ed[1]==="a"?g.a:g.b;if(ed)return;var _si=segAt(x);if(e.shiftKey&&_si>=0){var _k=selSet.indexOf(_si);if(_k>=0)selSet.splice(_k,1);else selSet.push(_si);sel=_si;sync();tlAccSync();return}sel=_si;selSet=_si>=0?[_si]:[];if(!CP)V.currentTime=x;sync();tlAccSync()};
 TL.onpointermove=function(e){if(!down)return;var x=sx(e);if(ed){if(CP)x=Math.max(0,Math.min(dur,OP(EP(EH)+(e.clientX-PX0)/PXS)));x=qF(snapVal(x));var g=S.segs[ed[0]],p=S.segs[ed[0]-1],n=S.segs[ed[0]+1],_o=ed[1]==="a"?g.a:g.b;if(ed[1]==="a")g.a=Math.max(p?p.b:0,Math.min(x,g.b-.2));else g.b=Math.min(n?n.a:dur,Math.max(x,g.a+.2));V.currentTime=ed[1]==="a"?g.a:g.b;var _nv=ed[1]==="a"?g.a:g.b;tlBub((ed[1]==="a"?"Início ":"Fim ")+tlFmt(_nv)+" · "+(_nv-_o>=0?"+":"")+tlFmt(_nv-_o).replace(" s","")+" s · duração "+tlFmt(g.b-g.a));return}V.currentTime=CP?OP(EP(PT0)-(e.clientX-PX0)/PXS):x};TL.onpointerup=TL.onpointercancel=function(){if(ed){var _g=S.segs[ed[0]],_e=ed[1];ed=null;wc=null;tlBub(null);commit();if(_g)toast((_e==="a"?"Início ":"Fim ")+tlFmt(_e==="a"?_g.a:_g.b)+", duração "+tlFmt(_g.b-_g.a)+".")}down=false};
-document.querySelectorAll("#nv button").forEach(function(b){b.onclick=function(){var A=$("app"),o=A.classList.contains("open");if(o&&tab===b.dataset.tab){A.classList.remove("open");return}setTab(b.dataset.tab);A.classList.add("open")}});
+document.querySelectorAll("#nv button").forEach(function(b){b.onclick=function(){var A=$("app"),o=A.classList.contains("open");
+  /* Fase 12: data-goto rola até a seção (ex.: Áudio -> #aud); data-sub abre a sub-aba do painel. */
+  if(o&&tab===b.dataset.tab&&!b.dataset.goto&&!b.dataset.sub){A.classList.remove("open");return}
+  setTab(b.dataset.tab);A.classList.add("open");
+  if(b.dataset.goto){var _g=document.getElementById(b.dataset.goto);if(_g)setTimeout(function(){_g.scrollIntoView({block:"start"})},60)}
+  if(b.dataset.sub){setTimeout(function(){
+    var _bar=document.querySelector('.pa[data-p="'+b.dataset.tab+'"] .csub [data-u="'+b.dataset.sub+'"]');
+    if(_bar)_bar.click();
+  },60)}
+}});
 document.querySelectorAll("[data-k]").forEach(function(e){e.addEventListener("input",function(){var k=e.dataset.k;S[k]=e.type==="checkbox"?e.checked:e.type==="range"?+e.value:e.value;if(k==="script")wc=null;var o=e.nextElementSibling;if(o&&o.tagName==="OUTPUT")o.textContent=e.value});e.addEventListener("change",commit)});
 document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){S[b.dataset.s]=b.dataset.v;commit()}});
 $("mp").oninput=function(){minP=+this.value;this.nextElementSibling.textContent=f1(minP)+" s"};$("bn").oninput=function(){bestN=+this.value;this.nextElementSibling.textContent=bestN+" s"};
@@ -758,7 +767,7 @@ Array.prototype.forEach.call(P.children,function(el){if(el.classList.contains("t
 function show(u){Array.prototype.forEach.call(P.children,function(el){if(el!==bar)el.classList.toggle("gh",el.dataset.g!==u)})}show(list[0][0]);
 bar.onclick=function(e){var b=e.target.closest("button");if(!b)return;show(b.dataset.u);Array.prototype.forEach.call(bar.children,function(x){x.setAttribute("aria-pressed",String(x===b))});document.getElementById("pn").scrollTop=0}}
 chips("cu",[["c","Cortes"],["v","Velocidade"]],{"Velocidade":"v"},"c");
-chips("an",[["i","Efeitos"],["a","Animações"],["q","Enquadramento"]],{"Identidade visual da legenda":"i","Animações":"a","Enquadramento":"q","Movimento":"q"},"i")})();
+chips("an",[["f","Filtros"],["j","Ajustar"],["q","Enquadramento"]],{"Filtros":"f","Ajustar":"j","Camada extra":"f","Enquadramento":"q","Movimento":"q"},"f") /* Fase 12: Filtros e Ajustar são abas do mesmo painel, como no CapCut */})();
 
 /* ===== Etapa 2: cabeçalho, atalhos, gestos da linha do tempo ===== */
 (function(){
@@ -857,14 +866,20 @@ var RSZ=null;
 bx.addEventListener("pointerdown",function(e){var b=e.target.closest("button");if(!b)return;if(b.classList.contains("ss")){e.stopPropagation();RSZ={x:e.clientX,y:e.clientY,s:eff().size};try{bx.setPointerCapture(e.pointerId)}catch(_){}}else if(b.classList.contains("sx")||b.classList.contains("sr")){e.stopPropagation()}});
 bx.addEventListener("pointermove",function(e){if(!RSZ)return;var d=Math.max(e.clientX-RSZ.x,e.clientY-RSZ.y);var nz=Math.max(20,Math.min(120,RSZ.s+d*.25));setEff(null,null,Math.round(nz));syncPosUI()});
 bx.addEventListener("pointerup",function(e){if(RSZ){RSZ=null;commit()}});
-bx.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;e.stopPropagation();if(b.classList.contains("sx")){cDel(selC)}else if(b.classList.contains("sr")){openEdLeg()}});
+/* Fase 12: o clique do toque na legenda caía SOBRE a #sbx (que o plc() mostra
+   no mesmo quadro) e a captura do #sw o isenta (#sbx/#sbm) — o clique borbulhava
+   até o $("sw").onclick e ligava o vídeo, e o playhead avançava para fora da
+   legenda e o plc() escondia a caixa. A #sbx engole agora todos os seus cliques
+   (os botões continuam a funcionar) e limpa o tapSel do toque. */
+bx.addEventListener("click",function(e){e.stopPropagation();tapSel=false;var b=e.target.closest("button");if(!b)return;if(b.classList.contains("sx")){cDel(selC)}else if(b.classList.contains("sr")){openEdLeg()}});
 var sbk="";window.CutAISb=function(){sbk=""};
 var PBk="",PBb=null,PBc=null,PLj=-1,PLs="";window.CutAIPB=function(){PBk=""};
 function blockBox(j){if(j==null||j<0||!hasV||exp)return null;var C=CL(),W=words();if(!C[j]||!W[C[j][0]])return null;var c=C[j],f=W[c[0]],l=W[c[1]-1];
 var sg=[S.leg.preset,JSON.stringify(S.leg.ov),S.leg.B,S.leg.pos.cx,S.leg.pos.cy,S.leg.per,S.hc,S.zk,JSON.stringify(S.cpo||0),JSON.stringify(S.hw||0),W.length,j,f.s,l.e,f.w,l.w,W0,H0].join("|");if(sg===PBk)return PBb;
 var ts=t,Xs=X,Es=EK,cb=CBr,bb=null,k;
 try{if(!PBc){PBc=document.createElement("canvas");PBc.width=135;PBc.height=240}EK=.25;var px=PBc.getContext("2d");if(!px.__p){px.fillText=Xs.fillText;px.__p=1}X=px;
-for(k=c[0];k<c[1];k++){var tp=Math.max(W[k].s+.01,Math.min(W[k].e-.01,W[k].s+.3));t=tp;px.setTransform(.25,0,0,.25,0,0);px.clearRect(0,0,W0,H0);CBr=null;capD();var q=CBr;if(q&&q.n){if(!bb)bb={x0:q.x0,y0:q.y0,x1:q.x1,y1:q.y1,cx:q.cx,cy:q.cy};else{bb.x0=Math.min(bb.x0,q.x0);bb.y0=Math.min(bb.y0,q.y0);bb.x1=Math.max(bb.x1,q.x1);bb.y1=Math.max(bb.y1,q.y1)}}}}
+for(k=c[0];k<c[1];k++){var tp=Math.max(W[k].s+.01,Math.min(W[k].e-.01,W[k].s+.3));t=tp;px.setTransform(.25,0,0,.25,0,0);px.clearRect(0,0,W0,H0);CBr=null;capD();var q=CBr;if(q&&q.n){if(!bb)bb={x0:q.x0,y0:q.y0,x1:q.x1,y1:q.y1,cx:q.cx,cy:q.cy};else{bb.x0=Math.min(bb.x0,q.x0);bb.y0=Math.min(bb.y0,q.y0);bb.x1=Math.max(bb.x1,q.x1);bb.y1=Math.max(bb.y1,q.y1)}}} /* Fase 12: cx/cy é o CENTRO da caixa unida, não a âncora da 1ª palavra — depois de arrastar (override por trecho), a âncora ficava na posição antiga enquanto a caixa desenhada mudava, e o teste de toque/pinça (que usa cx/cy) errava a legenda. */
+if(bb){bb.cx=(bb.x0+bb.x1)/2;bb.cy=(bb.y0+bb.y1)/2}}
 catch(e){bb=null}finally{t=ts;X=Xs;EK=Es;CBr=cb}
 PBk=sg;PBb=bb;return bb}
 window.__cutaiBB=function(){return blockBox(clipAt(t))};
@@ -1432,12 +1447,17 @@ function pickerSyncFromHex(hex) {
 }
 function openPicker(mode) {
   pickerMode = mode || { role: edRolePatch() };
-  edGrad = !!mode.grad;
+  edGrad = !!mode.grad && !pickerMode.attr; /* Fase 12: degradê só vale para a cor do texto */
   var cur = "#ffe14a";
   if (pickerMode.word) cur = "#ffffff";
   else {
     var P = CutAILeg.effectivePreset(S.leg);
-    if (P && P.st) { var st = P.st[pickerMode.role === "hero" ? "hero" : "base"]; if (st && st.c && typeof st.c === "string") cur = st.c; }
+    if (P && P.st) { var st = P.st[pickerMode.role === "hero" ? "hero" : "base"];
+      if (pickerMode.attr === "traco" && st.s && st.s.c) cur = st.s.c;
+      else if (pickerMode.attr === "brilho" && st.gl && st.gl.c) cur = st.gl.c;
+      else if (pickerMode.attr === "sombra" && st.sh && st.sh.c) cur = st.sh.c;
+      else if (pickerMode.attr === "fundo" && P.box && P.box.c && typeof P.box.c === "string") cur = P.box.c;
+      else if (st && st.c && typeof st.c === "string") cur = st.c; }
   }
   pickerSyncFromHex(cur);
   if ($("corok")) $("corok").textContent = edGrad ? "Usar degradê" : "Usar esta cor";
@@ -1466,6 +1486,11 @@ function applyPickedColor(hex) {
     return;
   }
   var role = (pickerMode && pickerMode.role) || edRolePatch();
+  /* Fase 12: cor de Traço/Brilho/Sombra/Fundo (Principal e Destaque). */
+  if (pickerMode && pickerMode.attr && pickerMode.attr !== "cor") {
+    if (window.CutAIF12 && window.CutAIF12.aplicarCorAttr) window.CutAIF12.aplicarCorAttr(role, pickerMode.attr, hex);
+    return;
+  }
   var patch = {};
   if (edGrad) {
     var first = "#ffffff";
@@ -1769,12 +1794,707 @@ function buildSwatches() {
   if (csub) csub.addEventListener("click", function (e) {
     var b = e.target.closest("[data-u]"); if (!b) return;
     Array.prototype.forEach.call(csub.querySelectorAll("[data-u]"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-    var target = b.dataset.u === "s" ? $("gal") : b.dataset.u === "e" ? $("edleg") : $("gen");
-    if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" });
+    var _tg = { g: "gen", m: "gal", n: "fontsec", s: "edleg", f: "fxgrid", a: "angrid", e: "edleg" }[b.dataset.u];
+    var target = _tg ? $(_tg) : $("gen");
+    if (target && target.scrollIntoView) target.scrollIntoView({ block: "start" }); /* Fase 12: 7 abas */
   });
   var _sE = sync;
   sync = function () { _sE(); edlegSync(); };
   edlegSync(true);
+})();
+
+/* ===== Fase 12 — layout CapCut + prévias ao vivo + animações/efeitos reais =====
+   Tudo aqui é aditivo: não muda os 45 presets, não toca no motor (só o usa),
+   não regride a Fase 11 (Destaque fora de "Mais opções", seleção na prévia,
+   timeline, nuvem). O que o CapCut tem e o CutAI não tem de verdade fica fora
+   e documentado no relatório — sem botão morto. */
+(function () {
+"use strict";
+var Pcp = document.querySelector('.pa[data-p="cp"]');
+if (!Pcp || !window.Legendas || !window.CutAILeg) return;
+
+/* ---------- 1. Prévias AO VIVO (Adendo A) ---------- */
+var DEMO_WS = null;
+try { DEMO_WS = Legendas.chunk("sua legenda aqui", {}); } catch (e) { DEMO_WS = []; }
+function demoPrep(presetId, ov) {
+  /* Pré-computa grupos + preset efetivo UMA vez por card; o loop só renderiza. */
+  try {
+    var leg = { preset: presetId, ov: { global: ov || {} }, B: .09, pos: { cx: .5, cy: .5 }, per: 3 };
+    var groups = CutAILeg.groupsFor(DEMO_WS, leg, []);
+    var P = CutAILeg.effectivePreset(leg);
+    /* Os presets chegam por fetch (loadPresets, assíncrono): antes de carregarem,
+       effectivePreset devolve null e a prévia ficaria em branco para sempre
+       (o loop apagava o quadro estático e o render lançava, silenciado). */
+    if (!P || !groups || !groups.length) return null;
+    var z = (P && P.st && P.st.base && P.st.base.z) || 1;
+    return { groups: groups, P: P, B: Math.min(64, 36 / Math.max(.5, z)), t0: DEMO_WS[0].s - .1, t1: DEMO_WS[DEMO_WS.length - 1].e + .5 };
+  } catch (e) { return null; }
+}
+function demoFrame(g, W, H, t, demo) {
+  if (!demo || !demo.P || !demo.groups.length) return;
+  g.clearRect(0, 0, W, H); g.fillStyle = "#0b0b0e"; g.fillRect(0, 0, W, H);
+  var cyc = 2.4, span = demo.t1 - demo.t0;
+  var tq = demo.t0 + ((t % cyc) / cyc) * span;
+  try { Legendas.render(g, demo.P, demo.groups, tq, W, H, { cx: W / 2, cy: H / 2, B: demo.B }); } catch (e) {}
+}
+var LivePrev = (function () {
+  var items = [], io = null, raf = 0, reduced = false;
+  try { reduced = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
+  function kick() { if (raf || reduced) return; raf = requestAnimationFrame(loop); }
+  function loop(now) {
+    raf = 0; var n = 0, anyVis = false;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (!it.cv.isConnected) continue;
+      if (!it.vis) continue;
+      anyVis = true;
+      if (now < it.next || n >= 3) continue;
+      n++; it.t += .09;
+      try { demoFrame(it.cv.getContext("2d"), it.cv.width, it.cv.height, it.t, it.demo); } catch (e) {}
+      it.next = now + 90 + (i % 3) * 30;
+    }
+    if (anyVis) raf = requestAnimationFrame(loop);
+  }
+  var pend = [], pendTimer = 0;
+  function pendTick() {
+    pendTimer = 0;
+    var rest = [];
+    pend.forEach(function (q) {
+      if (!q.cv.isConnected) return;
+      var demo = demoPrep(q.presetId, q.ov);
+      if (demo) { try { regDo(q.cv, demo); } catch (e) {} return; }
+      if (++q.n < 30) rest.push(q);
+    });
+    pend = rest;
+    if (pend.length) pendTimer = setTimeout(pendTick, 400);
+  }
+  function reg(cv, presetId, ov) {
+    if (!cv || cv.__live) return;
+    if (pend.some(function (q) { return q.cv === cv; })) return;
+    var demo = demoPrep(presetId, ov);
+    if (!demo) { pend.push({ cv: cv, presetId: presetId, ov: ov, n: 0 }); if (!pendTimer) pendTimer = setTimeout(pendTick, 400); return; }
+    regDo(cv, demo);
+  }
+  function regDo(cv, demo) {
+    if (cv.__live) return;
+    if (!io) {
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (en) { var it = en.target.__live; if (it) { it.vis = en.isIntersecting; if (it.vis) kick(); } });
+      }, { rootMargin: "80px" });
+    }
+    var it = { cv: cv, demo: demo, vis: false, t: Math.random() * 2.4, next: 0 };
+    cv.__live = it; items.push(it); io.observe(cv);
+    if (reduced) { try { demoFrame(cv.getContext("2d"), cv.width, cv.height, 1.2, demo); } catch (e) {} }
+  }
+  return { reg: reg, reduced: reduced };
+})();
+/* Carrega as fontes dos 45 presets uma vez, para os cards renderizarem certos. */
+try {
+  CutAILeg.loadPresets().then(function (all) {
+    try { if (window.Legendas) Legendas.load(all); } catch (e) {}
+    try { gcarFill(); } catch (e) {}
+  });
+} catch (e) {}
+
+/* ---------- 2. Favoritos (long-press) ---------- */
+var FAVK = "cutai.fav12", favSet = {}, favHintShown = false;
+try { JSON.parse(localStorage.getItem(FAVK) || "[]").forEach(function (id) { favSet[id] = 1; }); } catch (e) {}
+function favSave() { try { localStorage.setItem(FAVK, JSON.stringify(Object.keys(favSet))); } catch (e) {} }
+function toggleFav(pid) {
+  if (favSet[pid]) { delete favSet[pid]; toast("Removido dos Favoritos."); }
+  else { favSet[pid] = 1; toast("Adicionado aos Favoritos."); }
+  favSave(); galKey = ""; gal();
+}
+var galEl = $("gal");
+if (galEl) {
+  var lpTimer = 0, lpPid = null, lpFired = false, lpX = 0, lpY = 0;
+  galEl.addEventListener("pointerdown", function (e) {
+    var b = e.target.closest("[data-p]"); if (!b) return;
+    lpPid = b.dataset.p; lpFired = false; lpX = e.clientX; lpY = e.clientY;
+    clearTimeout(lpTimer);
+    lpTimer = setTimeout(function () { lpFired = true; try { navigator.vibrate && navigator.vibrate(10); } catch (x) {} toggleFav(lpPid); }, 600);
+  });
+  ["pointerup", "pointercancel"].forEach(function (n) {
+    galEl.addEventListener(n, function () { clearTimeout(lpTimer); });
+  });
+  galEl.addEventListener("pointermove", function (e) {
+    if (lpTimer && Math.hypot(e.clientX - lpX, e.clientY - lpY) > 10) clearTimeout(lpTimer);
+  });
+  galEl.parentNode.addEventListener("click", function (e) {
+    if (lpFired) { lpFired = false; e.stopPropagation(); e.preventDefault(); }
+  }, true);
+}
+var _galF12 = gal;
+gal = function () {
+  _galF12();
+  if (!galEl) return;
+  /* Favoritos primeiro + estrela; filtro "Favoritos" esconde os outros. */
+  var btns = Array.prototype.slice.call(galEl.querySelectorAll("[data-p]"));
+  btns.sort(function (a, b) { return ((favSet[b.dataset.p] ? 1 : 0) - (favSet[a.dataset.p] ? 1 : 0)); });
+  btns.forEach(function (b) {
+    galEl.appendChild(b);
+    var star = b.querySelector(".fav");
+    if (favSet[b.dataset.p]) {
+      if (!star) { star = document.createElement("i"); star.className = "fav"; star.textContent = "★"; b.appendChild(star); }
+    } else if (star) star.remove();
+  });
+  if (gal.cat === "__fav") {
+    var vis = 0;
+    btns.forEach(function (b) { var on = !!favSet[b.dataset.p]; b.style.display = on ? "" : "none"; if (on) vis++; });
+    var hint = galEl.querySelector("[data-fav0]");
+    if (!vis) {
+      if (!hint) { hint = document.createElement("p"); hint.setAttribute("data-fav0", "1"); hint.className = "hint"; hint.style.display = "block"; hint.style.padding = "12px"; hint.textContent = "Nenhum favorito ainda. Mantenha um estilo pressionado para favoritar."; galEl.appendChild(hint); }
+    } else if (hint) hint.remove();
+  } else {
+    btns.forEach(function (b) { b.style.display = ""; });
+    var h0 = galEl.querySelector("[data-fav0]"); if (h0) h0.remove();
+  }
+  /* Prévia ao vivo em cada card visível. */
+  btns.forEach(function (b) {
+    var cv = b.querySelector("canvas");
+    if (cv) LivePrev.reg(cv, b.dataset.p, {});
+  });
+};
+var _buildCatsF12 = buildCats;
+buildCats = function () {
+  _buildCatsF12();
+  var el = $("catest"); if (!el) return;
+  if (!el.querySelector('[data-cat="__fav"]')) {
+    var b = document.createElement("button");
+    b.type = "button"; b.dataset.cat = "__fav"; b.textContent = "★ Favoritos";
+    el.insertBefore(b, el.firstChild);
+  }
+  el.querySelector('[data-cat="__fav"]').setAttribute("aria-pressed", String(gal.cat === "__fav"));
+};
+/* Carrossel de modelos animados na folha Gerar (#gcar, antes vazia). */
+var gcarEl = $("gcar");
+function gcarFill() {
+  if (!gcarEl) return;
+  var _all = (window.CutAILeg && CutAILeg.presets) || [];
+  if (!_all.length) return; /* presets ainda a carregar: o .then da secção 1 preenche */
+  /* gallery() vive dentro do IIFE do assistente e NÃO é visível daqui (o
+     try/catch engolia o ReferenceError e o carrossel ficava vazio) — montar
+     o HTML aqui, com o mesmo mapa (esc() como o gal()). */
+  try {
+    gcarEl.innerHTML = _all.map(function (P) {
+      return '<button type="button" class="wzcard" data-p="' + P.id + '" aria-pressed="' + (S.leg.preset === P.id) + '"><canvas width="360" height="200"></canvas><small>' + esc(P.nome || P.id) + '</small></button>';
+    }).join("");
+  } catch (e) { return; }
+  Array.prototype.forEach.call(gcarEl.querySelectorAll("[data-p]"), function (b) {
+    var cv = b.querySelector("canvas");
+    if (cv) LivePrev.reg(cv, b.dataset.p, {});
+    b.setAttribute("aria-pressed", String(S.leg.preset === b.dataset.p));
+  });
+}
+if (gcarEl) {
+  gcarFill();
+  gcarEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-p]"); if (!b) return;
+    S.leg.preset = b.dataset.p; delete S.leg.perUser;
+    var _pg = (window.CutAILeg && CutAILeg.presetById(b.dataset.p));
+    if (_pg && _pg.per) S.leg.per = _pg.per;
+    try { if (window.ensureFonts) ensureFonts(); } catch (err) {}
+    edApplyAndDraw(); galKey = ""; gal(); gcarFill();
+  });
+}
+/* O assistente (#wzg) também ganha prévias ao vivo. */
+var _thumbsF12 = thumbs;
+thumbs = function () {
+  _thumbsF12();
+  document.querySelectorAll("#wzg .wzcard").forEach(function (b) {
+    var cv = b.querySelector("canvas");
+    if (cv) LivePrev.reg(cv, b.dataset.p, {});
+  });
+};
+
+/* ---------- 3. Efeitos e Animações (Adendo B) ---------- */
+function efeitoOv(id) {
+  switch (id) {
+    case "none": return {};
+    case "color": return { act: { mode: "color", c: "#ffe14a" } };
+    case "marker": return { act: { mode: "marker", c: "#ffe14a" } };
+    case "underline": return { act: { mode: "underline", c: "#ffe14a" } };
+    case "pill": return { act: { mode: "pill", c: "#ffe14a" } };
+    case "dim": return { act: { mode: "dim", dim: .45 } };
+    case "karaoke": return { act: { mode: "karaoke", c: "#ffe14a" } };
+    case "glow": return { base: { gl: { c: "#59e0ff", b: .5 } }, hero: { gl: { c: "#59e0ff", b: .5 } } };
+    case "stroke": return { base: { s: { w: .06, c: "#111111" } }, hero: { s: { w: .06, c: "#111111" } } };
+    case "shadow": return { base: { sh: { c: "rgba(0,0,0,.6)", b: .3, y: .08 } }, hero: { sh: { c: "rgba(0,0,0,.6)", b: .3, y: .08 } } };
+    case "fire": return { act: { mode: "fire", c: "#ff9f1c" } };
+    case "neon": return { act: { mode: "neon", c: "#59e0ff" } };
+    default: return null;
+  }
+}
+var efeitoAtual = null, efeitoSalvo = null;
+function ovScopeObj() {
+  var tg = ovTarget();
+  S.leg.ov = S.leg.ov || {};
+  if (tg.kind === "global") return (S.leg.ov.global = S.leg.ov.global || {});
+  if (tg.kind === "trecho") { S.leg.ov.trechos = S.leg.ov.trechos || {}; return (S.leg.ov.trechos[tg.key] = S.leg.ov.trechos[tg.key] || {}); }
+  S.leg.ov.palavras = S.leg.ov.palavras || {}; return (S.leg.ov.palavras[tg.key] = S.leg.ov.palavras[tg.key] || {});
+}
+function efeitoRestaurar() {
+  if (!efeitoSalvo) return;
+  var o = ovScopeObj();
+  ["base", "hero"].forEach(function (r) {
+    var g = o[r];
+    if (!g) return;
+    ["gl", "s", "sh"].forEach(function (k) {
+      if (efeitoSalvo[r] && efeitoSalvo[r][k] !== undefined) g[k] = efeitoSalvo[r][k];
+      else delete g[k];
+    });
+  });
+  efeitoSalvo = null;
+}
+function aplicarEfeito(id) {
+  var ov = efeitoOv(id);
+  if (ov === null) return;
+  efeitoRestaurar();
+  efeitoAtual = id;
+  if (id === "none") {
+    delete ovScopeObj().act;
+  } else if (ov.act) {
+    ovPut({ act: ov.act });
+  } else {
+    efeitoSalvo = {};
+    var o = ovScopeObj();
+    ["base", "hero"].forEach(function (r) {
+      var g = o[r];
+      efeitoSalvo[r] = {};
+      ["gl", "s", "sh"].forEach(function (k) { if (g && g[k] !== undefined) efeitoSalvo[r][k] = JSON.parse(JSON.stringify(g[k])); });
+    });
+    ovPut(ov);
+  }
+  edApplyAndDraw(); syncFxPressed();
+}
+function syncFxPressed() {
+  var cur = efeitoAtual;
+  if (!cur) {
+    var a = null;
+    try { var _o = ovScopeObj(); a = _o && _o.act; } catch (e) {}
+    cur = (a && a.mode) || "none";
+  }
+  document.querySelectorAll("#fxgrid [data-fx]").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.fx === cur));
+  });
+}
+function aplicarAnimacao(id) {
+  var patch = {};
+  patch.base = { an: id }; patch.hero = { an: id };
+  ovPut(patch); edApplyAndDraw(); syncAnPressed();
+}
+function syncAnPressed() {
+  var cur = "rise";
+  try { var P = CutAILeg.effectivePreset(S.leg); if (P && P.st && P.st.base && P.st.base.an) cur = P.st.base.an; } catch (e) {}
+  document.querySelectorAll("#angrid [data-an]").forEach(function (b) {
+    b.setAttribute("aria-pressed", String(b.dataset.an === cur));
+  });
+}
+function buildGrid(gridEl, items, keyAttr, liveOvFn) {
+  if (!gridEl) return;
+  gridEl.innerHTML = items.map(function (it) {
+    return '<button type="button" data-' + keyAttr + '="' + it[0] + '" aria-label="' + esc(it[1]) + '"><canvas width="360" height="200"></canvas><small>' + esc(it[1]) + '</small></button>';
+  }).join("");
+  gridEl.querySelectorAll("button").forEach(function (b) {
+    var cv = b.querySelector("canvas");
+    if (cv) LivePrev.reg(cv, "dynamic-bold", liveOvFn(b.dataset[keyAttr]));
+  });
+}
+
+/* ---------- 4. Reestruturação da folha de legendas ---------- */
+var G12 = { "Trechos (toque para corrigir)": "g", "Substituir": "e", "Texto completo": "e", "Editar palavras": "e", "Posição e tamanho": "e", "Modelos": "m", "Estilos": "m", "Editar legenda": "e", "Fontes": "n", "Efeitos": "f", "Animações": "a" };
+var g12 = "g";
+Array.prototype.forEach.call(Pcp.children, function (el) {
+  if (el.id === "csub") return;
+  if (el.classList.contains("t")) {
+    var k = el.textContent.trim();
+    if (k === "Estilos") { el.textContent = "Modelos"; k = "Modelos"; }
+    g12 = G12[k] || g12;
+  }
+  el.dataset.g = g12;
+});
+/* Seção Fontes: busca + categorias + grade 3 colunas (tira qfon/fontlist de dentro do #edleg). */
+var fontsec = document.createElement("div");
+fontsec.className = "g"; fontsec.id = "fontsec"; fontsec.dataset.g = "n";
+var fontT = document.createElement("div");
+fontT.className = "t"; fontT.textContent = "Fontes"; fontT.dataset.g = "n";
+var fontCats = document.createElement("div");
+fontCats.className = "sg"; fontCats.id = "fontcats"; fontCats.setAttribute("role", "group"); fontCats.setAttribute("aria-label", "Categoria de fonte");
+fontCats.innerHTML = '<button type="button" data-fcat="" aria-pressed="true">Todas</button><button type="button" data-fcat="serif" aria-pressed="false">Serifadas</button><button type="button" data-fcat="sans-serif" aria-pressed="false">Sem serifa</button><button type="button" data-fcat="cursive" aria-pressed="false">Manuscritas</button>';
+var qfonRow = null, fontlistEl = $("fontlist");
+if (fontlistEl && fontlistEl.parentNode) {
+  var qfonEl = $("qfon");
+  if (qfonEl && qfonEl.closest) qfonRow = qfonEl.closest(".r");
+}
+fontsec.appendChild(fontCats);
+if (qfonRow) fontsec.appendChild(qfonRow);
+if (fontlistEl) fontsec.appendChild(fontlistEl);
+var modelosT = null;
+Array.prototype.forEach.call(Pcp.children, function (el) {
+  if (el.classList.contains("t") && el.textContent.trim() === "Modelos") modelosT = el;
+});
+if (modelosT) { Pcp.insertBefore(fontT, modelosT); Pcp.insertBefore(fontsec, modelosT); }
+var fontCat = "";
+fontCats.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-fcat]"); if (!b) return;
+  fontCat = b.dataset.fcat || "";
+  Array.prototype.forEach.call(fontCats.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+  buildFontList();
+});
+var _buildFontListF12 = buildFontList;
+buildFontList = function () {
+  _buildFontListF12();
+  if (!fontCat) return;
+  var el = $("fontlist"); if (!el) return;
+  el.querySelectorAll("[data-f]").forEach(function (b) {
+    var gen = (Legendas.fonts && Legendas.fonts[b.dataset.f] && Legendas.fonts[b.dataset.f].gen) || "";
+    b.style.display = (gen === fontCat) ? "" : "none";
+  });
+};
+/* Seções Efeitos e Animações (depois de Modelos, antes de Editar legenda). */
+function novaSecao(titulo, sub, gridId) {
+  var tEl = document.createElement("div");
+  tEl.className = "t"; tEl.textContent = titulo; tEl.dataset.g = sub;
+  var gEl = document.createElement("div");
+  gEl.className = "g"; gEl.dataset.g = sub;
+  var gal2 = document.createElement("div");
+  gal2.className = "gal"; gal2.id = gridId; gal2.setAttribute("role", "listbox"); gal2.setAttribute("aria-label", titulo + " de legenda");
+  gEl.appendChild(gal2);
+  var edT = null;
+  Array.prototype.forEach.call(Pcp.children, function (el) {
+    if (el.classList.contains("t") && el.textContent.trim() === "Editar legenda") edT = el;
+  });
+  if (edT) { Pcp.insertBefore(tEl, edT); Pcp.insertBefore(gEl, edT); }
+  else { Pcp.appendChild(tEl); Pcp.appendChild(gEl); }
+  return gal2;
+}
+var fxgrid = novaSecao("Efeitos", "f", "fxgrid");
+var angrid = novaSecao("Animações", "a", "angrid");
+buildGrid(fxgrid, Legendas.efeitos || [], "fx", efeitoOv);
+fxgrid.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-fx]"); if (!b) return;
+  aplicarEfeito(b.dataset.fx);
+});
+/* A grade de Animações é do anim-grid.js (Adendo 3, 21 itens do usuário, com
+   prévia ao vivo do motor): a IIFE só cria o contentor #angrid acima. */
+
+syncFxPressed(); syncAnPressed();
+
+/* ---------- 5. Aba Estilos: sub-abas + Principal E Destaque em tudo ---------- */
+var edleg = $("edleg");
+var estilosSub = "cores";
+/* Barra de sub-abas no topo do #edleg. */
+var estilosub = document.createElement("div");
+estilosub.id = "estilosub"; estilosub.className = "csub"; estilosub.dataset.eg = "estilos";
+estilosub.innerHTML = ["todos|Todos", "cores|Cores", "traco|Traço", "brilho|Brilho", "fundo|Fundo", "sombra|Sombra", "curva|Curva", "espacamento|Espaçamento", "negrito|Negrito", "italico|Itálico", "caixa|Caixa"].map(function (x) {
+  var p = x.split("|");
+  return '<button type="button" data-es="' + p[0] + '" aria-pressed="' + (p[0] === "cores") + '">' + p[1] + "</button>";
+}).join("");
+if (edleg) edleg.insertBefore(estilosub, edleg.firstChild);
+estilosub.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-es]"); if (!b) return;
+  estilosSub = b.dataset.es;
+  Array.prototype.forEach.call(estilosub.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+  syncEg();
+});
+function syncEg() {
+  if (!edleg) return;
+  var sub = Pcp.dataset.sub;
+  var sEst = sub === "s", sEd = sub === "e";
+  Array.prototype.forEach.call(edleg.children, function (el) {
+    var eg = el.dataset.eg; if (!eg) return;
+    var vis = false;
+    if (eg === "ambos") vis = sEst || sEd;
+    else if (eg === "estilos") vis = sEst && (estilosSub === "todos" || !el.dataset.estilo || el.dataset.estilo.split(" ").indexOf(estilosSub) >= 0);
+    else if (eg === "editar") vis = sEd;
+    el.style.display = vis ? "" : "none";
+  });
+}
+/* Classifica os grupos internos do #edleg (Estilos x Editar). */
+if (edleg) {
+  var curEg = "editar", curEst = "";
+  Array.prototype.forEach.call(edleg.children, function (el) {
+    if (el.id === "estilosub") return;
+    if (el.classList.contains("t")) {
+      var k = el.textContent.trim();
+      if (k === "Texto") { curEg = "editar"; curEst = ""; }
+      else if (k === "Fonte") { curEg = "estilos"; curEst = "negrito italico"; }
+      else if (k === "Cor") { curEg = "ambos"; curEst = ""; } /* Fase 12: a cor (Principal/Destaque) fica visível em Estilos E em Editar — quando o usuário toca na legenda, cai no Editar e a cor tem de estar lá (Fase 11, defeito 1). */
+      else if (k === "Tamanho e posição") { curEg = "estilos"; curEst = "cores"; }
+      else { curEg = "estilos"; curEst = "todos"; }
+      el.dataset.eg = curEg; if (curEst) el.dataset.estilo = curEst;
+      return;
+    }
+    if (el.tagName === "DETAILS") { el.dataset.eg = "estilos"; el.dataset.estilo = "todos"; return; }
+    if (el.classList.contains("sg") && el.querySelector("#edundo")) { el.dataset.eg = "ambos"; return; }
+    el.dataset.eg = curEg; if (curEst) el.dataset.estilo = curEst;
+  });
+}
+var csubEl = $("csub");
+if (csubEl) csubEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-u]"); if (!b) return;
+  syncEg();
+  if (b.dataset.u === "m" && !favHintShown) {
+    favHintShown = true;
+    toast("Mantenha pressionado para adicionar aos Favoritos.");
+  }
+});
+/* Blocos novos de Estilos (Traço/Brilho/Fundo/Sombra/Curva/Espaçamento/Caixa). */
+function novoBlocoEstilo(titulo, estilo) {
+  var tEl = document.createElement("div");
+  tEl.className = "t"; tEl.textContent = titulo;
+  tEl.dataset.eg = "estilos"; tEl.dataset.estilo = estilo;
+  var gEl = document.createElement("div");
+  gEl.className = "g";
+  gEl.dataset.eg = "estilos"; gEl.dataset.estilo = estilo;
+  var edmais = $("edmais");
+  edleg.insertBefore(tEl, edmais); edleg.insertBefore(gEl, edmais);
+  return gEl;
+}
+function linhaCorAttr(gEl, rotulo, role, attr) {
+  var r = document.createElement("div");
+  r.className = "r cor-row";
+  var sp = document.createElement("span"); sp.textContent = rotulo;
+  var sd = document.createElement("div");
+  sd.className = "sd"; sd.dataset.attr = attr; sd.dataset.role = role;
+  sd.innerHTML = PALETTE.map(function (c) {
+    return '<button type="button" class="c" data-cor="' + c + '" data-role="' + role + '" data-attr="' + attr + '" style="background:' + c + '" aria-label="Cor ' + c + '"></button>';
+  }).join("") + '<button type="button" class="c plus" data-plus="1" data-role="' + role + '" data-attr="' + attr + '" aria-label="Cor personalizada">+</button>';
+  r.appendChild(sp); r.appendChild(sd); gEl.appendChild(r);
+}
+function moverLinha(inputId, gEl) {
+  var el = $(inputId);
+  if (el && el.closest) { var row = el.closest(".r"); if (row) gEl.appendChild(row); }
+}
+var blkTraco = novoBlocoEstilo("Traço", "traco");
+moverLinha("edcont", blkTraco);
+linhaCorAttr(blkTraco, "Principal", "base", "traco");
+linhaCorAttr(blkTraco, "Destaque", "hero", "traco");
+var blkBrilho = novoBlocoEstilo("Brilho", "brilho");
+moverLinha("edbril", blkBrilho);
+linhaCorAttr(blkBrilho, "Principal", "base", "brilho");
+linhaCorAttr(blkBrilho, "Destaque", "hero", "brilho");
+var blkFundo = novoBlocoEstilo("Fundo", "fundo");
+moverLinha("edcaixa", blkFundo);
+linhaCorAttr(blkFundo, "Principal", "base", "fundo");
+linhaCorAttr(blkFundo, "Destaque", "hero", "fundo");
+var blkSombra = novoBlocoEstilo("Sombra", "sombra");
+moverLinha("edsomb", blkSombra);
+linhaCorAttr(blkSombra, "Principal", "base", "sombra");
+linhaCorAttr(blkSombra, "Destaque", "hero", "sombra");
+var blkCurva = novoBlocoEstilo("Curva", "curva");
+blkCurva.insertAdjacentHTML("beforeend", '<div class="r"><label>Rotação</label><span class="tp"><input type="range" id="edrot" min="-15" max="15" step="1" value="0" aria-label="Rotação da legenda"><output id="edroto">0°</output></span></div><p class="hint" style="display:block">O CapCut curva o texto num arco; o motor do CutAI não dobra letras — a rotação é a adaptação mais próxima, e vale para a legenda inteira.</p>');
+var blkEsp = novoBlocoEstilo("Espaçamento", "espacamento");
+moverLinha("edls", blkEsp);
+var blkCaixa = novoBlocoEstilo("Caixa", "caixa");
+blkCaixa.insertAdjacentHTML("beforeend",
+  '<div class="r"><label>Espaço lateral</label><span class="tp"><input type="range" id="edboxpx" min="0" max="100" step="1" value="55" aria-label="Espaço lateral da caixa"><output id="edboxpxo">55%</output></span></div>' +
+  '<div class="r"><label>Espaço vertical</label><span class="tp"><input type="range" id="edboxpy" min="0" max="100" step="1" value="30" aria-label="Espaço vertical da caixa"><output id="edboxpyo">30%</output></span></div>' +
+  '<div class="r"><label>Arredondamento</label><span class="tp"><input type="range" id="edboxr" min="0" max="50" step="1" value="14" aria-label="Arredondamento da caixa"><output id="edboxro">14%</output></span></div>');
+/* Cor de Traço/Brilho/Sombra/Fundo, por papel (Principal/Destaque). */
+function aplicarCorAttr(role, attr, hex) {
+  var P = null;
+  try { P = CutAILeg.effectivePreset(S.leg); } catch (e) {}
+  if (!P || !P.st) return;
+  var st = P.st[role] || {};
+  var patch = {};
+  if (attr === "traco") {
+    patch[role] = { s: { w: (st.s && st.s.w) || .08, c: hex } };
+  } else if (attr === "brilho") {
+    patch[role] = { gl: { c: hex, b: (st.gl && st.gl.b) || .3 } };
+  } else if (attr === "sombra") {
+    patch[role] = { sh: { c: hex, b: (st.sh && st.sh.b) || .24, y: (st.sh && st.sh.y) || .05 } };
+  } else if (attr === "fundo") {
+    /* A caixa é do grupo inteiro no motor: Principal = cor de fundo,
+       Destaque = cor da borda. */
+    var box = P.box ? JSON.parse(JSON.stringify(P.box)) : { scope: "block", c: "rgba(0,0,0,.55)", px: .55, py: .3, r: .14 };
+    if (role === "base") box.c = hex;
+    else { box.b = hex; if (box.bw == null) box.bw = .03; }
+    ovPut({ box: box });
+    REC2 = [hex].concat(REC2.filter(function (x) { return x !== hex; })).slice(0, 6);
+    edApplyAndDraw(); return;
+  } else return;
+  ovPut(patch);
+  REC2 = [hex].concat(REC2.filter(function (x) { return x !== hex; })).slice(0, 6);
+  edApplyAndDraw();
+}
+if (edleg) edleg.addEventListener("click", function (e) {
+  var plus = e.target.closest("[data-plus]");
+  if (plus) { openPicker({ role: plus.dataset.role || "base", attr: plus.dataset.attr }); return; }
+  var b = e.target.closest("[data-cor][data-attr]");
+  if (b) aplicarCorAttr(b.dataset.role || "base", b.dataset.attr, b.dataset.cor);
+});
+/* Rotação (Curva) e controles da caixa. */
+var edrot = $("edrot");
+if (edrot) {
+  edrot.addEventListener("input", function () {
+    var v = +edrot.value, patch = {};
+    patch.base = { rot: v }; patch.hero = { rot: v };
+    ovPut(patch);
+    if ($("edroto")) $("edroto").textContent = v + "°";
+    try { draw(); } catch (e) {}
+  });
+  edrot.addEventListener("change", function () { commit(); });
+}
+function curBox() {
+  var P = null;
+  try { P = CutAILeg.effectivePreset(S.leg); } catch (e) {}
+  if (P && P.box) return JSON.parse(JSON.stringify(P.box));
+  return { scope: "block", c: "rgba(0,0,0,.55)", px: .55, py: .3, r: .14 };
+}
+[["edboxpx", "px"], ["edboxpy", "py"], ["edboxr", "r"]].forEach(function (pr) {
+  var el = $(pr[0]);
+  if (!el) return;
+  el.addEventListener("input", function () {
+    var box = curBox(); box[pr[1]] = +el.value / 100;
+    ovPut({ box: box });
+    var o = $(pr[0] + "o"); if (o) o.textContent = el.value + "%";
+    try { draw(); } catch (e) {}
+  });
+  el.addEventListener("change", function () { commit(); });
+});
+/* Sincroniza os controles novos com o preset efetivo. */
+function f12SyncAttr() {
+  var P = null;
+  try { P = CutAILeg.effectivePreset(S.leg, edTrechoKey(), edWord); } catch (e) {}
+  if (!P) return;
+  document.querySelectorAll("#edleg .sd[data-attr]").forEach(function (sd) {
+    var role = sd.dataset.role, attr = sd.dataset.attr, st = (P.st && P.st[role]) || {};
+    var cur = null;
+    if (attr === "traco") cur = st.s && st.s.c;
+    else if (attr === "brilho") cur = st.gl && st.gl.c;
+    else if (attr === "sombra") cur = st.sh && st.sh.c;
+    else if (attr === "fundo") cur = role === "base" ? (P.box && P.box.c) : (P.box && P.box.b);
+    sd.querySelectorAll("[data-cor]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(!!cur && typeof cur === "string" && b.dataset.cor.toLowerCase() === cur.toLowerCase()));
+    });
+  });
+  var rot = $("edrot");
+  if (rot) {
+    var rv = (P.st && P.st.base && P.st.base.rot) || 0;
+    if (document.activeElement !== rot) rot.value = rv;
+    var ro = $("edroto"); if (ro) ro.textContent = rv + "°";
+  }
+  var hasBox = !!P.box;
+  [["edboxpx", "px", 55], ["edboxpy", "py", 30], ["edboxr", "r", 14]].forEach(function (pr) {
+    var el = $(pr[0]); if (!el) return;
+    var v = (hasBox && P.box[pr[1]] != null) ? Math.round(P.box[pr[1]] * 100) : pr[2];
+    if (document.activeElement !== el) el.value = v;
+    el.disabled = !hasBox;
+    var o = $(pr[0] + "o"); if (o) o.textContent = v + "%";
+  });
+  syncFxPressed(); syncAnPressed();
+}
+var _edlegSyncF12 = edlegSync;
+edlegSync = function (f) { _edlegSyncF12(f); f12SyncAttr(); };
+syncEg();
+
+/* ---------- 6. Lista de legendas: seleção múltipla + marcar extras ---------- */
+var glSel = new Set();
+var FL12 = { ne: 1, hum: 1, hmm: 1, ahn: 1, eh: 1, eee: 1, ehh: 1, uhm: 1, tipo: 1 };
+function nz12(w) { return String(w).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, ""); }
+function temExtra(g) {
+  for (var i = 0; i < g.length; i++) {
+    var z = nz12(g[i].w);
+    if (FL12[z] && !(z === "tipo" && /^(de|do|da|um|uma|o|a)$/.test(nz12((g[i + 1] || {}).w || "")))) return true;
+  }
+  return false;
+}
+function glSelUI() {
+  var el = $("gl"); if (!el) return;
+  var W = words(), C = CL(), gx = $("gxflag");
+  Array.prototype.forEach.call(el.querySelectorAll(".cr[data-c]"), function (row) {
+    var j = +row.dataset.c;
+    var cr1 = row.querySelector(".cr1");
+    if (cr1 && !cr1.querySelector("[data-gsel]")) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "gsel"; b.dataset.gsel = String(j);
+      b.setAttribute("aria-label", "Selecionar fala");
+      cr1.insertBefore(b, cr1.firstChild);
+    }
+    var btn = cr1 && cr1.querySelector("[data-gsel]");
+    if (btn) {
+      btn.setAttribute("aria-pressed", String(glSel.has(j)));
+      btn.textContent = glSel.has(j) ? "●" : "○";
+    }
+    if (gx && gx.checked && C[j]) row.classList.toggle("fx", temExtra(W.slice(C[j][0], C[j][1])));
+    else row.classList.remove("fx");
+  });
+  var cnt = $("gcnt");
+  if (cnt) {
+    if (glSel.size) { cnt.style.display = "block"; cnt.textContent = glSel.size + (glSel.size === 1 ? " selecionada" : " selecionadas"); }
+    else cnt.style.display = "none";
+  }
+}
+var _glF12 = gl;
+gl = function () { _glF12(); glSelUI(); };
+var glEl = $("gl");
+if (glEl) glEl.addEventListener("click", function (e) {
+  var b = e.target.closest("[data-gsel]"); if (!b) return;
+  var j = +b.dataset.gsel;
+  if (glSel.has(j)) glSel.delete(j); else glSel.add(j);
+  glSelUI();
+});
+var gsaBtn = $("gsa");
+if (gsaBtn) gsaBtn.onclick = function () {
+  var C = CL();
+  if (!C.length) return toast("Gere as legendas antes.");
+  glSel = new Set(C.map(function (_, j) { return j; }));
+  glSelUI();
+  toast(C.length + " falas selecionadas.");
+};
+var gdxBtn = $("gdx");
+if (gdxBtn) gdxBtn.onclick = function () {
+  if (!glSel.size) return toast("Selecione pelo menos uma fala na lista.");
+  var js = Array.prototype.slice.call(glSel).sort(function (a, b) { return b - a; });
+  js.forEach(function (j) { try { cDel(j); } catch (e) {} });
+  glSel.clear(); gsig = ""; gl(); cSel(-1);
+  toast("Falas selecionadas apagadas.");
+};
+var gstBtn = $("gst");
+if (gstBtn) gstBtn.onclick = function () {
+  openTab("cp");
+  var b = document.querySelector('#csub [data-u="m"]');
+  if (b) b.click();
+};
+var cc7 = $("cc7");
+if (cc7) cc7.onclick = function () { openEdLeg(); };
+var cc8 = $("cc8");
+if (cc8) cc8.onclick = function () {
+  var gfl = $("gfl");
+  if (gfl) gfl.click();
+  else toast("Nada para remover.");
+};
+
+/* ---------- 7. Topo, busca de filtros, limite real ---------- */
+var hqBtn = $("hq");
+function hqSync() {
+  if (!hqBtn) return;
+  try { hqBtn.textContent = Math.round(W0 * RK()) + "×" + Math.round(H0 * RK()); } catch (e) {}
+}
+if (hqBtn) hqBtn.onclick = function () { openTab("qa"); };
+var _syncF12 = sync;
+sync = function () { _syncF12(); hqSync(); glSelUI(); };
+hqSync();
+var qfx = $("qfx");
+if (qfx) qfx.addEventListener("input", function () {
+  var q = (qfx.value || "").toLowerCase();
+  document.querySelectorAll("#mfg [data-flp]").forEach(function (b) {
+    b.style.display = (!q || (b.textContent || "").toLowerCase().indexOf(q) >= 0) ? "" : "none";
+  });
+});
+var gmEl = $("gm");
+if (gmEl && !gmEl.textContent) gmEl.textContent = "Limite: 40 transcrições por IP a cada 10 minutos.";
+
+/* API para os testes automatizados. */
+window.CutAIF12 = {
+  registrarPrevia: function (cv, presetId, ov) { LivePrev.reg(cv, presetId, ov); },
+  efeitoOv: efeitoOv, aplicarEfeito: aplicarEfeito, aplicarAnimacao: aplicarAnimacao,
+  aplicarCorAttr: aplicarCorAttr, anims: function () { return Legendas.anims || []; },
+  efeitos: function () { return Legendas.efeitos || []; },
+  favs: function () { return Object.keys(favSet); },
+  glSel: function () { return Array.prototype.slice.call(glSel); }
+};
 })();
 
 })();

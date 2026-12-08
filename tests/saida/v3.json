@@ -1,0 +1,718 @@
+{
+ "cor_aplica": {
+  "presets": 45,
+  "sem_mudanca": [],
+  "n_sem_mudanca": 0,
+  "min_px": 640,
+  "escopo_trecho_grava": true,
+  "erros": []
+ },
+ "fonte_aplica": {
+  "fams": 33,
+  "sem_check": [],
+  "igual_fallback": [],
+  "sem_diferenca_px": [],
+  "sem_italico_n": 19,
+  "sem_italico": [
+   "Cinzel",
+   "Prata",
+   "Abril Fatface",
+   "Anton",
+   "Bebas Neue",
+   "Oswald",
+   "League Spartan",
+   "Archivo Black",
+   "Teko",
+   "Black Ops One",
+   "Manrope",
+   "Sora",
+   "Outfit",
+   "Dancing Script",
+   "Pacifico",
+   "Caveat",
+   "Great Vibes",
+   "Kaushan Script",
+   "Sacramento"
+  ],
+  "erros": []
+ },
+ "presets_45": {
+  "presets": 45,
+  "erros": [],
+  "fora_da_borda": [],
+  "galeria_n": 45,
+  "vars_n": 16,
+  "erros_console": []
+ },
+ "sem_sobreposicao": {
+  "grupos": 18,
+  "intersecoes": [],
+  "erros": []
+ },
+ "legibilidade": {
+  "w390": {
+   "n": 38,
+   "cap_px": 43.5,
+   "pct": 4.53
+  },
+  "w360": {
+   "n": 38,
+   "cap_px": 43.5,
+   "pct": 4.53
+  }
+ },
+ "exportacao_igual_previa": {
+  "so_iphone": "comparação pixel a pixel em 1080x1920 (Safari/MediaRecorder real)",
+  "export_ffprobe": {
+   "programs": [],
+   "stream_groups": [],
+   "streams": [
+    {
+     "codec_type": "video",
+     "width": 540,
+     "height": 960
+    },
+    {
+     "codec_type": "audio"
+    }
+   ],
+   "format": {
+    "duration": "25.003933"
+   }
+  },
+  "tem_video": true,
+  "tem_audio": true,
+  "resolucao": [
+   [
+    540,
+    960
+   ]
+  ],
+  "duracao_exportada_s": 25.0,
+  "erros": []
+ },
+ "tema_unico": {
+  "fundos_claros": [],
+  "n_fundos_claros": 0,
+  "fonte_interface": "Inter, system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif",
+  "geist_no_codigo": 0,
+  "geist_na_tabela_de_substituicao": 1,
+  "erros": []
+ },
+ "casca_unica": {
+  "assistente_ou_editor": {
+   "barra_fundo": "rgb(21, 21, 24)",
+   "barra_altura": 56,
+   "tema": "#0e0e10",
+   "abas": "IA|Editar|Áudio|Texto|Efeitos|Legendas|Filtros|Ajustar|Mais|Qualidade"
+  },
+  "projetos": {
+   "barra_fundo": "rgb(21, 21, 24)",
+   "barra_altura": 56,
+   "tema": "#0e0e10",
+   "abas": "IA|Editar|Áudio|Texto|Efeitos|Legendas|Filtros|Ajustar|Mais|Qualidade"
+  },
+  "de_volta": {
+   "barra_fundo": "rgb(21, 21, 24)",
+   "barra_altura": 56,
+   "tema": "#0e0e10",
+   "abas": "IA|Editar|Áudio|Texto|Efeitos|Legendas|Filtros|Ajustar|Mais|Qualidade"
+  },
+  "mesma_barra": true,
+  "mesmo_tema": true,
+  "erros": []
+ },
+ "abas_legenda": {
+  "w390": {
+   "n": 7,
+   "nomes": [
+    "Gerar",
+    "Modelos",
+    "Fontes",
+    "Estilos",
+    "Efeitos",
+    "Animações",
+    "Editar"
+   ],
+   "todas_visiveis": true,
+   "scroll_h": false,
+   "modelos_aba": true,
+   "fontes_aba": true,
+   "falas_aba": false
+  },
+  "w360": {
+   "n": 7,
+   "nomes": [
+    "Gerar",
+    "Modelos",
+    "Fontes",
+    "Estilos",
+    "Efeitos",
+    "Animações",
+    "Editar"
+   ],
+   "todas_visiveis": true,
+   "scroll_h": false,
+   "modelos_aba": true,
+   "fontes_aba": true,
+   "falas_aba": false
+  }
+ },
+ "editar_legenda": {
+  "secoes": [
+   "Texto",
+   "Fonte",
+   "Cor",
+   "Tamanho e posição",
+   "Traço",
+   "Brilho",
+   "Fundo",
+   "Sombra",
+   "Curva",
+   "Espaçamento",
+   "Caixa"
+  ],
+  "escopos": [
+   "Todas",
+   "Esta legenda",
+   "Esta palavra"
+  ],
+  "tem_palavras": true,
+  "tem_fonte": true,
+  "tem_cor": true,
+  "tem_cpg": true,
+  "tem_mais": true,
+  "tem_restaurar": true,
+  "tem_desfazer": true,
+  "tem_concluir": true,
+  "px_edsize": 7808,
+  "px_edper": 14735,
+  "px_pos_topo": 16990,
+  "px_cor": 6306,
+  "px_fonte": 6792,
+  "escopo_palavra_grava": true,
+  "restaurar_limpa_ov": true,
+  "preset_sem_box": true,
+  "edcaixa_adiciona_box": true,
+  "erros": []
+ },
+ "sw_atualiza": {
+  "versao": "cutai-v3-fase12-a",
+  "network_first_core": true,
+  "apaga_cache_antigo": true,
+  "skip_waiting": true,
+  "nao_cacheia_api": true,
+  "sw_registrado": true,
+  "sw_controller": true,
+  "caches": [
+   "cutai-v3-fase12-a"
+  ],
+  "erros": []
+ },
+ "pwa_icones": {
+  "manifest_ok": true,
+  "icones": [
+   {
+    "src": "icons/icon-192.png",
+    "status": 200,
+    "w": 192,
+    "h": 192,
+    "esperado": "192x192"
+   },
+   {
+    "src": "icons/icon-512.png",
+    "status": 200,
+    "w": 512,
+    "h": 512,
+    "esperado": "512x512"
+   },
+   {
+    "src": "icons/icon-maskable-512.png",
+    "status": 200,
+    "w": 512,
+    "h": 512,
+    "esperado": "512x512"
+   },
+   {
+    "src": "icons/icon-1024.png",
+    "status": 200,
+    "w": 1024,
+    "h": 1024,
+    "esperado": "1024x1024"
+   },
+   {
+    "src": "icons/favicon.svg",
+    "status": 200,
+    "w": null,
+    "h": null,
+    "esperado": "any"
+   }
+  ],
+  "erros": [],
+  "manifest_nomes": [
+   "icons/icon-192.png 192x192",
+   "icons/icon-512.png 512x512",
+   "icons/icon-maskable-512.png 512x512",
+   "icons/icon-1024.png 1024x1024",
+   "icons/favicon.svg any"
+  ],
+  "erros_console": []
+ },
+ "enquadramento": {
+  "cantos_pretos_base": 0,
+  "vz2_vx60_vy60": 0,
+  "vz2_vx-60_vy-60": 0,
+  "vz1_vx60_vy0": 0,
+  "vz1_vx0_vy60": 0,
+  "vz2_vx0_vy0": 0,
+  "rotacao_legenda_removida": true,
+  "erros": []
+ },
+ "blocos_vazios": {
+  "trechos_itens": 18,
+  "trechos_vazios": 0,
+  "blocos": 18,
+  "palavras": 38,
+  "blocos_vazios": false,
+  "chips_vazios": 0,
+  "erros": []
+ },
+ "legendas_unicas": {
+  "achados": {
+   "app.js": {
+    "Marcador": 2
+   }
+  },
+  "n_achados": 1,
+  "permitido_documentado": {
+   "app.js": {
+    "DYS": 2,
+    "Pop": 1,
+    "Dinâmica": 1
+   },
+   "index.html": {
+    "Karaokê": 1,
+    "Contorno": 3,
+    "Pop": 1
+   },
+   "legendas-adapter.js": {
+    "DYS": 5,
+    "Karaokê": 1,
+    "Palavra destacada": 1,
+    "Contorno": 1,
+    "Marcador": 1,
+    "Empilhada": 1,
+    "Minimalista": 1,
+    "Cinematográfica": 1,
+    "Neon": 1,
+    "Glass": 1,
+    "Pop": 1,
+    "Jornal": 1,
+    "Editorial": 1,
+    "Impacto": 2,
+    "Dinâmica": 1,
+    "Palavra por palavra": 1,
+    "Duas linhas": 1,
+    "Caixa colorida": 1,
+    "Destaque alternado": 1,
+    "Creator": 1
+   },
+   "legendas.js": {
+    "Karaokê": 1,
+    "Marcador": 1,
+    "Neon": 2,
+    "Pop": 2,
+    "Impacto": 2
+   }
+  },
+  "galeria_n": 45,
+  "presets_n": 45,
+  "galeria_igual_presets": true
+ },
+ "organizacao_limpeza": {
+  "toasts": {
+   "n": 119,
+   "erro": 78,
+   "confirmacao": 33,
+   "desfazer": 1,
+   "outros_n": 7,
+   "outros": [
+    "Já há um marcador aqui.",
+    "Sem marcador à frente.",
+    "4K não coube na memória deste aparelho — exportando em 1440p",
+    "Trecho apagado e vão fechado (ripple).",
+    "Zoom até o quadro.",
+    "Selecione pelo menos uma fala na lista.",
+    "Nada para remover."
+   ]
+  },
+  "termos_banidos_no_html": [],
+  "tour_passos": 3,
+  "tour_grava_conclusao": true,
+  "hints_visiveis": [
+   "Abre o seletor de arquivos do iPhone para escolher um vídeo ",
+   "Desligado. Saída real: 540×960 px. Identity Lock ligado (pre",
+   "Áudio analisado: 5 trechos de fala.",
+   "Marca os trechos com \"né, hum, tipo…\" para você revisar e re",
+   "Legenda pronta: 38 palavras. Toque num trecho para corrigir.",
+   "Toque numa legenda no vídeo, ou num trecho da aba Trechos, p",
+   "Escolha uma legenda para posicionar e redimensionar.",
+   "Toque numa legenda no vídeo para editar as palavras dela.",
+   "O CapCut curva o texto num arco; o motor do CutAI não dobra "
+  ],
+  "titulos_secao": [
+   "Texto",
+   "Fonte",
+   "Cor",
+   "Tamanho e posição",
+   "Traço",
+   "Brilho",
+   "Fundo",
+   "Sombra",
+   "Curva",
+   "Espaçamento",
+   "Caixa"
+  ],
+  "folhas": {
+   "Gerar": 51,
+   "Estilos": 0,
+   "Editar": 7
+  },
+  "folha_acima_de_7": {
+   "Gerar": 51
+  },
+  "erros": []
+ },
+ "migracao": {
+  "adaptador": {
+   "preset": "karaoke",
+   "B": 0.11555555555555555,
+   "pos": {
+    "cx": 0.4,
+    "cy": 0.6
+   },
+   "fonte": "Playfair Display",
+   "fonteDestaque": "Anton",
+   "cor": "#ff0000",
+   "corDestaque": "#00ff00",
+   "tt": "n"
+  },
+  "app": {
+   "so_iphone": false,
+   "botao_restaurar_visivel": true,
+   "preset_apos_abrir": "karaoke",
+   "palavras_preservadas": 2,
+   "toast": "Projeto atualizado para o novo editor."
+  },
+  "erros": []
+ },
+ "fontes_offline": {
+  "sw_tem_versionamento": true,
+  "sw_network_first_core": true,
+  "sw_apaga_cache_antigo": true,
+  "sw_precache_inclui_fonts_css": true,
+  "sw_precache_n_fontes_woff": 9,
+  "sw_ativo": true,
+  "offline_carrega": true,
+  "offline_fonte_interface": true,
+  "offline_branco_px_antes": 1638,
+  "offline_branco_px_depois_reload": 1,
+  "erros": []
+ },
+ "persistencia_f5": {
+  "#/editor/cu": {
+   "na_importacao_silenciosa": false,
+   "mostra_continuar": true,
+   "mostra_selecione_video": false,
+   "no_editor": true
+  },
+  "#/assistente/legenda": {
+   "na_importacao_silenciosa": false,
+   "mostra_continuar": true,
+   "mostra_selecione_video": false,
+   "no_editor": true
+  },
+  "#/projetos": {
+   "na_importacao_silenciosa": false,
+   "mostra_continuar": true,
+   "mostra_selecione_video": false,
+   "no_editor": true
+  },
+  "erros": []
+ },
+ "performance_primeiro_quadro": {
+  "app_js_bytes": 296075,
+  "app_js_menor_que_original": false,
+  "styles_css_bytes": 76370,
+  "total_sem_fontes_midias_bytes": 1437934,
+  "tempo_fonts_ready_ms": 0,
+  "tempo_ate_video_pronto_ms": 174,
+  "primeiro_quadro_ms": 1149
+ },
+ "video_N01_icone": {
+  "tamanho": [
+   192,
+   192
+  ],
+  "px_amarelos": 3056,
+  "px_pretos": 30086,
+  "tem_amarelo": true,
+  "nao_e_so_preto": true
+ },
+ "video_N03_continuar_desativado": {
+  "existe": true,
+  "disabled": true,
+  "wizard_aberto": true,
+  "toast_apos_click": "",
+  "sem_efeito": true,
+  "erros": []
+ },
+ "video_N04_arquivo": {
+  "fi_accept": "video/*",
+  "botao_escolher_video": "Escolher vídeo",
+  "texto_explica_arquivos": true,
+  "texto": "Adicione seu vídeoEscolher vídeoAbre o seletor de arquivos do iPhone para escolher um vídeo da galeria ou do iCloud.Continuar projeto salvoVoltar às etapas",
+  "erros": []
+ },
+ "video_N06_transicao_sem_ghost": {
+  "diff_apos_voltar_px": 0,
+  "erros": []
+ },
+ "video_N07_sem_texto_falso": {
+  "status_vistos": [
+   "Legenda real pronta",
+   "Preparando a transcrição…",
+   "Transcrevendo a fala… 15% Cancelar",
+   "Transcrevendo a fala… 2% Cancelar"
+  ],
+  "transcricao_em_andamento": true,
+  "skeleton_ou_progresso": true,
+  "caixa_legenda_durante_transcricao": null,
+  "texto_exemplo_no_dom": false,
+  "terminou_pronta": true,
+  "erros": []
+ },
+ "video_N09_galeria_real": {
+  "cartoes": 45,
+  "cartoes_vazios": 0,
+  "palavras_transcritas": 38,
+  "texto_demo_no_dom": false,
+  "erros": []
+ },
+ "video_N12_processar_98": {
+  "amostras": [
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   },
+   {
+    "n_botoes": 9,
+    "sobrepostos": [],
+    "em_processamento": true
+   }
+  ],
+  "sobreposicoes": [],
+  "erros": []
+ },
+ "video_N14_previa_editor": {
+  "previa_altura_px": 440,
+  "viewport": 844,
+  "pct_altura": 52.2,
+  "barras_inferiores_visiveis": 1,
+  "painel_aberto": true,
+  "com_painel_aberto": {
+   "previa_altura_px": 440,
+   "viewport": 844,
+   "pct_altura": 52.2,
+   "barras_inferiores_visiveis": 1,
+   "painel_aberto": true
+  },
+  "com_painel_fechado": {
+   "previa_altura_px": 335,
+   "viewport": 844,
+   "pct_altura": 39.7,
+   "barras_inferiores_visiveis": 1,
+   "painel_aberto": false
+  },
+  "erros": []
+ },
+ "video_N15_slider_um_polegar": {
+  "sliders": 46,
+  "sem_guarda": [],
+  "intensidade_existe": true,
+  "intensidade_output": "100%",
+  "erros": []
+ },
+ "video_N16_abas_completas": {
+  "w390": {
+   "n": 7,
+   "cortadas": [],
+   "scrollWidth": 388,
+   "clientWidth": 388,
+   "tem_indicador_rolagem": false
+  },
+  "w360": {
+   "n": 7,
+   "cortadas": [],
+   "scrollWidth": 388,
+   "clientWidth": 388,
+   "tem_indicador_rolagem": false
+  }
+ },
+ "video_N17_editar_momento": {
+  "tempo_apos_toque": 0.48,
+  "tempo_depois": 0.48,
+  "toast": "",
+  "sem_toast_contraditorio": true,
+  "abriu_primeira": true,
+  "erros": []
+ },
+ "video_N18_sem_sobreposicao": {
+  "sbx_hidden": true,
+  "sbm_hidden": true,
+  "cobrindo_video": [],
+  "erros": []
+ },
+ "video_N19_palavras_separadas": {
+  "palavras": 38,
+  "grupos": 18,
+  "gap_min": 9.62,
+  "coladas": [],
+  "outraquestao": 0,
+  "erros": []
+ },
+ "video_N20_cor_propria": {
+  "inputs_color_nativos": 0,
+  "cpg_abriu": true,
+  "tem_paleta": true,
+  "tem_recentes": true,
+  "tem_hex": true,
+  "conta_gotas": "ausente — EyeDropper API não existe no Safari iOS; documentado no RELATORIO",
+  "erros": []
+ },
+ "video_N21_contraste": {
+  "fundos": {
+   "#000000": {
+    "branco_px": 955,
+    "destaque_px": 4586,
+    "lum_branco": 0.963,
+    "lum_destaque": 0.835,
+    "lum_halo": 0.054,
+    "contraste_branco": 9.7,
+    "contraste_destaque": 8.47
+   },
+   "#ffffff": {
+    "branco_px": 12527,
+    "destaque_px": 4855,
+    "lum_branco": 0.881,
+    "lum_destaque": 0.831,
+    "lum_halo": 0.514,
+    "contraste_branco": 1.65,
+    "contraste_destaque": 1.56
+   },
+   "#d2691e": {
+    "branco_px": 979,
+    "destaque_px": 4627,
+    "lum_branco": 0.964,
+    "lum_destaque": 0.835,
+    "lum_halo": 0.199,
+    "contraste_branco": 4.07,
+    "contraste_destaque": 3.55
+   }
+  },
+  "grupo_palavras": 3,
+  "t": 2.26,
+  "erros": []
+ },
+ "video_N22_fonte_muda": {
+  "Moderna": {
+   "clicou": true,
+   "px_mudados": 938,
+   "fonte_ativa": "Sora"
+  },
+  "Clássica": {
+   "clicou": true,
+   "px_mudados": 1850,
+   "fonte_ativa": "Playfair Display"
+  },
+  "Impacto": {
+   "clicou": true,
+   "px_mudados": 2007,
+   "fonte_ativa": "Anton"
+  },
+  "Humana": {
+   "clicou": true,
+   "px_mudados": 1969,
+   "fonte_ativa": "Nunito Sans"
+  },
+  "Máquina": {
+   "clicou": true,
+   "px_mudados": 1587,
+   "fonte_ativa": "JetBrains Mono"
+  },
+  "Black": {
+   "clicou": true,
+   "px_mudados": 1726,
+   "fonte_ativa": "Archivo Black"
+  },
+  "erros": []
+ },
+ "video_N23_sliders_humanos": {
+  "sliders_crus": [],
+  "n_sliders": 46,
+  "erros": []
+ },
+ "video_N24_sem_rasgo": {
+  "frames_capturados": 4,
+  "tamanhos_distintos": 4,
+  "nota": "detecção de rasgo por duplicação de imagem é só no iPhone real; aqui só se verifica que os quadros mudam",
+  "erros": []
+ },
+ "video_N27_sem_audio_fantasma": {
+  "mediaSession_metadata": null,
+  "pausado": true,
+  "so_iphone": "Central de Controlo (o app aparecer como leitor de áudio) só pode ser vista no iPhone real",
+  "erros": []
+ }
+}

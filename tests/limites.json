@@ -1,798 +1,846 @@
 {
- "cortes.duracao_depois_s": [
-  "<=",
-  10
- ],
- "cortes.visivel_acima_de_50ms_nas_emendas": [
-  "<=",
-  2
- ],
- "cortes.visivel_acima_de_50ms_fora_das_emendas": [
-  "<=",
-  4
- ],
- "cortes.emendas_detectadas": [
-  "==",
-  8
- ],
- "cortes.cortes_aplicados": [
-  "<=",
-  1
- ],
- "cortes_assistente.visivel_acima_de_50ms_nas_emendas": [
-  "<=",
-  2
- ],
- "cortes_assistente.emendas_detectadas": [
-  "==",
-  8
- ],
- "cortes_assistente.cortes_aplicados": [
-  "<=",
-  1
- ],
- "revezamento.violacoes_de_som": [
-  "==",
-  0
- ],
- "revezamento.pausado_apos_pausar": [
-  "==",
-  true
- ],
- "revezamento.tempo_estavel_pausado": [
-  "==",
-  true
- ],
- "revezamento.retomou": [
-  "==",
-  true
- ],
- "revezamento.segunda_passada.emendas_detectadas": [
-  "==",
-  8
- ],
- "layout.celular_390x844.fps_raf": [
-  ">=",
-  50
- ],
- "arquivos.longo_mudo.abriu_no_editor": [
-  "==",
-  true
- ],
- "arquivos.longo_mudo.aba_viva": [
-  "==",
-  true
- ],
- "sincronia.erro_legenda_x_quadro_mediano_ms": [
-  "<=",
-  60
- ],
- "sincronia.legenda_rodadas_fora_de_60ms": [
-  "<=",
-  6
- ],
- "cortes.erro_de_posicao_max_ms": [
-  "<=",
-  80
- ],
- "cortes_assistente.erro_de_posicao_max_ms": [
-  "<=",
-  80
- ],
- "cortes.audio_nativo.ativo_sem_fonte_webaudio": [
-  "==",
-  true
- ],
- "cortes_assistente.audio_nativo.ativo_sem_fonte_webaudio": [
-  "==",
-  true
- ],
- "revezamento_assistente.violacoes_de_som": [
-  "==",
-  0
- ],
- "revezamento_assistente.pausado_apos_pausar": [
-  "==",
-  true
- ],
- "revezamento_assistente.tempo_estavel_pausado": [
-  "==",
-  true
- ],
- "revezamento_assistente.retomou": [
-  "==",
-  true
- ],
- "revezamento_assistente.segunda_passada.emendas_detectadas": [
-  "==",
-  8
- ],
- "revezamento_assistente.max_com_som_ao_mesmo_tempo": [
-  "<=",
-  1
- ],
- "cortes_fala.bordas_fora_do_silencio": [
-  "==",
-  0
- ],
- "cortes_fala.cortes_com_fala_dentro": [
-  "==",
-  0
- ],
- "cortes_fala.distancia_da_fala_min_ms": [
-  ">=",
-  60
- ],
- "cortes_fala.maior_perda_de_voz_ms": [
-  "<=",
-  30
- ],
- "cortes_fala.cortado_a_mais_que_o_silencio_s": [
-  "<=",
-  0.3
- ],
- "cortes_fala.cortado_a_menos_que_o_silencio_s": [
-  "<=",
-  0.8
- ],
- "emenda_ios.chegou_ao_fim": [
-  "==",
-  true
- ],
- "emenda_ios.parada_maxima_ms": [
-  "<=",
-  300
- ],
- "emenda_ios_sem_desbloqueio.chegou_ao_fim": [
-  "==",
-  true
- ],
- "emenda_ios_sem_desbloqueio.parada_maxima_ms": [
-  "<=",
-  300
- ],
- "latencia.dialogo_abriu": [
-  "==",
-  true
- ],
- "latencia.cores_do_clarao": [
-  ">=",
-  2
- ],
- "latencia.salvo_ms": [
-  "==",
-  300
- ],
- "latencia.latencia_apos_salvar_s": [
-  "==",
-  0.3
- ],
- "latencia.pede_novo_ajuste_ao_trocar_saida": [
-  "==",
-  true
- ],
- "latencia.latencia_apos_recarregar_s": [
-  "==",
-  0.3
- ],
- "tempo_unico.fim_da_regua_menos_contador_s": [
-  "<=",
-  0.001
- ],
- "tempo_unico.maior_vazio_entre_clipes_s": [
-  "<=",
-  0.001
- ],
- "tempo_unico.maior_vazio_no_desenho_px": [
-  "<=",
-  12
- ],
- "tempo_unico.amostras_com_clipe": [
-  ">=",
-  4
- ],
- "blocos_miniaturas.rotulos_com_fragmento": [
-  "==",
-  0
- ],
- "blocos_miniaturas.pixels_amarelos_sem_selecao": [
-  "==",
-  0
- ],
- "blocos_miniaturas.pixels_amarelos_com_selecao": [
-  ">=",
-  20
- ],
- "blocos_miniaturas.cores_distintas_na_faixa_de_video": [
-  ">=",
-  20
- ],
- "miniaturas_reserva.miniaturas_por_reserva": [
-  "==",
-  true
- ],
- "miniaturas_reserva.cores_distintas_na_faixa_de_video": [
-  ">=",
-  20
- ],
- "ferramentas.falhas": [
-  "==",
-  []
- ],
- "coluna_ferramentas.botoes": [
-  "==",
-  5
- ],
- "coluna_ferramentas.menor_largura_px": [
-  ">=",
-  44
- ],
- "coluna_ferramentas.menor_altura_px": [
-  ">=",
-  44
- ],
- "coluna_ferramentas.menor_fonte_px": [
-  ">=",
-  12
- ],
- "coluna_ferramentas.sem_nome_acessivel": [
-  "==",
-  0
- ],
- "legendas_ferramentas.falhas": [
-  "==",
-  []
- ],
- "guias.maior_erro_quando_deve_encaixar_px": [
-  "<=",
-  2
- ],
- "guias.menor_erro_quando_nao_deve_encaixar_px": [
-  ">=",
-  7
- ],
- "guias.guia_aparece_em_todos_os_encaixes": [
-  "==",
-  true
- ],
- "guias.guia_some_sempre": [
-  "==",
-  true
- ],
- "guias.vibra_ao_encaixar": [
-  "==",
-  true
- ],
- "exportacao.diferenca_s": [
-  "<=",
-  0.5
- ],
- "exportacao.tem_video": [
-  "==",
-  true
- ],
- "exportacao.tem_audio": [
-  "==",
-  true
- ],
- "exportacao.estados_do_gravador": [
-  "==",
-  [
-   "recording",
-   "paused",
-   "recording"
+  "cortes.duracao_depois_s": [
+    "<=",
+    10
+  ],
+  "cortes.visivel_acima_de_50ms_nas_emendas": [
+    "<=",
+    2
+  ],
+  "cortes.visivel_acima_de_50ms_fora_das_emendas": [
+    "<=",
+    4
+  ],
+  "cortes.emendas_detectadas": [
+    "==",
+    8
+  ],
+  "cortes.cortes_aplicados": [
+    "<=",
+    1
+  ],
+  "cortes_assistente.visivel_acima_de_50ms_nas_emendas": [
+    "<=",
+    2
+  ],
+  "cortes_assistente.emendas_detectadas": [
+    "==",
+    8
+  ],
+  "cortes_assistente.cortes_aplicados": [
+    "<=",
+    1
+  ],
+  "revezamento.violacoes_de_som": [
+    "==",
+    0
+  ],
+  "revezamento.pausado_apos_pausar": [
+    "==",
+    true
+  ],
+  "revezamento.tempo_estavel_pausado": [
+    "==",
+    true
+  ],
+  "revezamento.retomou": [
+    "==",
+    true
+  ],
+  "revezamento.segunda_passada.emendas_detectadas": [
+    "==",
+    8
+  ],
+  "layout.celular_390x844.fps_raf": [
+    ">=",
+    50
+  ],
+  "arquivos.longo_mudo.abriu_no_editor": [
+    "==",
+    true
+  ],
+  "arquivos.longo_mudo.aba_viva": [
+    "==",
+    true
+  ],
+  "sincronia.erro_legenda_x_quadro_mediano_ms": [
+    "<=",
+    60
+  ],
+  "sincronia.legenda_rodadas_fora_de_60ms": [
+    "<=",
+    6
+  ],
+  "cortes.erro_de_posicao_max_ms": [
+    "<=",
+    80
+  ],
+  "cortes_assistente.erro_de_posicao_max_ms": [
+    "<=",
+    80
+  ],
+  "cortes.audio_nativo.ativo_sem_fonte_webaudio": [
+    "==",
+    true
+  ],
+  "cortes_assistente.audio_nativo.ativo_sem_fonte_webaudio": [
+    "==",
+    true
+  ],
+  "revezamento_assistente.violacoes_de_som": [
+    "==",
+    0
+  ],
+  "revezamento_assistente.pausado_apos_pausar": [
+    "==",
+    true
+  ],
+  "revezamento_assistente.tempo_estavel_pausado": [
+    "==",
+    true
+  ],
+  "revezamento_assistente.retomou": [
+    "==",
+    true
+  ],
+  "revezamento_assistente.segunda_passada.emendas_detectadas": [
+    "==",
+    8
+  ],
+  "revezamento_assistente.max_com_som_ao_mesmo_tempo": [
+    "<=",
+    1
+  ],
+  "cortes_fala.bordas_fora_do_silencio": [
+    "==",
+    0
+  ],
+  "cortes_fala.cortes_com_fala_dentro": [
+    "==",
+    0
+  ],
+  "cortes_fala.distancia_da_fala_min_ms": [
+    ">=",
+    60
+  ],
+  "cortes_fala.maior_perda_de_voz_ms": [
+    "<=",
+    30
+  ],
+  "cortes_fala.cortado_a_mais_que_o_silencio_s": [
+    "<=",
+    0.3
+  ],
+  "cortes_fala.cortado_a_menos_que_o_silencio_s": [
+    "<=",
+    0.8
+  ],
+  "emenda_ios.chegou_ao_fim": [
+    "==",
+    true
+  ],
+  "emenda_ios.parada_maxima_ms": [
+    "<=",
+    300
+  ],
+  "emenda_ios_sem_desbloqueio.chegou_ao_fim": [
+    "==",
+    true
+  ],
+  "emenda_ios_sem_desbloqueio.parada_maxima_ms": [
+    "<=",
+    300
+  ],
+  "latencia.dialogo_abriu": [
+    "==",
+    true
+  ],
+  "latencia.cores_do_clarao": [
+    ">=",
+    2
+  ],
+  "latencia.salvo_ms": [
+    "==",
+    300
+  ],
+  "latencia.latencia_apos_salvar_s": [
+    "==",
+    0.3
+  ],
+  "latencia.pede_novo_ajuste_ao_trocar_saida": [
+    "==",
+    true
+  ],
+  "latencia.latencia_apos_recarregar_s": [
+    "==",
+    0.3
+  ],
+  "tempo_unico.fim_da_regua_menos_contador_s": [
+    "<=",
+    0.001
+  ],
+  "tempo_unico.maior_vazio_entre_clipes_s": [
+    "<=",
+    0.001
+  ],
+  "tempo_unico.maior_vazio_no_desenho_px": [
+    "<=",
+    12
+  ],
+  "tempo_unico.amostras_com_clipe": [
+    ">=",
+    4
+  ],
+  "blocos_miniaturas.rotulos_com_fragmento": [
+    "==",
+    0
+  ],
+  "blocos_miniaturas.pixels_amarelos_sem_selecao": [
+    "==",
+    0
+  ],
+  "blocos_miniaturas.pixels_amarelos_com_selecao": [
+    ">=",
+    20
+  ],
+  "blocos_miniaturas.cores_distintas_na_faixa_de_video": [
+    ">=",
+    20
+  ],
+  "miniaturas_reserva.miniaturas_por_reserva": [
+    "==",
+    true
+  ],
+  "miniaturas_reserva.cores_distintas_na_faixa_de_video": [
+    ">=",
+    20
+  ],
+  "ferramentas.falhas": [
+    "==",
+    []
+  ],
+  "coluna_ferramentas.botoes": [
+    "==",
+    5
+  ],
+  "coluna_ferramentas.menor_largura_px": [
+    ">=",
+    44
+  ],
+  "coluna_ferramentas.menor_altura_px": [
+    ">=",
+    44
+  ],
+  "coluna_ferramentas.menor_fonte_px": [
+    ">=",
+    12
+  ],
+  "coluna_ferramentas.sem_nome_acessivel": [
+    "==",
+    0
+  ],
+  "legendas_ferramentas.falhas": [
+    "==",
+    []
+  ],
+  "guias.maior_erro_quando_deve_encaixar_px": [
+    "<=",
+    2
+  ],
+  "guias.menor_erro_quando_nao_deve_encaixar_px": [
+    ">=",
+    7
+  ],
+  "guias.guia_aparece_em_todos_os_encaixes": [
+    "==",
+    true
+  ],
+  "guias.guia_some_sempre": [
+    "==",
+    true
+  ],
+  "guias.vibra_ao_encaixar": [
+    "==",
+    true
+  ],
+  "exportacao.diferenca_s": [
+    "<=",
+    0.5
+  ],
+  "exportacao.tem_video": [
+    "==",
+    true
+  ],
+  "exportacao.tem_audio": [
+    "==",
+    true
+  ],
+  "exportacao.estados_do_gravador": [
+    "==",
+    [
+      "recording",
+      "paused",
+      "recording"
+    ]
+  ],
+  "exportacao.wake_lock_pedidos": [
+    ">=",
+    1
+  ],
+  "exportacao.wake_lock_liberado": [
+    "==",
+    true
+  ],
+  "offline.abre_offline": [
+    "==",
+    true
+  ],
+  "offline.css_aplicado": [
+    "==",
+    true
+  ],
+  "offline.pagina_controlada": [
+    "==",
+    true
+  ],
+  "offline.erros_de_pagina": [
+    "==",
+    []
+  ],
+  "contraste.total_de_falhas": [
+    "==",
+    0
+  ],
+  "folhas.folha_pct_altura": [
+    "<=",
+    40
+  ],
+  "folhas.texto_fechar": [
+    "==",
+    "Concluir"
+  ],
+  "folhas.abas_cortadas_ao_fim": [
+    "==",
+    0
+  ],
+  "assistente_etapas.cortadas": [
+    "==",
+    0
+  ],
+  "assistente_etapas.com_aria_pressed": [
+    "==",
+    0
+  ],
+  "assistente_etapas.atuais": [
+    "==",
+    1
+  ],
+  "assistente_etapas.menor_fonte_px": [
+    ">=",
+    12
+  ],
+  "assistente_etapas.acoes_acima_do_voltar": [
+    "==",
+    true
+  ],
+  "assistente_etapas.mostra_duracao_final": [
+    "==",
+    true
+  ],
+  "recuperacao.diz_recuperamos": [
+    "==",
+    true
+  ],
+  "erros_transcricao.todas_claras": [
+    "==",
+    true
+  ],
+  "erros_transcricao.nenhum_jargao": [
+    "==",
+    true
+  ],
+  "erros_transcricao.todas_com_retry": [
+    "==",
+    true
+  ],
+  "legenda_cor_dinamica.mudou": [
+    "==",
+    true
+  ],
+  "legenda_cor_dinamica.amarelo_apos_trocar_de_volta": [
+    "==",
+    true
+  ],
+  "rota_projetos.ok": [
+    "==",
+    true
+  ],
+  "nav_e_reprocessar.nav_ok": [
+    "==",
+    true
+  ],
+  "nav_e_reprocessar.colada_no_rodape": [
+    "==",
+    true
+  ],
+  "nav_e_reprocessar.aviso_aberto": [
+    "==",
+    true
+  ],
+  "nav_e_reprocessar.manter.estado_preservado": [
+    "==",
+    true
+  ],
+  "nav_e_reprocessar.manter.voltou_ao_editor": [
+    "==",
+    true
+  ],
+  "nav_e_reprocessar.reaplicar_refez_cortes": [
+    "==",
+    true
+  ],
+  "aviso_legenda.aviso_antes_de_editar": [
+    "==",
+    false
+  ],
+  "aviso_legenda.aviso_apos_editar_texto": [
+    "==",
+    true
+  ],
+  "aviso_legenda.chg_removido": [
+    "==",
+    true
+  ],
+  "aviso_legenda.trocar_video_abre_seletor": [
+    "==",
+    true
+  ],
+  "app_unico.a_assistente_abre_resultado": [
+    "==",
+    true
+  ],
+  "app_unico.a_estado_igual_no_assistente": [
+    "==",
+    true
+  ],
+  "app_unico.a_voltou_ao_editor": [
+    "==",
+    true
+  ],
+  "app_unico.a_estado_igual_depois": [
+    "==",
+    true
+  ],
+  "app_unico.passo_a_passo_aberto": [
+    "==",
+    true
+  ],
+  "app_unico.x_pede_confirmacao": [
+    "==",
+    true
+  ],
+  "app_unico.x_continuar_nao_sai": [
+    "==",
+    true
+  ],
+  "app_unico.b_continuar_no_assistente": [
+    "==",
+    true
+  ],
+  "app_unico.b_abrir_no_editor": [
+    "==",
+    true
+  ],
+  "app_unico.c_novo_projeto_abre_assistente": [
+    "==",
+    true
+  ],
+  "app_unico.d_ok": [
+    "==",
+    true
+  ],
+  "app_unico.e_nav_identica": [
+    "==",
+    true
+  ],
+  "app_unico.e_tokens_identicos": [
+    "==",
+    true
+  ],
+  "app_unico.e_fonte_unica": [
+    "==",
+    true
+  ],
+  "app_unico.e_topo_56": [
+    "==",
+    true
+  ],
+  "app_unico.e_topo_projetos_56": [
+    "==",
+    true
+  ],
+  "app_unico.e_topo_editor_56": [
+    "==",
+    true
+  ],
+  "app_unico.passos_listados": [
+    "==",
+    6
+  ],
+  "app_unico.b_cartoes": [
+    ">=",
+    1
+  ],
+  "transicoes.anima_200ms": [
+    "==",
+    true
+  ],
+  "transicoes.reduzido_some": [
+    "==",
+    true
+  ],
+  "transicoes.fundo_escuro": [
+    "==",
+    true
+  ],
+  "consistencia_visual.total_claros": [
+    "==",
+    0
+  ],
+  "consistencia_visual.total_fora_dos_tokens": [
+    "==",
+    0
+  ],
+  "layout.celular_390x844.previa_com_folha_legendas.pct_larg": [
+    ">=",
+    50
+  ],
+  "alinhamento.grade_ok_390": [
+    "==",
+    true
+  ],
+  "alinhamento.grade_ok_360": [
+    "==",
+    true
+  ],
+  "alinhamento.mais_acoes_ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.cores_trilha_video": [
+    ">=",
+    20
+  ],
+  "timeline_pro.fracao_preta": [
+    "<=",
+    0.35
+  ],
+  "timeline_pro.bolha_amarela": [
+    "==",
+    true
+  ],
+  "timeline_pro.rotulos_fora_dos_clipes": [
+    "==",
+    true
+  ],
+  "timeline_pro.botoes_zoom_presentes": [
+    "==",
+    true
+  ],
+  "timeline_pro.zoom_botoes.ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.zoom_pinca.ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.regua_quadros_ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.alca_44px.ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.fps_cpu4x": [
+    ">=",
+    30
+  ],
+  "timeline_pro.magnetismo_ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.sem_reticencias": [
+    "==",
+    true
+  ],
+  "timeline_pro.mais_compacto.ok": [
+    "==",
+    true
+  ],
+  "timeline_pro.mais_compacto.abre_texto": [
+    "==",
+    true
+  ],
+  "legenda_matriz.n_sem_efeito": [
+    "==",
+    0
+  ],
+  "legenda_escopo.escopos_ok": [
+    "==",
+    true
+  ],
+  "legenda_barra.barra_ok": [
+    "==",
+    true
+  ],
+  "legenda_barra.barra_efeito_ok": [
+    "==",
+    true
+  ],
+  "legenda_barra.cor_ok": [
+    "==",
+    true
+  ],
+  "legenda_barra.fontes_ok": [
+    "==",
+    true
+  ],
+  "qualidade.cartoes_iguais": [
+    "==",
+    true
+  ],
+  "qualidade.studio_funciona": [
+    "==",
+    true
+  ],
+  "qualidade.lock_limita": [
+    "==",
+    true
+  ],
+  "qualidade.upscale_nitidez": [
+    "==",
+    true
+  ],
+  "qualidade.comparar_igual_ao_original": [
+    "==",
+    true
+  ],
+  "qualidade.resolucao.ok": [
+    "==",
+    true
+  ],
+  "abas_editor.abas_ok": [
+    "==",
+    true
+  ],
+  "abas_editor.efeitos_ok": [
+    "==",
+    true
+  ],
+  "abas_editor.confirmacoes_ok": [
+    "==",
+    true
+  ],
+  "exportacao.ui_exportacao_ok": [
+    "==",
+    true
+  ],
+  "folhas.degrade_ok": [
+    "==",
+    true
+  ],
+  "f11.abas_nao_vazias.an.paH": [
+    ">=",
+    1
+  ],
+  "f11.abas_nao_vazias.tx.paH": [
+    ">=",
+    1
+  ],
+  "f11.abas_nao_vazias.cp.paH": [
+    ">=",
+    1
+  ],
+  "f11.abas_nao_vazias.cu.paH": [
+    ">=",
+    1
+  ],
+  "f11.abas_nao_vazias.qa.paH": [
+    ">=",
+    1
+  ],
+  "f11.abas_nao_vazias.pj.paH": [
+    ">=",
+    1
+  ],
+  "f11.destaque_visivel.corHero.h": [
+    ">=",
+    40
+  ],
+  "f11.destaque_visivel.corHeroBtns": [
+    "==",
+    12
+  ],
+  "f11.destaque_visivel.corHero.dentroDetails": [
+    "==",
+    false
+  ],
+  "f11.destaque_visivel.pnSemRolagemH": [
+    "==",
+    true
+  ],
+  "f11.grade_sem_sobreposicao.cartoes": [
+    "==",
+    45
+  ],
+  "f11.grade_sem_sobreposicao.sobreposicoes": [
+    "==",
+    0
+  ],
+  "f11.grade_sem_sobreposicao.nomesCortados": [
+    "==",
+    0
+  ],
+  "f11.grade_sem_sobreposicao.minimalBoldTinta": [
+    ">=",
+    500
+  ],
+  "f11.pausa_fundo.pausado": [
+    "==",
+    true
+  ],
+  "f11.pausa_fundo.mediaSessionLimpo": [
+    "==",
+    true
+  ],
+  "f11.selecao_previa.toque.selC": [
+    ">=",
+    0
+  ],
+  "f11.selecao_previa.toque.sbxVisivel": [
+    "==",
+    true
+  ],
+  "f11.selecao_previa.toque.subEditarLegenda": [
+    "==",
+    "true"
+  ],
+  "f11.selecao_previa.arrastar.x_depois": [
+    ">=",
+    51
+  ],
+  "f11.selecao_previa.alca.size_depois": [
+    ">=",
+    49
+  ],
+  "f11.selecao_previa.pinca.size_depois": [
+    ">=",
+    56
+  ],
+  "f11.selecao_previa.deselecionar.selC": [
+    "==",
+    -1
+  ],
+  "f11.selecao_previa.excluir.clips_depois": [
+    "==",
+    17
+  ],
+  "f11.sem_perda_reload.temVideo": [
+    "==",
+    true
+  ],
+  "f11.sem_perda_reload.nPalavras": [
+    "==",
+    38
+  ],
+  "f11.sem_perda_reload.size_depois": [
+    "==",
+    64.8
+  ],
+  "f11.motor_linhas.linhas": [
+    "==",
+    2
+  ],
+  "f11.motor_linhas.vaoEmB": [
+    ">=",
+    0.18
+  ],
+  "f11.cortes_sem_corte.cortados": [
+    "==",
+    []
+  ],
+  "f11.larguras_360_430.360x844.an.paH": [
+    ">=",
+    1
+  ],
+  "f11.larguras_360_430.360x844.tx.paH": [
+    ">=",
+    1
+  ],
+  "f11.larguras_360_430.360x844.pnSemRolagemH": [
+    "==",
+    true
+  ],
+  "f11.larguras_360_430.430x844.an.paH": [
+    ">=",
+    1
+  ],
+  "f11.larguras_360_430.430x844.tx.paH": [
+    ">=",
+    1
+  ],
+  "f11.larguras_360_430.430x844.pnSemRolagemH": [
+    "==",
+    true
+  ],
+  "f12.sem_sobreposicao_grupos.ambos_max": [
+    "<=",
+    0
+  ],
+  "f12.sem_sobreposicao_grupos.prev_depois_cut_max": [
+    "<=",
+    0
+  ],
+  "f12.sem_sobreposicao_grupos.prox_antes_inicio_max": [
+    "<=",
+    0
+  ],
+  "f12.sem_sobreposicao_grupos.fade_final_ok": [
+    "==",
+    true
+  ],
+  "f12.sem_sobreposicao_grupos.meio_grupo_ok": [
+    "==",
+    true
+  ],
+  "f12.sem_sobreposicao_grupos.quebraManual.ambos": [
+    "<=",
+    0
+  ],
+  "f12.animacoes_efeitos_motor.animacoes_ok": [
+    "==",
+    true
+  ],
+  "f12.animacoes_efeitos_motor.efeitos_ok": [
+    "==",
+    true
+  ],
+  "f12.animacoes_efeitos_motor.total_animacoes": [
+    "==",
+    39
+  ],
+  "f12.animacoes_efeitos_motor.total_efeitos": [
+    "==",
+    12
+  ],
+  "f12.grade_animacoes.grade_ok": [
+    "==",
+    true
+  ],
+  "f12.folha_legendas.folha_ok": [
+    "==",
+    true
   ]
- ],
- "exportacao.wake_lock_pedidos": [
-  ">=",
-  1
- ],
- "exportacao.wake_lock_liberado": [
-  "==",
-  true
- ],
- "offline.abre_offline": [
-  "==",
-  true
- ],
- "offline.css_aplicado": [
-  "==",
-  true
- ],
- "offline.pagina_controlada": [
-  "==",
-  true
- ],
- "offline.erros_de_pagina": [
-  "==",
-  []
- ],
- "contraste.total_de_falhas": [
-  "==",
-  0
- ],
- "folhas.folha_pct_altura": [
-  "<=",
-  40
- ],
- "folhas.texto_fechar": [
-  "==",
-  "Concluir"
- ],
- "folhas.abas_cortadas_ao_fim": [
-  "==",
-  0
- ],
- "assistente_etapas.cortadas": [
-  "==",
-  0
- ],
- "assistente_etapas.com_aria_pressed": [
-  "==",
-  0
- ],
- "assistente_etapas.atuais": [
-  "==",
-  1
- ],
- "assistente_etapas.menor_fonte_px": [
-  ">=",
-  12
- ],
- "assistente_etapas.acoes_acima_do_voltar": [
-  "==",
-  true
- ],
- "assistente_etapas.mostra_duracao_final": [
-  "==",
-  true
- ],
- "recuperacao.diz_recuperamos": [
-  "==",
-  true
- ],
- "erros_transcricao.todas_claras": [
-  "==",
-  true
- ],
- "erros_transcricao.nenhum_jargao": [
-  "==",
-  true
- ],
- "erros_transcricao.todas_com_retry": [
-  "==",
-  true
- ],
- "legenda_cor_dinamica.mudou": [
-  "==",
-  true
- ],
- "legenda_cor_dinamica.amarelo_apos_trocar_de_volta": [
-  "==",
-  true
- ],
- "rota_projetos.ok": [
-  "==",
-  true
- ],
- "nav_e_reprocessar.nav_ok": [
-  "==",
-  true
- ],
- "nav_e_reprocessar.colada_no_rodape": [
-  "==",
-  true
- ],
- "nav_e_reprocessar.aviso_aberto": [
-  "==",
-  true
- ],
- "nav_e_reprocessar.manter.estado_preservado": [
-  "==",
-  true
- ],
- "nav_e_reprocessar.manter.voltou_ao_editor": [
-  "==",
-  true
- ],
- "nav_e_reprocessar.reaplicar_refez_cortes": [
-  "==",
-  true
- ],
- "aviso_legenda.aviso_antes_de_editar": [
-  "==",
-  false
- ],
- "aviso_legenda.aviso_apos_editar_texto": [
-  "==",
-  true
- ],
- "aviso_legenda.chg_removido": [
-  "==",
-  true
- ],
- "aviso_legenda.trocar_video_abre_seletor": [
-  "==",
-  true
- ],
- "app_unico.a_assistente_abre_resultado": [
-  "==",
-  true
- ],
- "app_unico.a_estado_igual_no_assistente": [
-  "==",
-  true
- ],
- "app_unico.a_voltou_ao_editor": [
-  "==",
-  true
- ],
- "app_unico.a_estado_igual_depois": [
-  "==",
-  true
- ],
- "app_unico.passo_a_passo_aberto": [
-  "==",
-  true
- ],
- "app_unico.x_pede_confirmacao": [
-  "==",
-  true
- ],
- "app_unico.x_continuar_nao_sai": [
-  "==",
-  true
- ],
- "app_unico.b_continuar_no_assistente": [
-  "==",
-  true
- ],
- "app_unico.b_abrir_no_editor": [
-  "==",
-  true
- ],
- "app_unico.c_novo_projeto_abre_assistente": [
-  "==",
-  true
- ],
- "app_unico.d_ok": [
-  "==",
-  true
- ],
- "app_unico.e_nav_identica": [
-  "==",
-  true
- ],
- "app_unico.e_tokens_identicos": [
-  "==",
-  true
- ],
- "app_unico.e_fonte_unica": [
-  "==",
-  true
- ],
- "app_unico.e_topo_56": [
-  "==",
-  true
- ],
- "app_unico.e_topo_projetos_56": [
-  "==",
-  true
- ],
- "app_unico.e_topo_editor_56": [
-  "==",
-  true
- ],
- "app_unico.passos_listados": [
-  "==",
-  6
- ],
- "app_unico.b_cartoes": [
-  ">=",
-  1
- ],
- "transicoes.anima_200ms": [
-  "==",
-  true
- ],
- "transicoes.reduzido_some": [
-  "==",
-  true
- ],
- "transicoes.fundo_escuro": [
-  "==",
-  true
- ],
- "consistencia_visual.total_claros": [
-  "==",
-  0
- ],
- "consistencia_visual.total_fora_dos_tokens": [
-  "==",
-  0
- ],
- "layout.celular_390x844.previa_com_folha_legendas.pct_larg": [
-  ">=",
-  50
- ],
- "alinhamento.grade_ok_390": [
-  "==",
-  true
- ],
- "alinhamento.grade_ok_360": [
-  "==",
-  true
- ],
- "alinhamento.mais_acoes_ok": [
-  "==",
-  true
- ],
- "timeline_pro.cores_trilha_video": [
-  ">=",
-  20
- ],
- "timeline_pro.fracao_preta": [
-  "<=",
-  0.35
- ],
- "timeline_pro.bolha_amarela": [
-  "==",
-  true
- ],
- "timeline_pro.rotulos_fora_dos_clipes": [
-  "==",
-  true
- ],
- "timeline_pro.botoes_zoom_presentes": [
-  "==",
-  true
- ],
- "timeline_pro.zoom_botoes.ok": [
-  "==",
-  true
- ],
- "timeline_pro.zoom_pinca.ok": [
-  "==",
-  true
- ],
- "timeline_pro.regua_quadros_ok": [
-  "==",
-  true
- ],
- "timeline_pro.alca_44px.ok": [
-  "==",
-  true
- ],
- "timeline_pro.fps_cpu4x": [
-  ">=",
-  30
- ],
- "timeline_pro.magnetismo_ok": [
-  "==",
-  true
- ],
- "timeline_pro.sem_reticencias": [
-  "==",
-  true
- ],
- "timeline_pro.mais_compacto.ok": [
-  "==",
-  true
- ],
- "timeline_pro.mais_compacto.abre_texto": [
-  "==",
-  true
- ],
- "legenda_matriz.n_sem_efeito": [
-  "==",
-  0
- ],
- "legenda_escopo.escopos_ok": [
-  "==",
-  true
- ],
- "legenda_barra.barra_ok": [
-  "==",
-  true
- ],
- "legenda_barra.barra_efeito_ok": [
-  "==",
-  true
- ],
- "legenda_barra.cor_ok": [
-  "==",
-  true
- ],
- "legenda_barra.fontes_ok": [
-  "==",
-  true
- ],
- "qualidade.cartoes_iguais": [
-  "==",
-  true
- ],
- "qualidade.studio_funciona": [
-  "==",
-  true
- ],
- "qualidade.lock_limita": [
-  "==",
-  true
- ],
- "qualidade.upscale_nitidez": [
-  "==",
-  true
- ],
- "qualidade.comparar_igual_ao_original": [
-  "==",
-  true
- ],
- "qualidade.resolucao.ok": [
-  "==",
-  true
- ],
- "abas_editor.abas_ok": [
-  "==",
-  true
- ],
- "abas_editor.efeitos_ok": [
-  "==",
-  true
- ],
- "abas_editor.confirmacoes_ok": [
-  "==",
-  true
- ],
- "exportacao.ui_exportacao_ok": [
-  "==",
-  true
- ],
- "folhas.degrade_ok": [
-  "==",
-  true
- ],
- "f11.abas_nao_vazias.an.paH": [
-  ">=",
-  1
- ],
- "f11.abas_nao_vazias.tx.paH": [
-  ">=",
-  1
- ],
- "f11.abas_nao_vazias.cp.paH": [
-  ">=",
-  1
- ],
- "f11.abas_nao_vazias.cu.paH": [
-  ">=",
-  1
- ],
- "f11.abas_nao_vazias.qa.paH": [
-  ">=",
-  1
- ],
- "f11.abas_nao_vazias.pj.paH": [
-  ">=",
-  1
- ],
- "f11.destaque_visivel.corHero.h": [
-  ">=",
-  40
- ],
- "f11.destaque_visivel.corHeroBtns": [
-  "==",
-  12
- ],
- "f11.destaque_visivel.corHero.dentroDetails": [
-  "==",
-  false
- ],
- "f11.destaque_visivel.pnSemRolagemH": [
-  "==",
-  true
- ],
- "f11.grade_sem_sobreposicao.cartoes": [
-  "==",
-  45
- ],
- "f11.grade_sem_sobreposicao.sobreposicoes": [
-  "==",
-  0
- ],
- "f11.grade_sem_sobreposicao.nomesCortados": [
-  "==",
-  0
- ],
- "f11.grade_sem_sobreposicao.minimalBoldTinta": [
-  ">=",
-  500
- ],
- "f11.pausa_fundo.pausado": [
-  "==",
-  true
- ],
- "f11.pausa_fundo.mediaSessionLimpo": [
-  "==",
-  true
- ],
- "f11.selecao_previa.toque.selC": [
-  ">=",
-  0
- ],
- "f11.selecao_previa.toque.sbxVisivel": [
-  "==",
-  true
- ],
- "f11.selecao_previa.toque.subEditarLegenda": [
-  "==",
-  "true"
- ],
- "f11.selecao_previa.arrastar.x_depois": [
-  ">=",
-  51
- ],
- "f11.selecao_previa.alca.size_depois": [
-  ">=",
-  49
- ],
- "f11.selecao_previa.pinca.size_depois": [
-  ">=",
-  56
- ],
- "f11.selecao_previa.deselecionar.selC": [
-  "==",
-  -1
- ],
- "f11.selecao_previa.excluir.clips_depois": [
-  "==",
-  17
- ],
- "f11.sem_perda_reload.temVideo": [
-  "==",
-  true
- ],
- "f11.sem_perda_reload.nPalavras": [
-  "==",
-  38
- ],
- "f11.sem_perda_reload.size_depois": [
-  "==",
-  64.8
- ],
- "f11.motor_linhas.linhas": [
-  "==",
-  2
- ],
- "f11.motor_linhas.vaoEmB": [
-  ">=",
-  0.18
- ],
- "f11.cortes_sem_corte.cortados": [
-  "==",
-  []
- ],
- "f11.larguras_360_430.360x844.an.paH": [
-  ">=",
-  1
- ],
- "f11.larguras_360_430.360x844.tx.paH": [
-  ">=",
-  1
- ],
- "f11.larguras_360_430.360x844.pnSemRolagemH": [
-  "==",
-  true
- ],
- "f11.larguras_360_430.430x844.an.paH": [
-  ">=",
-  1
- ],
- "f11.larguras_360_430.430x844.tx.paH": [
-  ">=",
-  1
- ],
- "f11.larguras_360_430.430x844.pnSemRolagemH": [
-  "==",
-  true
- ]
 }

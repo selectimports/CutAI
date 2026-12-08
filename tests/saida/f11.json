@@ -1,0 +1,238 @@
+{
+  "abas_nao_vazias": {
+    "assistente_ok": true,
+    "an": {
+      "on": true,
+      "paH": 943,
+      "txt": "Filtros Ajustar Enquadramento Filtros Buscar efeito Original Vívido Cinema Quente Frio P&B Vintage Suave Intensidade 100"
+    },
+    "tx": {
+      "on": true,
+      "paH": 317,
+      "txt": "Novo título (3 s no cursor) Adicionar título Camadas Nenhum título ainda."
+    },
+    "cp": {
+      "on": true,
+      "paH": 929,
+      "txt": "Gerar Modelos Fontes Estilos Efeitos Animações Editar Gerar a partir de Vídeo Idioma de origem Detectar Branco 1 Branco "
+    },
+    "cu": {
+      "on": true,
+      "paH": 1909,
+      "txt": "Cortes Velocidade Áudio Entrada gradual 0 s Saída gradual 0 s Adicionar música ou som Extrair áudio Corte limpo Pausa mí"
+    },
+    "qa": {
+      "on": true,
+      "paH": 380,
+      "txt": "Qualidade do vídeo Studio Quality Realça cores e nitidez Upscale Exporta em resolução maior Identity Lock Mantém seu ros"
+    },
+    "pj": {
+      "on": true,
+      "paH": 718,
+      "txt": "Recursos de IA Abrir IA (transcrição, assistente) Formato do vídeo Proporção para Reels, Feed ou Stories 9:16 16:9 1:1 4"
+    },
+    "erros": []
+  },
+  "destaque_visivel": {
+    "corHero": {
+      "h": 156,
+      "w": 320,
+      "vis": true,
+      "dentroDetails": false
+    },
+    "corBase": {
+      "h": 156,
+      "w": 320,
+      "vis": true,
+      "dentroDetails": false
+    },
+    "corHeroBtns": 12,
+    "corBaseBtns": 12,
+    "corCustom": {
+      "h": 48,
+      "w": 172,
+      "vis": true,
+      "dentroDetails": false
+    },
+    "corGrad": {
+      "h": 48,
+      "w": 103,
+      "vis": true,
+      "dentroDetails": false
+    },
+    "papel": {
+      "h": 0,
+      "w": 0,
+      "vis": false,
+      "dentroDetails": false
+    },
+    "qfon": {
+      "h": 0,
+      "w": 0,
+      "vis": false,
+      "dentroDetails": false
+    },
+    "fontRows": 33,
+    "pnSemRolagemH": true,
+    "pnSW": 388,
+    "pnCW": 388,
+    "csub": [
+      {
+        "t": "Gerar",
+        "top": 626,
+        "h": 44
+      },
+      {
+        "t": "Modelos",
+        "top": 626,
+        "h": 44
+      },
+      {
+        "t": "Fontes",
+        "top": 626,
+        "h": 44
+      },
+      {
+        "t": "Estilos",
+        "top": 626,
+        "h": 44
+      },
+      {
+        "t": "Efeitos",
+        "top": 626,
+        "h": 44
+      },
+      {
+        "t": "Animações",
+        "top": 626,
+        "h": 44
+      },
+      {
+        "t": "Editar",
+        "top": 626,
+        "h": 44
+      }
+    ],
+    "erros": []
+  },
+  "grade_sem_sobreposicao": {
+    "cartoes": 45,
+    "sobreposicoes": 0,
+    "nomesCortados": 0,
+    "minimalBoldTinta": 1295,
+    "alturas": 1,
+    "erros": []
+  },
+  "pausa_fundo": {
+    "tocando_antes": true,
+    "pausado": true,
+    "mediaSessionLimpo": true,
+    "erros": []
+  },
+  "selecao_previa": {
+    "toque": {
+      "selC": 1,
+      "sbxVisivel": true,
+      "folha": "cp",
+      "subEditarLegenda": "true"
+    },
+    "arrastar": {
+      "x_antes": 50,
+      "x_depois": 66.7,
+      "y_antes": 65,
+      "y_depois": 58.2,
+      "selC": 1
+    },
+    "alca": {
+      "size_antes": 48.6,
+      "size_depois": 55.99999999999999,
+      "edsize": "10"
+    },
+    "pinca": {
+      "size_antes": 55.99999999999999,
+      "size_depois": 65,
+      "selC": 1
+    },
+    "deselecionar": {
+      "selC": -1,
+      "sbxOculta": true
+    },
+    "excluir": {
+      "clips_antes": 18,
+      "clips_depois": 17
+    },
+    "erros": []
+  },
+  "sem_perda_reload": {
+    "rsm": {
+      "visivel": true,
+      "txt": "Continuar projeto salvo"
+    },
+    "size_antes": 64.8,
+    "temVideo": true,
+    "nPalavras": 38,
+    "size_depois": 64.8,
+    "erros": []
+  },
+  "qualidade_real": {
+    "hints": {
+      "sq0_up0": "Desligado. Saída real: 540×960 px. Identity Lock ligado (preserva o rosto).",
+      "sq1_up0": "Studio Quality ligado (cor e nitidez melhores). Saída real: 540×960 px — ligue Upscale para 1080×1920. Identity Lock ligado (preserva o rosto).",
+      "sq0_up1": "Upscale ligado: saída real 1080×1920 px (ampliada a partir de 540×960). Identity Lock ligado (preserva o rosto).",
+      "sq1_up1": "Upscale ligado: saída real 1080×1920 px (ampliada a partir de 540×960). Studio Quality também ligado (cor e nitidez)."
+    },
+    "qcmp": {
+      "comFiltro": 238.9,
+      "segurando": 235.2,
+      "depois": 238.9
+    },
+    "erros": []
+  },
+  "motor_linhas": {
+    "linhas": 2,
+    "vaoPx": 15.9,
+    "vaoEmB": 0.249,
+    "erros": []
+  },
+  "cortes_sem_corte": {
+    "cortados": [],
+    "erros": []
+  },
+  "fps_folha": {
+    "fps_fechada": 5.0,
+    "fps_folha_cp": 4.8,
+    "erros": []
+  },
+  "larguras_360_430": {
+    "360x844": {
+      "assistente_ok": true,
+      "an": {
+        "on": true,
+        "paH": 923,
+        "txt": "Filtros Ajustar Enquadramento Filtros Buscar efeito Original Vívido Cinema Quente Frio P&B Vintage Suave Intensidade 100"
+      },
+      "tx": {
+        "on": true,
+        "paH": 317,
+        "txt": "Novo título (3 s no cursor) Adicionar título Camadas Nenhum título ainda."
+      },
+      "pnSemRolagemH": true,
+      "erros": []
+    },
+    "430x844": {
+      "assistente_ok": true,
+      "an": {
+        "on": true,
+        "paH": 970,
+        "txt": "Filtros Ajustar Enquadramento Filtros Buscar efeito Original Vívido Cinema Quente Frio P&B Vintage Suave Intensidade 100"
+      },
+      "tx": {
+        "on": true,
+        "paH": 317,
+        "txt": "Novo título (3 s no cursor) Adicionar título Camadas Nenhum título ainda."
+      },
+      "pnSemRolagemH": true,
+      "erros": []
+    }
+  }
+}

@@ -1,0 +1,310 @@
+{
+ "vars_palavra": {
+  "dynamic-bold": {
+   "pixels_mudados_max": 21371,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 102657,
+   "ok": true
+  },
+  "editorial-amarelo": {
+   "pixels_mudados_max": 20759,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 101443,
+   "ok": true
+  },
+  "essential-italico": {
+   "pixels_mudados_max": 28098,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 108466,
+   "ok": true
+  },
+  "amarelo-cinema": {
+   "pixels_mudados_max": 14751,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 95725,
+   "ok": true
+  },
+  "creme-cinema": {
+   "pixels_mudados_max": 64816,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 141835,
+   "ok": true
+  },
+  "bicolor-cinema": {
+   "pixels_mudados_max": 42253,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 122574,
+   "ok": true
+  },
+  "mini-amarelo": {
+   "pixels_mudados_max": 4458,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 86115,
+   "ok": true
+  },
+  "essential-tight": {
+   "pixels_mudados_max": 28768,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 109059,
+   "ok": true
+  },
+  "vazio-glow": {
+   "pixels_mudados_max": 34659,
+   "vermelho_antes": 83036,
+   "vermelho_depois": 114331,
+   "ok": true
+  },
+  "titulos-virais": {
+   "pixels_mudados_max": 22589,
+   "vermelho_antes": 82944,
+   "vermelho_depois": 103835,
+   "ok": true
+  },
+  "fantasma": {
+   "pixels_mudados_max": 4773,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 86409,
+   "ok": true
+  },
+  "amarelo-viral": {
+   "pixels_mudados_max": 40228,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 119807,
+   "ok": true
+  },
+  "bebas-vermelho": {
+   "pixels_mudados_max": 38544,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 118583,
+   "ok": true
+  },
+  "ouro-italico": {
+   "pixels_mudados_max": 28420,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 107282,
+   "ok": true
+  },
+  "impacto": {
+   "pixels_mudados_max": 39200,
+   "vermelho_antes": 82489,
+   "vermelho_depois": 118758,
+   "ok": true
+  },
+  "divertido": {
+   "pixels_mudados_max": 19316,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 100320,
+   "ok": true
+  },
+  "branco-1": {
+   "pixels_mudados_max": 8741,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 90260,
+   "ok": true
+  },
+  "simples": {
+   "pixels_mudados_max": 4719,
+   "vermelho_antes": 82940,
+   "vermelho_depois": 86191,
+   "ok": true
+  },
+  "falhados": [],
+  "erros_console": []
+ },
+ "timeline_f10": {
+  "trechos": 5,
+  "qf_1_234": 1.2333333333333334,
+  "qf_ok": true,
+  "magnetismo_alterna": true,
+  "multisselecao": [
+   0,
+   1
+  ],
+  "duplicar": {
+   "antes": 5,
+   "depois": 7,
+   "desfazer": 5,
+   "ok": true
+  },
+  "marcador_tecla_m": [
+   0.36666666666666664
+  ],
+  "lista_acessivel_opcoes": 6,
+  "alca_arrasto": {
+   "fim_antes": 3.9,
+   "fim_depois": 4.2,
+   "delta_s": 0.3,
+   "bolha_durante": "Fim 4,20 s · -0,25 s · duração 3,85 s",
+   "pxs": 120,
+   "ok": true
+  },
+  "bolha_existe": true,
+  "zoom_ate_quadro_pxs": 320,
+  "erros_console": []
+ },
+ "nuvem": {
+  "status_cliente": {
+   "modo": "local",
+   "ultimo": 0,
+   "erro": "",
+   "pendentes": 0,
+   "device": "dmxeuyd9lvb5r4b"
+  },
+  "pill": "Nuvem: não configurada — projetos só neste aparelho",
+  "modo_local_sem_kv": true,
+  "fila_vazia": true,
+  "erros_console": [],
+  "worker_kv_falso": {
+   "ok": true,
+   "testes": {
+    "lista_sem_kv_200_nuvem_false": true,
+    "put_sem_kv_503": true,
+    "put_ok": true,
+    "get_ok": true,
+    "lista_ok": true,
+    "conflito_409_com_servidor": true,
+    "put_recente_ok": true,
+    "del_ok": true,
+    "get_apos_del_404": true,
+    "origem_estranha_403": true,
+    "estado_grande_413": true
+   }
+  }
+ },
+ "quatro_k": {
+  "res_2160": {
+   "k": 4,
+   "w": 2160,
+   "h": 3840,
+   "res": 2160,
+   "bitrate": 45000000,
+   "hevc": false
+  },
+  "res_1440": {
+   "k": 2.6666666666666665,
+   "w": 1440,
+   "h": 2560,
+   "res": 1440,
+   "bitrate": 25000000,
+   "hevc": false
+  },
+  "res_1080": {
+   "k": 2,
+   "w": 1080,
+   "h": 1920,
+   "res": 1080,
+   "bitrate": 12000000,
+   "hevc": false
+  },
+  "canvas_4k_aloca": [
+   2160,
+   3840
+  ],
+  "exp4k_antes": null,
+  "exp4k_registo": {
+   "inicio": 33240.5,
+   "w": 2160,
+   "h": 3840,
+   "mime": "video/mp4;codecs=avc1",
+   "bitrate": 45000000,
+   "res": 2160,
+   "duracao_s": 6.8,
+   "bytes": 102508,
+   "mimeFinal": "video/mp4;codecs=avc1,opus"
+  },
+  "exp4k_ficheiro": {
+   "streams": [
+    {
+     "codec_name": "h264",
+     "width": 2160,
+     "height": 3840
+    },
+    {
+     "codec_name": "opus"
+    }
+   ],
+   "duracao_s": 4.568688,
+   "tamanho_mb": 0.1,
+   "ok": true
+  },
+  "erros_console": []
+ },
+ "layout_f10": {
+  "celular_390x844": {
+   "previa_fechada": {
+    "w": 188,
+    "h": 335,
+    "pct_larg": 48,
+    "pct_alt": 40
+   },
+   "previa_com_folha_legendas": {
+    "w": 248,
+    "h": 440,
+    "pct_larg": 64,
+    "pct_alt": 52
+   },
+   "folha_pct_altura": null,
+   "fps_raf": 44.6,
+   "fps_desenho_canvas": 44.8,
+   "erros_console": []
+  },
+  "desktop_1280x800": {
+   "previa_fechada": {
+    "w": 208,
+    "h": 370,
+    "pct_larg": 16,
+    "pct_alt": 46
+   },
+   "previa_com_folha_legendas": {
+    "w": 240,
+    "h": 426,
+    "pct_larg": 19,
+    "pct_alt": 53
+   },
+   "folha_pct_altura": null,
+   "fps_raf": 45.3,
+   "fps_desenho_canvas": 45.3,
+   "erros_console": []
+  }
+ },
+ "cortes_f10": {
+  "rodadas": [
+   {
+    "visivel_acima_de_50ms_nas_emendas": 4,
+    "visivel_acima_de_50ms_fora_das_emendas": 0,
+    "emendas_detectadas": 8,
+    "erro_de_posicao_max_ms": 33.9,
+    "cortes_aplicados": 0,
+    "duracao_depois_s": 4,
+    "erros_console": []
+   },
+   {
+    "visivel_acima_de_50ms_nas_emendas": 4,
+    "visivel_acima_de_50ms_fora_das_emendas": 0,
+    "emendas_detectadas": 8,
+    "erro_de_posicao_max_ms": 41.2,
+    "cortes_aplicados": 0,
+    "duracao_depois_s": 4,
+    "erros_console": []
+   },
+   {
+    "visivel_acima_de_50ms_nas_emendas": 3,
+    "visivel_acima_de_50ms_fora_das_emendas": 0,
+    "emendas_detectadas": 8,
+    "erro_de_posicao_max_ms": 28.9,
+    "cortes_aplicados": 1,
+    "duracao_depois_s": 4,
+    "erros_console": []
+   }
+  ],
+  "fala": {
+   "bordas_fora_do_silencio": 0,
+   "cortes_com_fala_dentro": 0,
+   "distancia_da_fala_min_ms": 100,
+   "maior_perda_de_voz_ms": 0,
+   "cortado_a_mais_que_o_silencio_s": 0,
+   "cortado_a_menos_que_o_silencio_s": 0.22,
+   "erros_console": []
+  }
+ }
+}
