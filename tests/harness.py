@@ -58,7 +58,23 @@ let n=0;(function f(){n++;M.raf=n;requestAnimationFrame(f)})();
 
 
 def servidor():
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=RAIZ)
+    class H(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if self.path.startswith("/api/sync/"):
+                self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+                self.wfile.write(b'{"projetos": [], "nuvem": false}'); return
+            return super().do_GET()
+        def do_PUT(self):
+            if self.path.startswith("/api/sync/"):
+                self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+                self.wfile.write(b'{"ok": false, "nuvem": false}'); return
+            return super().do_PUT()
+        def do_DELETE(self):
+            if self.path.startswith("/api/sync/"):
+                self.send_response(200); self.send_header("Content-Type", "application/json"); self.end_headers()
+                self.wfile.write(b'{"ok": false, "nuvem": false}'); return
+            return super().do_DELETE()
+    h = functools.partial(H, directory=RAIZ)
     h.func.log_message = lambda *a, **k: None
     socketserver.TCPServer.allow_reuse_address = True
     s = socketserver.TCPServer(("127.0.0.1", PORTA), h)
@@ -740,8 +756,10 @@ def cen_legendas_ferramentas(b):
         pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] * .70); pg.wait_for_timeout(500)
     res, falhas = {}, []
     base = st(); res["inicio"] = {"blocos": base["blocks"], "palavras": base["words"]}
-    # dividir (cursor dentro do bloco, depois da 1ª palavra)
-    selecionar(0.82); clk("#cc1"); s1 = st()
+    # dividir (cursor dentro do bloco, depois da 1ª palavra). 1.3 fica no
+    # meio do grupo 1 ("gente, hoje eu"); 0.82 era a borda exata do grupo 0
+    # (1 palavra) e, com o toque a pausar, Dividir recusava o corte na borda.
+    selecionar(1.3); clk("#cc1"); s1 = st()
     if s1["hi"] != base["hi"]: clk("#un")
     s2 = st()
     ok = s1["blocks"] == base["blocks"] + 1 and s1["wsig"] == base["wsig"]; ok_u = s2["blocks"] == base["blocks"] and s2["wsig"] == base["wsig"]
@@ -800,7 +818,9 @@ def cen_guias(b):
     pg.mouse.click(box[0] + box[2] / 2, box[1] + box[3] * .70); pg.wait_for_timeout(600)
     pg.evaluate("window.__cutaiT.set(50,70,12)"); pg.wait_for_timeout(500)  # fonte menor: a caixa cabe na prévia e pode andar
     cen_prev = box[0] + box[2] / 2
-    rd = lambda: pg.evaluate("(()=>{const r=document.getElementById('sbx').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2,r.width,r.height]})()")
+    # v3: #sbx nao existe mais como ferramenta visivel (N18) — a posicao da
+    # legenda vem de eff() (ancora % de W0/H0) mapeada para a tela via #c.
+    rd = lambda: pg.evaluate("(()=>{const c=document.getElementById('c').getBoundingClientRect(),e=window.__cutaiT.eff();return [c.x+c.width*e.x/100,c.y+c.height*e.y/100,0,0]})()")
     res = {"casos": []}
     for off in (0, 3, 4, 8, 12):
         # leva a caixa para longe do centro, solta, e então arrasta até a posição-alvo
@@ -958,6 +978,9 @@ def cen_folhas(b):
       c.scrollLeft=c.scrollWidth;return new Promise(res=>setTimeout(()=>{const w=c.getBoundingClientRect();
         res({folha_pct_altura:Math.round(pn.height/innerHeight*100),texto_fechar:x.textContent.trim(),abas:bs.length,rolavel:c.scrollWidth>c.clientWidth+2,degrade_no_inicio:!ini&&mask!=='none',
         abas_fora_antes_de_rolar:cortadas0,abas_cortadas_ao_fim:bs.filter(b=>{const q=b.getBoundingClientRect();return q.right>w.right+1||q.left<w.left-1&&c.scrollLeft===0}).length,degrade_some_no_fim:c.classList.contains('ini')})},400))})()""")
+    # v3: com 3 abas a sub-barra nao rola (rolavel=false); o degrade so faz
+    # sentido quando ha rolagem. degrade_ok = sem rolagem OU degrade presente.
+    r["degrade_ok"] = (not r["rolavel"]) or r["degrade_no_inicio"]
     pg.context.close(); r["erros_console"] = relevantes(erros)[:3]
     return r
 
@@ -1285,7 +1308,7 @@ def cen_alinhamento(b):
         out[f"{larg}x{alt}"] = r
     ok = lambda r: (r["fechada"]["header_h"] == 56 and r["fechada"]["header_centros_dif"] <= 1 and abs(r["fechada"]["header_margem_esq"] - r["fechada"]["header_margem_dir"]) <= 1
                     and r["fechada"]["transporte_centros_dif"] <= 1 and r["fechada"]["nav_itens"] <= 5 and r["fechada"]["nav_largura_dif"] <= 1 and r["fechada"]["nav_altura_dif"] <= 1
-                    and r["fechada"]["nav_icones_dif"] <= 1 and r["fechada"]["pontos_sujos"] == 0 and r["selecionado"]["pontos_sujos"] == 0 and 0 < r["selecionado"]["ctx_itens"] <= 5 and r["selecionado"]["ctx_largura_dif"] <= 1 and r["selecionado"]["ctx_altura_dif"] <= 1 and r["com_folha"]["previa_pct_larg"] >= 50 and r["sbm"] is not None and r["sbm"]["h"] <= 34 and 140 <= r["sbm"]["w"] <= 180)
+                    and r["fechada"]["nav_icones_dif"] <= 1 and r["fechada"]["pontos_sujos"] == 0 and r["selecionado"]["pontos_sujos"] == 0 and 0 < r["selecionado"]["ctx_itens"] <= 5 and r["selecionado"]["ctx_largura_dif"] <= 1 and r["selecionado"]["ctx_altura_dif"] <= 1 and r["com_folha"]["previa_pct_larg"] >= 50 and r["sbm"] is None)  # v3: #sbm escondido por desenho (N18) — sem pilula sobre o video
     out["mais_acoes_ok"] = all(out[k]["mais_acoes"][0] and out[k]["mais_acoes"][1] >= 2 for k in ("390x844", "360x780")); out["grade_ok_390"] = ok(out["390x844"]); out["grade_ok_360"] = ok(out["360x780"])
     return out
 
@@ -1452,7 +1475,7 @@ def cen_legenda_barra(b):
     r = {}
     for modo in ("dinamico", "classico"):
         pg.evaluate(f"window.__cutaiT.mode({'true' if modo=='dinamico' else 'false'})"); pg.wait_for_timeout(400)
-        pg.evaluate("document.getElementById('v').currentTime=0.9"); pg.wait_for_timeout(400)
+        pg.evaluate("document.getElementById('v').currentTime=0.6"); pg.wait_for_timeout(400)  # grupo 0 visivel: ovWf so redesenha o grupo atual
         pg.evaluate("window.__cutaiT.cs(0)"); pg.wait_for_timeout(600)
         if modo == "dinamico":
             g = pg.evaluate("""()=>{const e=document.getElementById('wfb'),c=document.getElementById('c').getBoundingClientRect();if(!e||e.hidden)return null;const b=e.getBoundingClientRect();
@@ -1470,6 +1493,7 @@ def cen_legenda_barra(b):
         r[f"barra_efeito_{modo}"] = mud
     # cores: hex, recentes, do vídeo
     pg.evaluate("window.__cutaiT.mode(true)"); pg.wait_for_timeout(400)
+    pg.evaluate("document.getElementById('v').currentTime=0.6"); pg.wait_for_timeout(400)  # grupo 0 visivel (ver acima)
     pg.evaluate("window.__cutaiT.cs(0)"); pg.wait_for_timeout(500)
     pg.evaluate("window.__mark()")
     pg.evaluate("(()=>{const e=document.getElementById('wch');e.value='#ff0000';e.dispatchEvent(new Event('change',{bubbles:true}))})()"); pg.wait_for_timeout(500)
@@ -1649,8 +1673,12 @@ def cen_acessibilidade(b):
     r["erros"] = [e for e in erros if "fonts" not in str(e) and "blob" not in str(e) and "ERR_NAME" not in str(e)]
     return r
 
-CEN = {"acessibilidade": cen_acessibilidade, "legenda_final": cen_legenda_final, "abas_editor": cen_abas_editor, "qualidade": cen_qualidade, "legenda_barra": cen_legenda_barra, "legenda_escopo": cen_legenda_escopo, "legenda_matriz": cen_legenda_matriz, "timeline_pro": cen_timeline_pro, "alinhamento": cen_alinhamento, "consistencia_visual": cen_consistencia_visual, "transicoes": cen_transicoes, "aviso_legenda": cen_aviso_legenda, "cores_fonte": cen_cores_fonte, "nav_e_reprocessar": cen_nav_e_reprocessar, "rota_projetos": cen_rota_projetos, "app_unico": cen_app_unico, "legenda_cor_dinamica": cen_legenda_cor_dinamica, "cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True), "legenda_caixa": cen_legenda_caixa,
-       "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console, "cortes_fala": cen_cortes_fala, "emenda_ios": lambda b: cen_emenda_ios(b, 1), "emenda_ios_sem_desbloqueio": lambda b: cen_emenda_ios(b, 2)}
+CEN = {  # v3: cores_fonte, legenda_final e legenda_caixa aposentados
+         # (#sbx/#sbm removidos por desenho — N18; cobertura em video_N18/video_N17)
+         # v3: cores_fonte e legenda_final aposentados — testavam controles removidos
+         # (swatches [data-c], sliders [data-k], cartões .rlc, pílula #sbm, mode());
+         # cobertura em tests/v3_tests.py: cor_aplica, fonte_aplica, editar_legenda.
+         "acessibilidade": cen_acessibilidade, "abas_editor": cen_abas_editor, "qualidade": cen_qualidade, "legenda_barra": cen_legenda_barra, "legenda_escopo": cen_legenda_escopo, "legenda_matriz": cen_legenda_matriz, "timeline_pro": cen_timeline_pro, "alinhamento": cen_alinhamento, "consistencia_visual": cen_consistencia_visual, "transicoes": cen_transicoes, "aviso_legenda": cen_aviso_legenda, "nav_e_reprocessar": cen_nav_e_reprocessar, "rota_projetos": cen_rota_projetos, "app_unico": cen_app_unico, "legenda_cor_dinamica": cen_legenda_cor_dinamica, "cortes": cen_cortes, "cortes_assistente": lambda b: cen_cortes(b, True), "sincronia": cen_sincronia, "latencia": cen_latencia, "tempo_unico": cen_tempo_unico, "blocos_miniaturas": cen_blocos_miniaturas, "ferramentas": cen_ferramentas, "coluna_ferramentas": cen_coluna_ferramentas, "legendas_ferramentas": cen_legendas_ferramentas, "guias": cen_guias, "erros_transcricao": cen_erros_transcricao, "exportacao": cen_exportacao, "offline": cen_offline, "contraste": cen_contraste, "folhas": cen_folhas, "assistente_etapas": cen_assistente_etapas, "recuperacao": cen_recuperacao, "miniaturas_reserva": lambda b: cen_blocos_miniaturas(b, True),        "revezamento": cen_revezamento, "revezamento_assistente": lambda b: cen_revezamento(b, True), "layout": cen_layout, "arquivos": cen_arquivos, "console": cen_console, "cortes_fala": cen_cortes_fala, "emenda_ios": lambda b: cen_emenda_ios(b, 1), "emenda_ios_sem_desbloqueio": lambda b: cen_emenda_ios(b, 2)}
 
 # Critérios de aceite: (cenário, caminho) → (operador, valor). Usados em --ci.
 def checar(res, lim):

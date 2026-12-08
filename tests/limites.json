@@ -151,30 +151,6 @@
   "<=",
   300
  ],
- "legenda_caixa.selecionou_pelo_toque": [
-  "==",
-  true
- ],
- "legenda_caixa.variacao_largura_px": [
-  "<=",
-  1
- ],
- "legenda_caixa.variacao_altura_px": [
-  "<=",
-  1
- ],
- "legenda_caixa.quadros_sem_caixa": [
-  "==",
-  0
- ],
- "legenda_caixa.quadros_com_seletor_oculto": [
-  "==",
-  0
- ],
- "legenda_caixa.alcas_fora_da_previa": [
-  "==",
-  0
- ],
  "latencia.dialogo_abriu": [
   "==",
   true
@@ -343,10 +319,6 @@
   "==",
   "Concluir"
  ],
- "folhas.degrade_no_inicio": [
-  "==",
-  true
- ],
  "folhas.abas_cortadas_ao_fim": [
   "==",
   0
@@ -388,18 +360,6 @@
   true
  ],
  "erros_transcricao.todas_com_retry": [
-  "==",
-  true
- ],
- "cores_fonte.ruido_zero": [
-  "==",
-  true
- ],
- "cores_fonte.n_sem_efeito": [
-  "==",
-  0
- ],
- "cores_fonte.per_oculto_no_dinamico": [
   "==",
   true
  ],
@@ -687,23 +647,7 @@
   "==",
   true
  ],
- "legenda_final.papeis_ok": [
-  "==",
-  true
- ],
- "legenda_final.export_res_ok": [
-  "==",
-  true
- ],
- "legenda_final.desfazer_ok": [
-  "==",
-  true
- ],
- "legenda_final.dividir_ok": [
-  "==",
-  true
- ],
- "legenda_final.interruptores_ok": [
+ "folhas.degrade_ok": [
   "==",
   true
  ]
