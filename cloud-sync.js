@@ -43,10 +43,9 @@
   }
   function renderStatus() {
     var el = pill(); if (!el) return;
-    var txt = st.modo === "nuvem" ? "Nuvem: sincronizado" + (st.ultimo ? " às " + new Date(st.ultimo).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "")
-      : st.modo === "offline" ? "Nuvem: sem ligação — a guardar no aparelho" + (st.pendentes ? " (" + st.pendentes + " por enviar)" : "")
-      : st.modo === "erro" ? "Nuvem: erro ao sincronizar — projeto seguro no aparelho"
-      : "Nuvem: não configurada — projetos só neste aparelho";
+    /* Fase 13: indisponibilidade da nuvem NUNCA é erro — o projeto está seguro no aparelho. */
+    var txt = st.modo === "nuvem" ? "Nuvem ativa" + (st.ultimo ? " · sincronizado às " + new Date(st.ultimo).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) : "")
+      : "Salvo neste aparelho" + (st.modo === "offline" && st.pendentes ? " · " + st.pendentes + " por enviar quando a nuvem voltar" : "");
     el.textContent = txt;
     el.style.cssText = "font-size:12px;color:var(--mu);margin:4px 0 0";
   }

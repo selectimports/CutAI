@@ -728,3 +728,38 @@ input[type=range],.sg button,#csub button{-webkit-user-select:none;user-select:n
 #gl .gsel{width:32px;height:32px;min-width:32px;border-radius:50%;border:1px solid var(--mu);color:var(--mu);font-size:13px;flex:none;background:transparent}
 #gl .gsel[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#111}
 #gl .cr.fx{outline:1px dashed var(--ac);outline-offset:-1px}
+
+/* Fase 13b-2: sem assistente de 6 passos — o editor abre direto depois de escolher o vídeo */
+#wz,.wzhb,.wzem,#asb{display:none!important}
+html.ed #bn{display:none!important}
+html.ed{--bnh:0px}
+
+/* Fase 13b-3: alvos de toque >= 44 pt (a área clicável pode exceder o desenho) e switch iOS 51x31 */
+#ex{position:relative}#ex::before{content:"";position:absolute;inset:-4px 0}
+#gl .gsel{position:relative}#gl .gsel::before{content:"";position:absolute;inset:-6px}
+summary{padding:12px 0;line-height:20px;cursor:pointer}
+input.sw{width:51px;height:31px}
+input.sw:after{top:3px;left:3px;width:25px;height:25px}
+input.sw:checked:after{transform:translateX(20px)}
+input.sw::before{inset:-7px 0}
+#gadv summary{padding:12px 0;line-height:20px}
+.gb2{flex-wrap:wrap}.gb2 .btn{flex:1 1 calc(50% - var(--sp-2));min-width:0;padding-inline:var(--sp-2)}
+
+/* Fase 13b-4: Home (sem vídeo) — sem cabeçalho nem ferramentas de edição; marca, uma ação principal e atalhos */
+html:not(.ed) #app:has(#em:not([hidden])) #h{display:none}
+#em{gap:var(--sp-3);justify-content:center}
+#em .hbrand{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--tx);margin-bottom:var(--sp-2)}#em .hbrand span{color:var(--ac)}
+#em .hh{font-size:var(--fs-title);font-weight:600;color:var(--tx);margin:0 0 var(--sp-4);letter-spacing:-.01em}
+#em button{width:100%;max-width:320px;min-height:52px;margin-top:0;border-radius:var(--r3,16px)}
+#em #ld{background:var(--ac);color:var(--on,#1a1500);border:0;font-size:var(--fs-base,16px);font-weight:700}
+#em #hmp{background:transparent;color:var(--tx);box-shadow:inset 0 0 0 1px var(--bd);border:0}
+#em .hint{margin-top:var(--sp-4);max-width:300px}
+#em .hbrand b,#em .hbrand span{font-size:inherit;font-weight:800;letter-spacing:inherit}#em .hbrand b{color:var(--tx)}#em .hbrand span{color:var(--ac);max-width:none}
+html:not(.ed) #app:has(#em:not([hidden])) #pw2{display:none!important}
+
+/* Fase 13b-4: Projetos — título não é cortado; busca em linha própria (antes colapsava num quadrado vazio) */
+#db .dh{height:auto;min-height:var(--hh);padding-top:var(--sp-3)}
+#db .dt{flex-wrap:wrap}
+#db .dt input{flex:1 1 100%;order:-1;height:44px}
+#db .dt select{flex:1 1 auto;min-width:0;height:44px}
+#sd .danger{color:#ff8a80;box-shadow:inset 0 0 0 1px rgba(255,138,128,.45);background:transparent}#sd button{min-height:48px;width:100%;margin-top:var(--sp-2)}

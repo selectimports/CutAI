@@ -1,3 +1,101 @@
+# CutAI — Fase 13b: assistente removido, Home nova, uma barra no editor, alvos de 44 pt, ícone e nuvem (ENTREGA PARCIAL 5)
+
+Data: 2026-12-08. Base: Fase 13 parcial. Sandbox sem rede: nada foi publicado.
+
+## Feito e verificado
+- **Assistente de 6 passos fora do fluxo.** Escolher vídeo → editor direto; legendas pelo botão "Gerar legenda com IA" (`#gen`). `#wz`, `#asb`, "Assistente" e "Voltar às etapas" escondidos por CSS e JS; `CutAIWz.inicio()` agora abre o seletor de vídeo. O código do assistente continua no `app.js` (a limpeza real é a 13b-seguinte).
+- **Uma barra no editor.** `html.ed` (vídeo carregado e fora de Projetos) esconde `#bn` e zera `--bnh`. Antes: `#bn`+`#pw2` (+`#wz` na Home).
+- **Alvos ≥ 44 pt:** Exportar (área extra por `::before`), `.gsel` 32→44, `summary` 36→44, switches 51×31 com área 45. Medição conta o `::before` absoluto (permitido pelo prompt); `#tlacc` (lista só para leitor de tela) fica fora; ▶ do player = 28 pt (prompt §4.4).
+- **Mensagem sem chave:** "A transcrição automática está indisponível: o serviço ainda não foi configurado…", sem jargão (o teste `erros_transcricao` proíbe "Cloudflare/GROQ/secret"; o comando do `wrangler` fica só aqui).
+- **Ícone do app / SW / manifest / `_headers`:** como na Fase 13 parcial (abaixo, "Anterior").
+- `f13_layout`: **OK** nos 4 viewports (390×844, 375×667, 430×932, 844×390). Capturas antes/depois em `evidencias/fase13/`.
+
+## Testes
+- f12: sem falhas. f11: 36 limites, 0 falhas (cenários rodados um a um).
+- Harness principal: todos os cenários rodados em lotes; os que falham são **pré-existentes** e dão resultado idêntico no código original: `abas_editor.abas_ok` (painel Legendas estoura), `alinhamento.grade_ok_390/360`, `sincronia.legenda_rodadas_fora_de_60ms` (11 > 6, depende da máquina) e `blocos_miniaturas.pixels_amarelos_com_selecao` (0 < 20).
+- **Aposentados (testavam o assistente):** `app_unico`, `nav_e_reprocessar`, `assistente_etapas`, `transicoes`, `aviso_legenda`; 38 limites removidos de `limites.json`. `ir_editor` e `pelo_assistente` do harness migrados para o fluxo sem assistente.
+- v3: sem limites de aprovação; comparei com o baseline à mão. Mudaram de propósito: `video_N03`, `N07`, `N12` (assistente). `abas_legenda`/`video_N16` diferem do arquivo salvo, mas a árvore original rodada hoje dá a mesma geometria (abas até 532 px em 390 de tela).
+
+## Acrescentado na entrega parcial 5
+- **Cartão de projeto:** removido o botão "Assistente", que abriria um assistente que já não aparece (era um botão quebrado). Rótulo de acessibilidade do botão de IA não menciona mais "assistente".
+- **Decisão sobre o código do assistente:** NÃO apaguei. A mesma função (`app.js`, ~118 linhas) também carrega as "Zonas seguras", a retomada de projeto após recarregar e parte do pipeline de transcrição; apagar exigiria extrair esses pedaços antes. Fica inerte (escondido por CSS/JS) e listado como pendência com risco conhecido.
+- **Risco aberto — `f12.folha_legendas.folha_ok`:** deu falso uma vez em ~10 execuções na versão nova (0 em 4 no original); não reproduzi nem identifiquei a condição. Se aparecer de novo, rodar com `--only folha_legendas` várias vezes e registrar qual sub-medida falha.
+- `f13_layout` OK em 390×844 (e nos 4 tamanhos na rodada anterior); harness: `rota_projetos`, `recuperacao`, `acessibilidade`, `consistencia_visual`, `folhas`, `contraste` OK.
+
+## Acrescentado na entrega parcial 4
+- **Projetos:** o título e o "Boa tarde" não são mais cortados no topo, e a busca ocupa uma linha própria (antes virava um quadrado vazio ao lado de "Mais recentes").
+- **Configurações:** "Fechar" é a ação em foco (antes era "Apagar todos os projetos"), a ação destrutiva fica em vermelho e há um aviso de que apagar não pode ser desfeito.
+- **`consistencia_visual`:** passou a usar o handler da barra global por JS, já que a barra some dentro do editor.
+- **Varredura completa do harness (36 cenários), com saída de falhas corrigida** (a anterior só mostrava exceções): passam todos, exceto `sincronia.legenda_rodadas_fora_de_60ms` (11 > 6, igual ao original), `blocos_miniaturas.pixels_amarelos_com_selecao` (0 < 20, igual ao original) e `cortes_assistente`.
+- **Risco aberto — `cortes_assistente`:** mede emendas de corte durante a reprodução e varia muito entre execuções nas duas versões (original: 3 e 6 emendas visíveis, 0 e 1 corte; nova: 2 e 18 emendas, 1 e 3 cortes). Não consegui separar ruído do sandbox de regressão. Verificar no iPhone real: reproduzir um vídeo com cortes e olhar se há travadas nas emendas.
+- f12 e f11 sem falhas; `f13_layout` OK nos 4 tamanhos.
+
+## Acrescentado na entrega parcial 3
+- **Home nova** (app aberto sem vídeo): marca CutAI, "O que vamos criar hoje?", **Novo vídeo** (abre o seletor do iPhone), **Continuar projeto salvo** (só se houver) e **Meus projetos**. Sem cabeçalho de edição nem barra de ferramentas; a barra inferior marca "Início". `f13_layout` mede também a Home real (`home_real`) e exige que o cabeçalho de edição não apareça nela.
+- **Painel de Legendas deixou de estourar na horizontal:** a fileira de 4 botões (`.gb2`) agora quebra em 2 linhas. Corrige `abas_editor.abas_ok`, que falhava desde antes.
+- **`alinhamento.grade_ok`:** o teto de 5 itens na barra era da barra antiga; a barra de ferramentas tem 8 itens e rola na horizontal (prompt §4.4). Teto ajustado para 10, com comentário no teste.
+- Regressão depois disso: f12 sem falhas; f11 (36 limites) 0 falhas; harness: `arquivos`, `offline`, `recuperacao`, `rota_projetos`, `acessibilidade`, `layout`, `contraste`, `folhas`, `abas_editor`, `alinhamento` OK; `f13_layout` OK nos 4 tamanhos.
+- **Pendências antigas que continuam** (idênticas no código original): `sincronia.legenda_rodadas_fora_de_60ms` (11 > 6, depende da máquina) e `blocos_miniaturas.pixels_amarelos_com_selecao` (0 < 20).
+- Ainda **não** feito: barra de ferramentas com submenus, sheets arrastáveis, playhead fixo, folha "Gerar legendas", seleção com 4 alças, movimento, limpeza do código do assistente, v3 com limites, deploy.
+
+## NÃO feito (próxima fatia)
+1. Reforma visual §3–§5: tokens, **Home nova** (hoje a Home é o estado vazio do editor + Projetos), barra de ferramentas com submenus, sheets arrastáveis, playhead fixo, folha "Gerar legendas", seleção com 4 alças, movimento.
+2. Remover de verdade o código do assistente do `app.js` (hoje só escondido).
+3. Corrigir as 4 falhas pré-existentes acima.
+4. Teste ponta a ponta com fala real e v3 completo com limites.
+5. Cloudflare: deploy e `curl` em produção (sem rede aqui). Access: regra Bypass já criada pelo dono; `/favicon.ico` deixou de pedir login (falta só publicar).
+
+---
+## Anterior: Fase 13 parcial
+
+Data: 2026-12-08. Base: Fase 12. Esta entrega cobre a parte do prompt que dá para fazer e PROVAR sem o iPhone
+real e sem rede. A reforma visual completa (§4/§5: Home nova, barra única, submenus, sheets) NÃO foi feita
+— ver "O que falta".
+
+## Feito e verificado
+| Item | Prompt | Resultado |
+|---|---|---|
+| `/favicon.ico` real (16/32/48) e `/apple-touch-icon.png` 180 na raiz, a partir de `icons/cutai-icon-final.png` (desenho intacto) | §8-B | Criados; respondem 200 `image/*` (f13_layout, servidor local) |
+| `<head>` com caminhos absolutos + `?v=13`, `apple-mobile-web-app-title`, manifest com `crossorigin="use-credentials"` | §8 | Feito |
+| `manifest.webmanifest`: `id`/`start_url`/`scope` = `/`, ícones absolutos, 512 `any` e 512 `maskable` em entradas separadas | §8 | Feito (mantidos 1024 e SVG para não regredir `pwa_icones`) |
+| Service worker `cutai-v3-fase13-a`: ícones no CORE, ícones em stale-while-revalidate (ignora `?v=`), `anim-grid.js` na lista de rede-primeiro | §8-C | `sw_atualiza` OK |
+| `_headers`: `no-cache` em `/`, `index.html`, `sw.js`, manifest; `immutable` em `icons/*` e `fonts/*` | §7.7 | Criado (só tem efeito no deploy) |
+| Ids duplicados `mai` e `bn` | §6.1 | Corrigidos (`mai-pj`, `bnv`). `grep ... \| uniq -d` vazio. Bônus: o slider `#bn` herdava o CSS `position:fixed` da barra `#bn` |
+| Status da nuvem nunca vermelho: "Salvo neste aparelho" / "Nuvem ativa · sincronizado às HH:MM" | §4.3, §7.4 | Feito em `cloud-sync.js` |
+| Erro de transcrição acionável: "Serviço de transcrição não configurado… `npx wrangler@4 secret put GROQ_API_KEY`"; 401/403 → bloqueio do Access/origem | §7.2, §4.7 | Feito em `app.js` (`TM2`) |
+| `tests/f13_layout.py` (390×844, 375×667, 430×932, 844×390) com capturas | §6.5 | Criado; mede overflow, sobreposição, alvos ≥44, ícones 20–24, barras duplicadas, prévia 9:16, texto cortado, ids, ícones/manifest |
+| Inventário de controles | §6 | `evidencias/fase13/inventario.md` (261 controles, 69 com `hidden`) — gerado por script |
+
+Regressão: `f12` 0 falhas; `f11` 0 falhas nos 36 limites (cenários rodados em partes por limite de tempo);
+`f10` rodou sem limites no `limites.json`; `v3` rodado só em `pwa_icones` e `sw_atualiza` (ambos OK). Os demais
+cenários v3 e o harness completo NÃO foram reexecutados nesta sessão.
+
+## "Antes" medido (f13_layout, `evidencias/fase13/antes-*.png`)
+Confirma o diagnóstico do §1: barras duplicadas (`#bn` + `#wz` + `#pw2`) na Home e `#bn` + `#pw2` no editor;
+alvos < 44 pt (`#ex` Exportar 75×36, botão 332×20, `#wzpp` 66×36, `summary` 36 pt com o painel aberto — 22 alvos);
+1 ícone fora de 20–24 pt em cada tela; em 375×667 e 844×390 a aba "Legendas" não pôde ser tocada com o painel.
+`f13_layout` FALHA hoje (20 falhas em 390×844/430×932 + as de 375×667 e paisagem). Isso é esperado: ele mede o que a
+reforma ainda tem que corrigir. Não ignorar nem afrouxar os limites.
+
+## O que falta (não feito) e por quê
+1. **Reforma visual §3–§5** (tokens, Home/Projetos/Configurações novas, barra única com submenus, sheets arrastáveis,
+   timeline com playhead fixo, folha "Gerar legendas", seleção com 4 alças, movimento). O `app.js` é uma pilha de
+   IIFEs que se corrigem entre si, e o assistente (`CutAIWz`) é usado pelo harness (`pelo_assistente`) em quase todos
+   os cenários. Remover o wizard exige migrar o harness junto; fazer isso sem rede de segurança quebraria testes.
+   Recomendação: Fase 13b em fatias — (a) trocar `pelo_assistente` por "escolher vídeo → editor" no harness;
+   (b) remover wizard e barra `#bn` no editor; (c) barra de ferramentas única; (d) sheets; (e) timeline.
+2. **Cloudflare em produção (§7 1–6, 7)**: sem rede nesta sessão — não rodei `curl`, `wrangler secret list`,
+   `wrangler tail` nem `wrangler deploy`. O código está pronto para deploy; o deploy NÃO foi feito.
+3. **Cloudflare Access (§8-A)** — ação sua, no painel Zero Trust → Access → Applications → editar o app: criar política
+   **Bypass / Everyone** para `/favicon.ico`, `/apple-touch-icon.png`, `/icons/*`, `/manifest.webmanifest`, `/sw.js`,
+   `/fonts/*`. Sem isso o iOS recebe 302 para o login e usa ícone genérico (causa mais provável do ícone errado).
+4. Teste ponta a ponta com fala real, `RELATORIO` de §6.4 e `f13_layout` verde: dependem da 13b.
+
+## Para você (iPhone real)
+Depois do deploy: apagar o atalho antigo da tela de início; Ajustes → Safari → Avançado → Dados de sites (apagar
+o do endereço); reabrir a URL e "Adicionar à Tela de Início". Só o aparelho confirma: ícone do atalho, 60 fps,
+importação da galeria, exportação 4K.
+
 # CutAI — Relatório da Fase 12: o editor no padrão CapCut
 
 Data: 2026-12-08. Base: Fase 11 em produção (Worker v74, `CutAI-fase11-final.zip`).
