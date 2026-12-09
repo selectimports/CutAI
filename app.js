@@ -386,7 +386,7 @@ nv.src=u;if(nv.requestVideoFrameCallback&&typeof vf==="function")nv.requestVideo
 var PGLOCK=false,GPV=0,GPI=0;function gpSet(p){GPV=Math.max(GPV,Math.min(100,p));$("pgb").style.width=GPV+"%"}
 function TE(st,j){var e=new Error("http "+st);e.st=st;e.det=j&&(j.error||j.detalhe)||"";return e}
 function TM2(e){if(!e)return"Não consegui gerar a legenda. Toque em Tentar de novo.";if(e.name==="NotAllowedError")return"O iPhone pediu um toque no ▶ do vídeo. Toque nele e tente de novo.";if(e.message==="cancelado")return"Geração cancelada.";
-if(e.st===401||e.st===403||e.det==="sem_chave")return"A transcrição automática está indisponível agora. O app está sem a chave do serviço; avise quem cuida do app. Você ainda pode escrever a legenda à mão.";
+if(e.det==="sem_chave")return"A transcrição automática está indisponível: o serviço ainda não foi configurado. Quem administra o app precisa ativar a chave de acesso. Enquanto isso, você pode escrever a legenda à mão.";if(e.st===401||e.st===403)return"O acesso à transcrição foi bloqueado. Reabra o app pelo endereço oficial e tente de novo.";
 if(e.st===404)return"O serviço de transcrição não foi encontrado nesta versão do app. Atualize a página e tente de novo.";if(e.st===413)return"O áudio ficou grande demais para enviar. Tente um vídeo mais curto.";if(e.st===429)return"O limite gratuito da transcrição acabou por agora. Tente de novo em alguns minutos.";
 if(e.st>=500)return"O serviço de transcrição está instável. Toque em Tentar de novo em instantes.";if(e.name==="TypeError"||(typeof navigator!=="undefined"&&navigator.onLine===false))return"Sem conexão com a internet. Conecte e toque em Tentar de novo.";return"Não consegui gerar a legenda. Toque em Tentar de novo."}
 async function whisper(){WCAN=false;PGLOCK=true;GPV=0;var gm=$("gm"),b=$("gen");b.disabled=true;$("gre").hidden=true;$("pg").hidden=false;gpSet(2);
@@ -588,7 +588,7 @@ var e={id:S.id,name:S.name||"Projeto sem título",state:JSON.stringify(S),t:Date
 if(!stored[e.id]&&FILE){stored[e.id]=1;ik("p","v:"+e.id,FILE)}wr()},500)}
 function render(){rd();var q=$("dq").value.trim().toLowerCase(),o=$("ds").value,a=lib.filter(function(e){return e.name.toLowerCase().indexOf(q)>-1&&!!e.del===tr});$d.querySelector("h2").textContent=tr?"Lixeira":"Seus projetos";a.sort(function(x,y){return o==="n"?x.name.localeCompare(y.name,"pt-BR"):y.t-x.t});
 var h=new Date().getHours();$("dg").textContent=h<12?"Bom dia":h<18?"Boa tarde":"Boa noite";$("dl").className=ls?"ls":"";
-$("dl").innerHTML=a.length?a.map(function(e){return'<article class="dc" data-id="'+e.id+'"><button class="th" data-a="'+(tr?"":"o")+'" aria-label="Abrir '+esc(e.name)+'" style="background-image:url('+e.th+')"></button><div class="in"><b>'+esc(e.name)+'</b><span>'+new Date(e.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" · "+fd(e.d)+" · "+e.w+"×"+e.h+'</span>'+(tr?'<div class="ac2"><button data-a="s">Restaurar</button><button class="dd" data-a="x">Excluir de vez</button></div>':'<div class="ac2"><button data-a="w">Assistente</button><button data-a="r">Renomear</button><button data-a="d">Duplicar</button><button class="dd" data-a="x">Excluir</button></div>')+'</div></article>'}).join(""):(tr?'<div class="de"><b>Lixeira vazia</b>Projetos excluídos ficam aqui por 30 dias.</div>':'<div class="de"><b>'+(lib.length?"Nada encontrado":"Nenhum projeto ainda")+'</b>'+(lib.length?"Tente outro nome.":"Importe um vídeo para começar a editar.")+'<br><button class="acc" data-a="n">Importar vídeo</button></div>')}
+$("dl").innerHTML=a.length?a.map(function(e){return'<article class="dc" data-id="'+e.id+'"><button class="th" data-a="'+(tr?"":"o")+'" aria-label="Abrir '+esc(e.name)+'" style="background-image:url('+e.th+')"></button><div class="in"><b>'+esc(e.name)+'</b><span>'+new Date(e.t).toLocaleDateString("pt-BR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"})+" · "+fd(e.d)+" · "+e.w+"×"+e.h+'</span>'+(tr?'<div class="ac2"><button data-a="s">Restaurar</button><button class="dd" data-a="x">Excluir de vez</button></div>':'<div class="ac2"><button data-a="r">Renomear</button><button data-a="d">Duplicar</button><button class="dd" data-a="x">Excluir</button></div>')+'</div></article>'}).join(""):(tr?'<div class="de"><b>Lixeira vazia</b>Projetos excluídos ficam aqui por 30 dias.</div>':'<div class="de"><b>'+(lib.length?"Nada encontrado":"Nenhum projeto ainda")+'</b>'+(lib.length?"Tente outro nome.":"Importe um vídeo para começar a editar.")+'<br><button class="acc" data-a="n">Importar vídeo</button></div>')}
 window.CutAILib={recentes:function(){rd();return lib.filter(function(e){return!e.del}).sort(function(x,y){return(y.t||0)-(x.t||0)}).slice(0,3).map(function(e){return{id:e.id,nome:esc(e.name||"Projeto"),etapa:stg(e)}})},abrir:function(id,wz){open(id,wz)}};
 function stg(e){try{var s=JSON.parse(e.state);return s.segs&&s.segs.length>1?"Cortado":s.tw&&s.tw.length?"Transcrito":"Importado"}catch(x){return"Importado"}}
 function show(){render();if(window.CutAIWz&&window.CutAIWz.ocultar)window.CutAIWz.ocultar();$d.hidden=false;if(window.CutAIMark)window.CutAIMark();try{if(location.hash!=="#/projetos")history.pushState(null,"","#/projetos")}catch(e){}}
@@ -601,8 +601,8 @@ function del(id){rd();var e=lib.find(function(x){return x.id===id});if(!e)return
 $("dl").onclick=function(e){var b=e.target.closest("[data-a]");if(!b)return;var c=b.closest(".dc"),id=c&&c.dataset.id,a=b.dataset.a;if(a==="o")open(id);else if(a==="w")open(id,true);else if(a==="r")ren(id);else if(a==="d")dup(id);else if(a==="x")del(id);else if(a==="s"){rd();lib.forEach(function(e){if(e.id===id)delete e.del});wr();render();toast("Projeto restaurado.")}else if(a==="n"){hide();window.CutAIWz.inicio()}};
 $("dn").onclick=function(){hide();window.CutAIWz.inicio()};$("dx").onclick=hide;$("dq").oninput=render;$("ds").onchange=render;$("dv").onclick=function(){ls=!ls;render()};$("dv").insertAdjacentHTML("beforebegin","<button class=\"ib\" id=\"dtr\" type=\"button\" aria-pressed=\"false\" aria-label=\"Lixeira\"><svg class=\"i\" viewBox=\"0 0 24 24\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/></svg></button>");$("dtr").onclick=function(){tr=!tr;$("dtr").setAttribute("aria-pressed",String(tr));render()};
 $("asb").insertAdjacentHTML("beforebegin",'<button class="ib" id="hm" aria-label="Meus projetos"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg></button><button class="ib" id="hs" aria-label="Projeto"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/></svg></button>');
-window.CutAIMark=function(){var d=!$d.hidden,w=window.CutAIWz&&window.CutAIWz.visivel&&window.CutAIWz.visivel(),k=d?"bnp":w?"bni":"bne";["bni","bnp","bne","bnm"].forEach(function(i){var b=$(i);if(b){if(i===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}})};
-$("bni").onclick=function(){hide();window.CutAIWz.inicio()};
+window.CutAIMark=function(){var d=!$d.hidden;document.documentElement.classList.toggle("ed",!!hasV&&!d);var w=!hasV,k=d?"bnp":w?"bni":"bne";["bni","bnp","bne","bnm"].forEach(function(i){var b=$(i);if(b){if(i===k)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")}})};
+$("bni").onclick=function(){hide();window.CutAIMark&&window.CutAIMark()};
 $("bnp").onclick=function(){if($d.hidden)show()};
 $("bne").onclick=function(){var z=window.CutAIWz;if(!z||!z.pronto()){toast("Importe um vídeo primeiro.");return}hide();z.editor()};
 $("bnm").onclick=function(){var z=window.CutAIWz;if(z&&z.pronto()&&!z.visivel()&&$d.hidden&&window.CutAIEd)window.CutAIEd.open("pj");else $("sto").click()};
@@ -652,7 +652,7 @@ document.querySelectorAll("#nv button").forEach(function(b){b.onclick=function()
 }});
 document.querySelectorAll("[data-k]").forEach(function(e){e.addEventListener("input",function(){var k=e.dataset.k;S[k]=e.type==="checkbox"?e.checked:e.type==="range"?+e.value:e.value;if(k==="script")wc=null;var o=e.nextElementSibling;if(o&&o.tagName==="OUTPUT")o.textContent=e.value});e.addEventListener("change",commit)});
 document.querySelectorAll("[data-s]").forEach(function(b){b.onclick=function(){S[b.dataset.s]=b.dataset.v;commit()}});
-$("mp").oninput=function(){minP=+this.value;this.nextElementSibling.textContent=f1(minP)+" s"};$("bn").oninput=function(){bestN=+this.value;this.nextElementSibling.textContent=bestN+" s"};
+$("mp").oninput=function(){minP=+this.value;this.nextElementSibling.textContent=f1(minP)+" s"};$("bnv").oninput=function(){bestN=+this.value;this.nextElementSibling.textContent=bestN+" s"};
 $("btr").onclick=function(){var L=detectCuts();if(!L){ask("Tira os silêncios");return}if(!L.length){toast("Nada a cortar: a fala já está limpa.");return}crOpen(L)};$("bbs").onclick=function(){ask("Deixe só os melhores "+bestN+" segundos")};$("brs").onclick=function(){if(!hasV)return toast("Adicione um vídeo primeiro.");restore();commit();toast("Vídeo completo restaurado.")};
 $("tia").onclick=function(){if(!hasV)return toast("Adicione um vídeo primeiro.");if(addT($("ti").value)){$("ti").value="";commit();toast("Título adicionado.")}else toast("Escreva o texto do título.")};
 $("af").onsubmit=function(e){e.preventDefault();var q=$("aq").value.trim();if(!q)return;$("aq").value="";ask(q)};
@@ -773,7 +773,7 @@ chips("an",[["f","Filtros"],["j","Ajustar"],["q","Enquadramento"]],{"Filtros":"f
 (function(){
 
 $("hm").setAttribute("aria-label","Fechar projeto");$("hm").innerHTML='<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>';
-$("mai").onclick=function(){openTab("ai")};$("mtr").onclick=function(){$("fi").click()};$("mhp").onclick=function(){$("hp").click()};
+$("mai").onclick=function(){openTab("ai")};$("mai-pj").onclick=function(){openTab("ai")};$("mtr").onclick=function(){$("fi").click()};$("mhp").onclick=function(){$("hp").click()};
 /* latência do áudio: calibração manual por bipe + flash */
 var LD=null,LDi=0,LDr=0;
 function latStop(){clearInterval(LDi);cancelAnimationFrame(LDr);LDi=0}
@@ -1065,7 +1065,7 @@ window.addEventListener("popstate",function(){var m=/^#\/(\w+)(?:\/(\w+))?/.exec
 var WZSNAP="";function sig(){try{return JSON.stringify([S.segs,S.cpo||0,S.tw||0,S.wf||0,S.rl||0])}catch(e){return""}}
 function open(){var db0=document.getElementById("db");if(db0&&location.hash!=="#/projetos")db0.hidden=true;st=hasV?1:0;ok[0]=hasV;root.hidden=false;draw()}
 root.addEventListener("pointerdown",function(e){if(e.target.closest&&e.target.closest(".wzpc2"))return;pvPlay()},true);root.addEventListener("input",function(e){if(e.target&&e.target.id==="wzsk"&&PVV&&PVV.duration)PVV.currentTime=e.target.value/1000*PVV.duration});
-window.CutAIWz={ocultar:function(){root.hidden=true;navMark()},passos:function(){return NAMES.map(function(n,i){return{n:n,i:i,ok:!!ok[i],ic:IC[i]}})},inicio:function(){var d0=document.getElementById("db");if(d0)d0.hidden=true;st=0;root.hidden=false;draw()},visivel:function(){return !root.hidden},editor:function(){if(hasV)close()},pronto:function(){return !!(hasV&&V.readyState>0)},abrir:function(i){if(!hasV)return;st=Math.max(1,Math.min(i==null?4:i,ok[3]?4:3));var d0=document.getElementById("db");if(d0)d0.hidden=true;root.hidden=false;draw();try{rtSet()}catch(e){}}};
+window.CutAIWz={ocultar:function(){root.hidden=true;navMark()},passos:function(){return NAMES.map(function(n,i){return{n:n,i:i,ok:!!ok[i],ic:IC[i]}})},inicio:function(){var d0=document.getElementById("db");if(d0)d0.hidden=true;root.hidden=true;navMark();try{q("fi").click()}catch(e){}},visivel:function(){return !root.hidden},editor:function(){if(hasV)close()},pronto:function(){return !!(hasV&&V.readyState>0)},abrir:function(i){if(!hasV)return;st=Math.max(1,Math.min(i==null?4:i,ok[3]?4:3));var d0=document.getElementById("db");if(d0)d0.hidden=true;root.hidden=false;draw();try{rtSet()}catch(e){}}};
 function close(){root.hidden=true;try{rtSet()}catch(e){}navMark();if(GN&&!busy&&!PGLOCK&&!exp&&!(S.au&&S.au.length)){try{freshVideo()}catch(e9){}}clearInterval(pvT);cancelAnimationFrame(pvR);pvStop();var db0=document.getElementById("db");if(db0)db0.hidden=true}
 function setH(v){v=+v;S.leg.pos.cy=Math.max(.05,Math.min(.95,.7-v/100));var e=q("wzhv");if(e)e.textContent=v?Math.abs(v)+"% "+(v>0?"mais alto":"mais baixo"):"padrão";var r=q("wzh");if(r)r.value=v}
 root.addEventListener("click",function(e){var t=e.target.closest("button,.wzdrop");if(!t)return;var id=t.id;
@@ -1089,11 +1089,11 @@ root.addEventListener("drop",function(e){if(!(e.target.closest&&e.target.closest
 q("wzv").onclick=function(){if(!busy&&st>0){st--;draw()}};
 q("wzn").onclick=function(){if(busy||q("wzn").disabled)return;ok[st]=true;if(st===2){st=3;draw();run();return}if(st<4){st++;draw()}};
 var hb=q("wzb");if(!hb){hb=document.createElement("button");hb.id="wzb";hb.type="button";hb.className="acc wzhb";hb.textContent="Assistente";hb.setAttribute("aria-label","Voltar às etapas");q("ex").parentNode.insertBefore(hb,q("ex"))}
-hb.onclick=open;
-var eb=document.createElement("button");eb.type="button";eb.className="btn wzem";eb.textContent="Voltar às etapas";eb.onclick=function(e){e.stopPropagation();open()};
+hb.onclick=function(){q("fi").click()};hb.hidden=true;hb.style.display="none";
+var eb=document.createElement("button");eb.type="button";eb.className="btn wzem";eb.textContent="Voltar às etapas";eb.onclick=function(e){e.stopPropagation();q("fi").click()};eb.hidden=true;eb.style.display="none";
 var em=q("em");if(em)em.appendChild(eb);
-setInterval(function(){if(window.cutaiResumed&&hasV&&!busy){window.cutaiResumed=false;ok[0]=ok[1]=ok[2]=ok[3]=true;st=4;root.hidden=false;draw();return}if(root.hidden||busy)return;if(hasV&&!ok[0]){ok[0]=true;if(st===0){st=1}draw()}else if(!hasV&&ok[0]){ok[0]=false;st=0;draw()}},500);
-open();
+setInterval(function(){if(window.cutaiResumed&&hasV&&!busy){window.cutaiResumed=false;ok[0]=ok[1]=ok[2]=ok[3]=true;root.hidden=true;navMark();return}if(root.hidden||busy)return;if(hasV&&!ok[0]){ok[0]=true;if(st===0){st=1}draw()}else if(!hasV&&ok[0]){ok[0]=false;st=0;draw()}},500);
+root.hidden=true;navMark();/* Fase 13b-2: sem assistente de 6 passos; o editor abre direto */
 /* ===== Zonas seguras (só na tela, nunca no vídeo exportado) ===== */
 var ZS=[{n:"Instagram",t:14,b:35,l:6,r:6},{n:"TikTok",t:13,b:25,l:6,r:18},{n:"Shorts",t:15,b:20,l:6,r:14}],zi=-1,zt=null,zo=document.createElement("div");
 zo.id="zsf";zo.hidden=true;zo.setAttribute("aria-hidden","true");zo.innerHTML='<i class="zt"></i><i class="zb"></i><i class="zl"></i><i class="zr"></i><span class="zlb"></span>';
@@ -2498,3 +2498,9 @@ window.CutAIF12 = {
 })();
 
 })();
+
+/* Fase 13b-2: no editor existe UMA barra (a de ferramentas); a navegação global só aparece fora dele. */
+setInterval(function(){if(window.CutAIMark)window.CutAIMark()},400);
+
+/* Fase 13b-4: Home — "Meus projetos" abre a lista de projetos */
+(function(){var b=document.getElementById("hmp");if(b)b.onclick=function(){var p=document.getElementById("bnp");if(p)p.click()}})();

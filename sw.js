@@ -3,8 +3,8 @@
    index.html / app.js / styles.css / legendas: rede primeiro (a versão nova
    aparece na PRIMEIRA abertura). Fontes e ícones: cache primeiro, e só o
    essencial é pré-carregado (Inter + preset ativo entram no cache no uso). */
-var V = "cutai-v3-fase12-a";
-var CORE = ["./", "index.html", "styles.css", "app.js", "legendas/legendas.js", "legendas-adapter.js", "anim-grid.js", "cloud-sync.js", "fonts/fonts.css", "manifest.webmanifest", "fonts/fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff", "fonts/fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff", "legendas/presets.json", "fonts/fonts/legendas/Poppins/Poppins-ExtraBold.woff", "fonts/fonts/legendas/Poppins/Poppins-Bold.woff"];
+var V = "cutai-v3-fase13-a";
+var CORE = ["./", "index.html", "styles.css", "app.js", "legendas/legendas.js", "legendas-adapter.js", "anim-grid.js", "cloud-sync.js", "fonts/fonts.css", "manifest.webmanifest", "favicon.ico", "apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.svg", "icons/favicon-32.png", "icons/favicon-48.png", "fonts/fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff", "fonts/fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff", "legendas/presets.json", "fonts/fonts/legendas/Poppins/Poppins-ExtraBold.woff", "fonts/fonts/legendas/Poppins/Poppins-Bold.woff"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
     return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () { }); }));
@@ -16,7 +16,7 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 function isCore(u) {
-  return /(^|\/)(index\.html|app\.js|styles\.css|legendas\.js|legendas-adapter\.js|cloud-sync\.js|fonts\.css|manifest\.webmanifest)$/.test(u.pathname) || u.pathname.endsWith("/");
+  return /(^|\/)(index\.html|app\.js|styles\.css|legendas\.js|legendas-adapter\.js|anim-grid\.js|cloud-sync\.js|fonts\.css|manifest\.webmanifest)$/.test(u.pathname) || u.pathname.endsWith("/");
 }
 self.addEventListener("fetch", function (e) {
   var u = new URL(e.request.url);
@@ -37,7 +37,17 @@ self.addEventListener("fetch", function (e) {
     }));
     return;
   }
-  /* fontes, ícones, presets: cache primeiro, rede como fallback */
+  /* ícones (favicon, apple-touch-icon, icons/*): stale-while-revalidate, ignorando ?v= — atualiza em segundo plano */
+  if (/(^\/favicon\.ico$|^\/apple-touch-icon\.png$|\/icons\/)/.test(u.pathname)) {
+    e.respondWith(caches.open(V).then(function (c) {
+      return c.match(e.request, { ignoreSearch: true }).then(function (hit) {
+        var net = fetch(e.request).then(function (r) { if (r && r.ok) c.put(e.request, r.clone()); return r; }).catch(function () { return hit; });
+        return hit || net;
+      });
+    }));
+    return;
+  }
+  /* fontes, presets: cache primeiro, rede como fallback */
   e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (hit) {
     var net = fetch(e.request).then(function (r) {
       if (r && r.ok) { var copy = r.clone(); caches.open(V).then(function (c) { c.put(e.request, copy); }); }
