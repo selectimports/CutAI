@@ -67,7 +67,7 @@
       "@media (prefers-reduced-motion:reduce){.anb canvas{animation:none}}";
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     grid.innerHTML = L.map(function (x) {
-      return '<button type="button" class="anc" data-an="' + x[0] + '" aria-pressed="false"><span class="anb"><canvas width="360" height="200"></canvas></span><small>' + x[1] + "</small></button>";
+      return '<button type="button" class="anc" data-an="' + x[0] + '" aria-pressed="false"><span class="anb"><canvas width="240" height="240"></canvas></span><small>' + x[1] + "</small></button>";
     }).join("");
     Array.prototype.forEach.call(grid.querySelectorAll("[data-an]"), function (b) {
       var cv = b.querySelector("canvas");

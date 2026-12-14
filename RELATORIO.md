@@ -1,4 +1,4 @@
-# CutAI — Fase 13b: assistente removido, Home nova, uma barra no editor, alvos de 44 pt, ícone e nuvem (ENTREGA PARCIAL 5)
+# CutAI — Fase 13b: assistente removido, Home nova, uma barra no editor, alvos de 44 pt, ícone e nuvem (ENTREGA PARCIAL 9)
 
 Data: 2026-12-08. Base: Fase 13 parcial. Sandbox sem rede: nada foi publicado.
 
@@ -15,6 +15,47 @@ Data: 2026-12-08. Base: Fase 13 parcial. Sandbox sem rede: nada foi publicado.
 - Harness principal: todos os cenários rodados em lotes; os que falham são **pré-existentes** e dão resultado idêntico no código original: `abas_editor.abas_ok` (painel Legendas estoura), `alinhamento.grade_ok_390/360`, `sincronia.legenda_rodadas_fora_de_60ms` (11 > 6, depende da máquina) e `blocos_miniaturas.pixels_amarelos_com_selecao` (0 < 20).
 - **Aposentados (testavam o assistente):** `app_unico`, `nav_e_reprocessar`, `assistente_etapas`, `transicoes`, `aviso_legenda`; 38 limites removidos de `limites.json`. `ir_editor` e `pelo_assistente` do harness migrados para o fluxo sem assistente.
 - v3: sem limites de aprovação; comparei com o baseline à mão. Mudaram de propósito: `video_N03`, `N07`, `N12` (assistente). `abas_legenda`/`video_N16` diferem do arquivo salvo, mas a árvore original rodada hoje dá a mesma geometria (abas até 532 px em 390 de tela).
+
+## Tentativa descartada (entrega parcial 5)
+- **Desfazer/refazer na linha do player (prompt §4.4):** testei e voltei atrás. O `place()` reposiciona esses botões no cabeçalho, e na linha do player não cabem junto com o avanço quadro a quadro sem encolher os botões abaixo de 44 pt ou remover o avanço de quadro. Mantidos no topo até haver decisão de produto.
+
+## Acrescentado na entrega parcial 9 (cartões, Home, Mais) — acento mantido em AMARELO (decisão do dono)
+- **Cartões de Animações, Modelos, Efeitos e Estilos:** agora **quadrados**, a demonstração preenche o cartão (canvas 240×240) e o **nome fica embaixo**, sem o contorno de seleção cobrindo o texto. Causa: a classe herdada `.gal` forçava altura/posição de botão de 76 px no `.anc`. Medi a demonstração das 21 animações: só 2 ficam <70% do ciclo com texto visível (69%).
+- **Home em grade de ferramentas:** Legendas automáticas · Cortar silêncios · Melhores momentos · Capa. Cada atalho abre o seletor de vídeo e, ao carregar, entra na ferramenta (teste `tests/f13_home.py`, 4/4 de ponta a ponta).
+- **Achado:** ao esconder a barra global dentro do editor, o painel **Mais** (formato do vídeo, capa com texto, calibração de latência, atalhos, armazenamento, trocar vídeo) ficou **inalcançável**. Agora **Mais** é o último item da barra de ferramentas (que rola na horizontal, itens de 66 px).
+- Auditoria de botões: Home (atalhos abrem o seletor de arquivo: exceções documentadas), Mais 27/28, demais telas sem inertes.
+- Regressão: f12, f11 (36 limites), harness, `f13_layout`, `f13_cores`, `f13_sync`, `f13_topo`, `f13_home` OK.
+- **Ainda não feito:** aparência padrão da legenda (maiúsculas grandes com caixa na palavra), carrossel de modelos dentro da folha "Gerar legendas", lista "Editar legendas" com ▶ e horário, validação no iPhone real.
+
+## Acrescentado na entrega parcial 8 (layout como a referência CapCut)
+Referência: os dois vídeos de gravação de tela do dono (CapCut). Feito:
+- **Topo:** ✕ · 🔍 · pílula de qualidade (**SD/HD/Full HD/2K/4K ▾**, abre a aba Qualidade) · Exportar. Título do projeto, lápis, desfazer e refazer saíram do topo (renomear continua em Projetos).
+- **🔍 Buscar na fala (novo):** busca nas legendas geradas (sem acento, sem diferença de maiúsculas) e leva o vídeo ao trecho. Diálogo `#sq`.
+- **Linha do player:** ⛶ · tempo · ▶ · **desfazer · refazer** (como na referência). O avanço quadro a quadro saiu da linha e foi para o painel **Editar → "Quadro a quadro"** (`#qb2`/`#qf2`).
+- **Barra da legenda selecionada:** ordem e rótulos da referência (‹ Dividir · Estilo · Editar legendas · Duplicar · Excluir · Remover palavras extras · Juntar · Tudo) e agora **rola na horizontal** (sem menu "Mais"); o mesmo vale para a barra do clipe.
+- **Bugs que encontrei no caminho:** (1) id duplicado `hs` (já existia o botão de ajustes) → o novo é `hsq`; (2) o diálogo de busca estava depois dos scripts no HTML, então o botão não funcionava; (3) **laço infinito** no observador da barra (reescrevia `hidden` sem parar) que travava a página — corrigido com `if(!m.hidden)`.
+- Testes novos/ajustados: `tests/f13_topo.py` (topo, qualidade, busca, quadro a quadro, desfazer/refazer); `f12` e `alinhamento` adaptados ao fim do "Mais" (a barra rola); `f13_layout` OK; `f13_botoes` editor 20/20, Editar 47/48 (restante é o botão que abre a aba), Legendas 98/99, 0 inertes.
+- **Ainda diferente da referência (não feito):** cor de destaque (o app usa amarelo do prompt; a referência usa azul-turquesa — decisão de marca pendente), aparência padrão da legenda (referência: maiúsculas grandes com caixa na palavra), cartões de Modelos/Efeitos/Animações (grade quadrada, demonstração maior), folha "Gerar legendas" idêntica (carrossel de modelos e diálogo "Gerando… %"), lista "Editar legendas" com ▶ e horário, Home em grade de ferramentas.
+
+## Acrescentado na entrega parcial 7 (cores e botões)
+- **Cores — causa raiz:** a cor Principal funcionava; **Destaque não aparecia** porque (1) o modelo "Padrão" usa o efeito "escurecer o resto" (`dim`), que não usa cor, e (2) ao escolher Destaque o app gravava `act:{c}` e **apagava o modo** do efeito. Corrigido em `heroAct()`: preserva o efeito e, se ele não usa cor (`none`/`dim`), liga o modo `color` com toast. `aplicarCorAttr` (traço/brilho/sombra/fundo de Destaque) avisa que o estilo só aparece em palavras marcadas com ★.
+- **`tests/f13_cores.py`:** 12 amostras × Principal/Destaque × abas Estilos/Editar (48/48), traço/brilho/sombra/fundo, seletor personalizado e degradê — todos OK (por pixels do canvas e estado). Chromium, não Safari/iPhone.
+- **`tests/f13_botoes.py`:** clica em cada controle de cada tela e acusa os inertes (assinatura = DOM completo + valores de campos + pixels + estado + rolagem + tela cheia). Resultado final: Home 6/6, Editor 20/20, IA 21/21, Editar 46/46, Áudio 46/46, Texto 17/17, Efeitos 35/35, Legendas 99/99, Filtros 34/34, Ajustar 30/31, Qualidade 20/21, Projetos 33/33 (os faltantes são o próprio botão da barra que abre a aba). Exceções documentadas: seletores de arquivo nativos (`#ld`, `#amu`) e `#bni` na Home. Atenção: confirma que **algo mudou**, não que o resultado esteja certo.
+- **Corrigidos por essa auditoria:** **Tela cheia** (iPhone não tem `requestFullscreen` em elementos → tela cheia própria do app, com ✕); **Enviar vazio** na IA agora avisa.
+- Regressão: f12, f11 (36 limites), `f13_layout`, `f13_sync` e todo o harness OK, exceto as pendências antigas (`sincronia`, `blocos_miniaturas`, `cortes_assistente` instável).
+
+## Acrescentado na entrega parcial 6 (a partir do vídeo gravado no iPhone)
+O vídeo `ScreenRecording_12-09-2026_22-52-38_1.mp4` mostrou que o zip publicado é exatamente a versão da parcial 5 (arquivos idênticos) e trouxe problemas que os testes de laboratório não pegam:
+- **Bateria:** 30% → 18% em ~2 min 10 s de gravação. Medi no laboratório quem desenhava sem parar: a timeline (`tl`) e o preview principal (`c`) redesenhavam a ~19–48×/s mesmo **parados**; as prévias animadas dos cartões rodavam também com o vídeo tocando.
+  - Novo: o laço principal roda a cada 250 ms quando o app está parado e sem toque por 0,7 s (preview principal: de ~48 para 0 redesenhos/s parado). Mantém 60 fps com vídeo tocando, exportando, gerando ou com toque recente.
+  - Novo: as prévias animadas pausam com o vídeo tocando ou o app em segundo plano, a ~7 fps e no máx. 2 por quadro.
+  - Não mexi no custo do desenho **tocando** (timeline ≈ 19 retângulos por quadro); fica para quando houver medição no aparelho.
+- **Atraso da legenda — nota:** o app já alinha cada palavra ao 1º pico de energia do áudio (`snapW`). O atraso no aparelho tende a ser a latência de saída de áudio do iPhone, que a calibração "Latência do áudio" corrige só na prévia. Por isso a folha de sincronia agora explica a diferença e tem o botão "Calibrar latência do áudio (só prévia)".
+- **Atraso da legenda:** tentei medir pelo próprio vídeo (início da fala × troca da legenda); o resultado ficou ruidoso e **não afirmo um número**. Em vez de adivinhar, entrou o controle **Sincronia da legenda** (Mais cedo / Mais tarde, 50 ms por toque) na aba Legendas → Gerar. Desloca todas as palavras, preserva estilos por palavra, entra no desfazer e fica salvo no projeto. Teste: `tests/f13_sync.py`.
+- **Cartões de Animações/Efeitos "pretos":** no vídeo, vários cartões aparecem vazios no instante da captura. Em parte é o ciclo da demonstração (animações de entrada começam sem texto); o texto de demonstração também é pequeno dentro da faixa preta. **Não alterei** os cartões; fica pendente (visual dos cartões, prompt §4.5).
+- **Barra do Safari:** o vídeo mostra o app aberto no Safari, com a barra flutuante cobrindo a parte de baixo (botões "Dividir/Estilo/Trechos/Mais" ficam atrás dela). Aberto como app da Tela de Início (PWA) não há barra. Ainda não tratei o layout para o Safari com barra.
+- **Cores e cortes:** não consegui reproduzir. Preciso saber qual cor foi tocada (Principal ou Destaque, em qual aba) e em que ponto o corte falha.
+- Regressão: f12 e f11 sem falhas; harness (todos os cenários) sem novas falhas; `f13_layout` OK nos 4 tamanhos; `f13_sync` OK.
 
 ## Acrescentado na entrega parcial 5
 - **Cartão de projeto:** removido o botão "Assistente", que abriria um assistente que já não aparece (era um botão quebrado). Rótulo de acessibilidade do botão de IA não menciona mais "assistente".

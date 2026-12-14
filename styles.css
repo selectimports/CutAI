@@ -762,4 +762,72 @@ html:not(.ed) #app:has(#em:not([hidden])) #pw2{display:none!important}
 #db .dt{flex-wrap:wrap}
 #db .dt input{flex:1 1 100%;order:-1;height:44px}
 #db .dt select{flex:1 1 auto;min-width:0;height:44px}
-#sd .danger{color:#ff8a80;box-shadow:inset 0 0 0 1px rgba(255,138,128,.45);background:transparent}#sd button{min-height:48px;width:100%;margin-top:var(--sp-2)}
+#sd .danger{color:var(--dg,var(--rd,#ff8a80));box-shadow:inset 0 0 0 1px currentColor;background:transparent}#sd button{min-height:48px;width:100%;margin-top:var(--sp-2)}
+
+/* Fase 13b: controle de sincronia da legenda */
+.gsync{align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.gsync .syb{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 100%;justify-content:space-between}
+.gsync .syb .btn{flex:1 1 0;min-height:44px}.gsync #syV{min-width:92px;text-align:center;font-size:var(--fs-sm,13px);color:var(--mu)}
+
+/* Fase 13b: tela cheia do app (iPhone não tem a API nativa para elementos) */
+html.pfs #sw{position:fixed;inset:0;margin:auto;z-index:95;width:min(100vw,56.25dvh);height:min(100dvh,177.78vw);max-width:none;border-radius:0;box-shadow:none}
+html.pfs body{overflow:hidden}
+#gfx{display:none;position:absolute;top:calc(8px + env(safe-area-inset-top,0px));right:8px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;align-items:center;justify-content:center}
+html.pfs #gfx{display:flex}
+html.pfs #h,html.pfs #nv,html.pfs #pw2,html.pfs #bn,html.pfs #ct,html.pfs #tlw,html.pfs #pn,html.pfs #fab{visibility:hidden}
+html.pfs,html.pfs body{background:#000}
+html.pfs body::before{content:"";position:fixed;inset:0;background:#000;z-index:90}
+
+/* Fase 13b-5: topo e linha do player como na referência (mobile) */
+@media (max-width:899.98px){
+  #h>*{display:none!important}
+  #h>#hm,#h>#hsq,#h>#hq,#h>#ex{display:inline-flex!important;align-items:center;justify-content:center;flex:none}
+  #h #hm{order:0}#h #hsq{order:1;width:44px;height:44px}#h #hq{order:3;margin-left:auto;min-height:36px;height:36px;padding:0 var(--sp-3);border-radius:var(--r2);background:var(--s2);color:var(--tx);font-size:var(--fs-sm,13px);font-weight:600;width:auto}#h #ex{order:4;margin-left:var(--sp-2)}
+  #fb,#ff{display:none!important}
+  #fs #un,#fs #re{display:grid;place-items:center;width:46px;height:46px;color:var(--tx)}
+  #fs #re{order:2}
+}
+.sqd{width:min(92vw,520px);max-height:80dvh;background:var(--sf);color:var(--tx);border:1px solid var(--bd);border-radius:var(--r3,16px);padding:var(--sp-3)}
+.sqd::backdrop{background:rgba(0,0,0,.6)}
+.sqh{display:flex;gap:var(--sp-2);align-items:center}.sqh input{flex:1;min-width:0;height:44px;border-radius:var(--r2);border:1px solid var(--bd);background:var(--s2);color:var(--tx);padding:0 var(--sp-3);font-size:var(--fs-base)}
+#sql{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-3);max-height:56dvh;overflow:auto}
+.sqr{display:flex;gap:var(--sp-3);align-items:center;min-height:48px;text-align:left;border-radius:var(--r2);background:transparent;color:var(--tx);padding:0 var(--sp-2)}.sqr b{color:var(--mu);font-variant-numeric:tabular-nums;min-width:42px}
+#h #hq{position:relative}#h #hq::before{content:"";position:absolute;inset:-4px -4px}
+#ctc button{line-height:1.1;text-align:center}#ctc button:not(#cc0){padding-inline:2px}
+
+/* Fase 13b: barras contextuais (legenda e clipe selecionados) rolam na horizontal, como na referência */
+@media(max-width:899.98px){
+  #app.selc #ctc,#ctx{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;justify-content:flex-start}
+  #ctc::-webkit-scrollbar,#ctx::-webkit-scrollbar{display:none}
+  #ctc button,#ctx button{flex:0 0 76px;min-width:76px}
+  #ctc button#cc0,#ctx button#cx3{flex:0 0 48px;min-width:48px;position:sticky;left:0;z-index:1;background:var(--sf)}
+  #ctc #ctm,#ctx #ctxm{display:none!important}
+}
+@media(max-width:899.98px){
+  #app.selc #ctc button,#app #ctx button{flex:0 0 78px!important;min-width:78px!important;max-width:78px;white-space:normal;font-size:var(--fs-label)}
+  #app.selc #ctc button#cc0,#app #ctx button#cx3{flex:0 0 48px!important;min-width:48px!important;max-width:48px}
+  #app.selc #ctc{overflow-x:auto!important}
+}
+
+/* Fase 13b: cartões de Animações — quadrados, com o nome EMBAIXO (a classe .gal herdada os deformava e o contorno cobria o nome) */
+#angrid.gal{padding:var(--sp-2) 0;gap:var(--sp-3) var(--sp-2)}
+#angrid .anc{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px;background:none;border:0;box-shadow:none;padding:0;overflow:visible;border-radius:0}
+#angrid .anc small{position:static;opacity:.85;font-size:var(--fs-label);white-space:normal;line-height:1.15;min-height:2.3em;text-align:center;overflow:visible}
+#angrid .anc[aria-pressed=true]{border:0;box-shadow:none}
+#angrid .anc[aria-pressed=true] .anb{border-color:var(--ac)}
+#angrid .anb{background:var(--well);border-radius:var(--r2)}
+
+/* Fase 13b: cartões de Modelos/Efeitos/Estilos — imagem QUADRADA preenchendo o cartão e nome EMBAIXO (como a referência) */
+.pa[data-p=cp] .gal button:has(canvas){height:auto;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:0;background:none;border:0;box-shadow:none;overflow:visible}
+.pa[data-p=cp] .gal button:has(canvas) canvas{width:100%;height:auto;aspect-ratio:1;object-fit:fill;border-radius:var(--r2);background:var(--well);border:2px solid transparent;box-sizing:border-box}
+.pa[data-p=cp] .gal button:has(canvas)[aria-pressed=true]{border:0;box-shadow:none}
+.pa[data-p=cp] .gal button:has(canvas)[aria-pressed=true] canvas{border-color:var(--ac)}
+.pa[data-p=cp] .gal button:has(canvas) small{position:static;opacity:.85;text-align:center;white-space:normal;line-height:1.15;min-height:2.3em;font-size:var(--fs-label)}
+.pa[data-p=cp] .gal{row-gap:var(--sp-3)}
+
+/* Fase 13b: Home — grade de ferramentas */
+#em .htl{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2);width:100%;max-width:320px;margin-top:var(--sp-2)}
+#em .htl button{max-width:none;min-height:84px;flex-direction:column;gap:6px;display:flex;align-items:center;justify-content:center;background:var(--s2);color:var(--tx);border:0;border-radius:var(--r3,16px);font-size:var(--fs-sm,13px);font-weight:600;padding:var(--sp-2);text-align:center;line-height:1.15}
+#em .htl svg.i{width:24px;height:24px}
+/* Fase 13b: a barra de ferramentas rola na horizontal e cada item mantém largura de toque */
+@media(max-width:899.98px){#nv{overflow-x:auto;scrollbar-width:none}#nv::-webkit-scrollbar{display:none}#nv button{flex:0 0 66px;min-width:66px}}
