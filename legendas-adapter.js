@@ -59,6 +59,7 @@
     if (ov.B != null) P.B = ov.B;
     if (ov.box !== undefined) P.box = ov.box;
     if (ov.act !== undefined) P.act = ov.act;
+    if (ov.aln !== undefined) P.aln = ov.aln;
     ["base", "hero", "sm", "pre", "post", "alt", "num"].forEach(function (role) {
       if (ov[role]) { P.st[role] = P.st[role] || {}; Object.keys(ov[role]).forEach(function (k) { P.st[role][k] = ov[role][k]; }); }
     });
@@ -100,7 +101,7 @@
      O id efetivo carrega o hash do estilo: mesmo preset + estilo diferente =
      id diferente = layout novo. Não toca no motor. */
   function styleHash(P) {
-    var s = JSON.stringify([P.st, P.box, P.act, P.vars, P.hold, P.lead, P.out, P.xf, P.jit, P.cyc, P.layout, P.fit, P.gap, P.maxh, P.pick, P.v, P.stag, P.scrim, P.scrimMax, P.B, P.per]);
+    var s = JSON.stringify([P.st, P.box, P.act, P.vars, P.hold, P.lead, P.out, P.xf, P.jit, P.cyc, P.layout, P.fit, P.gap, P.maxh, P.pick, P.v, P.stag, P.scrim, P.scrimMax, P.B, P.per, P.aln]);
     var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0;
     return (h >>> 0).toString(36);
   }

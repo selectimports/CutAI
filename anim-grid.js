@@ -43,21 +43,15 @@
     })();
   }
   function init() {
-    var sel = document.getElementById("edan"); if (!sel) return;
-    /* O <select> tem de aceitar qualquer modo do motor (não só os 21 da grade):
-       sem isto, sel.value = "fairy" (ou "letters", de um preset) não casa com
-       nenhuma <option> e o valor volta a "" — e o change aplicaria an="". */
-    try {
-      var all = (window.Legendas && Legendas.anims) || L;
-      sel.innerHTML = all.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + "</option>"; }).join("");
-    } catch (e) {}
+    /* Refinamento Fase 14: o <select id="edan"> saiu (zero seletor nativo);
+       a grade aplica via window.CutAIApplyAnim e marca pelo preset efetivo. */
     var grid = document.getElementById("angrid");
     if (grid && grid.querySelector("[data-an]")) return; /* já construída */
     if (!grid) {
       grid = document.createElement("div");
       grid.id = "angrid"; grid.className = "angrid";
       grid.setAttribute("role", "listbox"); grid.setAttribute("aria-label", "Animações");
-      sel.parentNode.insertBefore(grid, sel.nextSibling);
+      document.querySelector('.pa[data-p="cp"]').appendChild(grid);
     }
     var css = ".angrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 4px}" +
       ".anc{display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}" +
@@ -74,13 +68,20 @@
       if (cv) staticPaint(cv, b.dataset.an);
     });
     liveInit(grid);
-    function mark() { [].forEach.call(grid.children, function (b) { b.setAttribute("aria-pressed", b.dataset.an === sel.value ? "true" : "false"); }); }
+    function atual() {
+      try {
+        var leg = window.__cutaiT && window.__cutaiT.leg();
+        var P = leg && window.CutAILeg && CutAILeg.effectivePreset(leg);
+        return (P && P.st && P.st.base && P.st.base.an) || null;
+      } catch (e) { return null; }
+    }
+    function mark() { var a = atual(); [].forEach.call(grid.children, function (b) { b.setAttribute("aria-pressed", b.dataset.an === a ? "true" : "false"); }); }
     grid.addEventListener("click", function (e) {
       var b = e.target.closest("[data-an]"); if (!b) return;
-      sel.value = b.dataset.an; sel.dispatchEvent(new Event("change", { bubbles: true })); mark();
+      if (window.CutAIApplyAnim) window.CutAIApplyAnim(b.dataset.an);
+      mark(); setTimeout(mark, 120);
     });
-    sel.addEventListener("change", mark);
-    new MutationObserver(mark).observe(sel, { attributes: true }); setInterval(mark, 1500); mark();
+    setInterval(mark, 1500); mark();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
