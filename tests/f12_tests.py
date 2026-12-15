@@ -245,10 +245,13 @@ JS_GRADE_ANIM = r"""async (id)=>{
 def cen_grade_animacoes(b):
     """(Adendo 3) A grade de Animações mostra as 21 animações do zip, cada uma
     com canvas e prévia AO VIVO do motor (pixels mudam em 600 ms); clicar num
-    card aplica a animação (preset efetivo + #edan). Checa também a grade de
+    card aplica a animação (preset efetivo + card selecionado; o seletor
+    nativo #edan foi removido no refinamento da Fase 14). Checa também a grade de
     Efeitos (12) e a de Modelos (45)."""
     pg, erros, _ = editor(b)
     pg.click('[data-tab="cp"]')
+    # Fase 14: tocar em Legendas abre a barra de submenu (como na referência); entra por "Legendas automáticas"
+    pg.click('#f14sub button[data-i="0"]')
     pg.wait_for_timeout(600)
     pg.click('#csub [data-u="a"]')
     pg.wait_for_timeout(1200)
@@ -263,9 +266,7 @@ def cen_grade_animacoes(b):
     out["aplicar"] = pg.evaluate("""()=>{
       const leg = window.__cutaiT.leg();
       const P = CutAILeg.effectivePreset(leg);
-      const sel = document.getElementById("edan");
       return {an: (P && P.st && P.st.base && P.st.base.an) || null,
-              edan: sel ? sel.value : null,
               pressed: (document.querySelector('#angrid [data-an="fairy"]')||{}).getAttribute ? document.querySelector('#angrid [data-an="fairy"]').getAttribute("aria-pressed") : null};
     }""")
     out["erros"] = H.relevantes(erros)
@@ -273,7 +274,7 @@ def cen_grade_animacoes(b):
     out["grade_ok"] = (not out["falta"] and len(out["cards"]) == 21
         and all((v.get("diff") or 0) > 100 for v in out["animam"].values())
         and out["fx_total"] == 12 and out["modelos_total"] == 45
-        and out["aplicar"].get("an") == "fairy" and out["aplicar"].get("edan") == "fairy")
+        and out["aplicar"].get("an") == "fairy" and out["aplicar"].get("pressed") == "true")
     return out
 
 JS_ABA = r"""()=>{
@@ -324,6 +325,8 @@ def cen_folha_legendas(b):
     na prévia com caixa tracejada."""
     pg, erros, _ = editor(b)
     pg.click('[data-tab="cp"]')
+    # Fase 14: tocar em Legendas abre a barra de submenu (como na referência); entra por "Legendas automáticas"
+    pg.click('#f14sub button[data-i="0"]')
     pg.wait_for_timeout(600)
     out = {}
     out["abas"] = {}

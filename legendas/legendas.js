@@ -162,9 +162,9 @@ function layout(c, P, grp, W, H, o) {
     var st = R[role], dig = /\d/.test(grp[i].w);
     if (R.num && dig && (lay !== "stack" || role === "hero")) { st = R.num; role = "num" }
     if (st.i === "rand") st = merge(st, { i: hash(seed * 7 + i + (role === "pre" ? 1 : 2)) > .55 ? 1 : 0 });
-    var txt = st.tt === "u" ? grp[i].w.toUpperCase() : st.tt === "l" ? grp[i].w.toLowerCase() : grp[i].w;
+    var txt = st.tt === "u" ? grp[i].w.toUpperCase() : st.tt === "l" ? grp[i].w.toLowerCase() : st.tt === "t" ? grp[i].w.charAt(0).toUpperCase() + grp[i].w.slice(1).toLowerCase() : grp[i].w;
     var sz = st.z * B, font = fontStr(st, sz), ls = st.ls * sz;
-    words.push({ i: i, src: grp[i], role: role, st: st, txt: txt, sz: sz, font: font, ls: ls, w: tw(c, txt, font, ls), cap: capRatio(c, st) * sz, desc: /[gjpqyçÇ,;()@]/.test(txt), sp: st.sp * sz + Math.max(0, st.ls * sz) + ((st.s || st.s2) ? Math.max(st.s ? st.s.w : 0, st.s2 ? st.s2.w : 0) * sz * 1.4 : 0) });
+    words.push({ i: i, src: grp[i], role: role, st: st, txt: txt, sz: sz, font: font, ls: ls, w: tw(c, txt, font, ls) * (st.sx || 1), cap: capRatio(c, st) * sz, desc: /[gjpqyçÇ,;()@]/.test(txt), sp: st.sp * sz + Math.max(0, st.ls * sz) + ((st.s || st.s2) ? Math.max(st.s ? st.s.w : 0, st.s2 ? st.s2.w : 0) * sz * 1.4 : 0) });
   }
   /* largura útil: desconta contorno, sobra da animação (pop) e preenchimento da caixa */
   var ov = P.act && P.act.sc ? P.act.sc : 1, msw = 0, msz = 0;
@@ -186,20 +186,24 @@ function layout(c, P, grp, W, H, o) {
   /* escala para caber */
   var k = 1, wmax = 0, wk = 0; lines.forEach(function (l) { wmax = Math.max(wmax, l.w); l.ws.forEach(function (w) { wk = Math.max(wk, w.w) }) });
   if (wmax > maxW) k = maxW / wmax; k = Math.max(k, .12);
+  /* Curvo real: reserva a flecha do arco na altura (caixa de seleção e
+     margens não mentem; cv ausente/0 = layout antigo, pixel-idêntico). */
+  var cvAbs = 0; words.forEach(function (w) { cvAbs = Math.max(cvAbs, Math.abs(w.st.cv || 0)) });
+  var curveA = cvAbs * B * .9;
   /* posição vertical */
   var yc = [0], j;
   for (j = 1; j < lines.length; j++) {
     var pv = lines[j - 1], cu = lines[j], stc = R[cu.role] || R.base;
     var gb = stc.gb != null ? stc.gb : (P.gap != null ? P.gap : .22); /* Fase 11: padrão 0.12 -> 0.22; gb explícito do preset prevalece */
     if (cu.role === pv.role && P.lgap != null) gb = P.lgap; else if (cu.role === pv.role && stc.gb == null) gb = .12; /* Fase 11: mesmo papel 0.08 -> 0.12 */
-    yc[j] = yc[j - 1] + pv.cap / 2 + cu.cap / 2 + gb * B + (gb > 0 ? (pv.desc ? .2 * pv.sz : .03 * pv.sz) : 0);
+    yc[j] = yc[j - 1] + pv.cap / 2 + cu.cap / 2 + gb * B + curveA * .55 + (gb > 0 ? (pv.desc ? .2 * pv.sz : .03 * pv.sz) : 0);
   }
   var Hn = yc[lines.length - 1] - yc[0] + (lines[0].cap + lines[lines.length - 1].cap) / 2, maxHh = H * (P.maxh || .34);
   if (Hn * k > maxHh) k = Math.max(.12, maxHh / Hn);
   var an = 0, ac = 0; lines.forEach(function (l, j2) { if (l.role === "hero" || l.role === "num") { an += yc[j2]; ac++ } });
   var anchor = ac ? an / ac : (yc[0] + yc[lines.length - 1]) / 2;
   var top = 1e9, bot = -1e9;
-  lines.forEach(function (l, j2) { l.yc = cy + (yc[j2] - anchor) * k; top = Math.min(top, l.yc - l.cap * k / 2); bot = Math.max(bot, l.yc + l.cap * k / 2) });
+  lines.forEach(function (l, j2) { l.yc = cy + (yc[j2] - anchor) * k; top = Math.min(top, l.yc - l.cap * k / 2 - curveA * k); bot = Math.max(bot, l.yc + l.cap * k / 2 + curveA * k) });
   var sh = 0, mt = H * .05, mb = H * .94; if (bot > mb) sh = mb - bot; if (top + sh < mt) sh = mt - top;
   lines.forEach(function (l) { l.yc += sh; l.base = l.yc + l.cap * k / 2 });
   /* posição horizontal */
@@ -210,16 +214,27 @@ function layout(c, P, grp, W, H, o) {
     var stl = R[l.role] || R.base, al = stl.al || "c", lw = l.w * k, x0;
     if (al === "rand") { var r = hash(seed * 3 + (l.role === "pre" ? 1 : 2)); al = r < .4 ? "l" : r < .78 ? "r" : "c" }
     var hw = hrr - hl, ox = (stl.ox || 0) * hw;
-    if ((l.role === "pre" || l.role === "post") && al === "l") x0 = hl + ox;
+    l.gapMul = 1;
+    if (P.aln) { /* Espaçamento: alinhamento do bloco (override do usuário) */
+      var bl = cx - wmax * k / 2, br = cx + wmax * k / 2;
+      if (P.aln === "l" || P.aln === "j") x0 = bl;
+      else if (P.aln === "r") x0 = br - lw;
+      else x0 = cx - lw / 2;
+      if (P.aln === "j" && l.ws.length > 1) {
+        var gsum = 0; l.ws.forEach(function (w, j3) { if (j3 < l.ws.length - 1) gsum += Math.min(w.sp, l.ws[j3 + 1].sp) * k });
+        if (gsum > 0 && lw < wmax * k) l.gapMul = 1 + (wmax * k - lw) / gsum;
+      }
+    }
+    else if ((l.role === "pre" || l.role === "post") && al === "l") x0 = hl + ox;
     else if ((l.role === "pre" || l.role === "post") && al === "r") x0 = hrr - lw + ox;
     else x0 = cx - lw / 2 + ox;
     x0 = cl(x0, mg, Math.max(mg, W - mg - lw));
     var x = x0; l.x0 = x0;
     l.ws.forEach(function (w, j2) {
-      w.cx = x + w.w * k / 2; w.base = l.base; w.k = k; w.line = l; x += w.w * k + (j2 < l.ws.length - 1 ? Math.min(w.sp, l.ws[j2 + 1].sp) * k : 0);
+      w.cx = x + w.w * k / 2; w.base = l.base; w.k = k; w.line = l; x += w.w * k + (j2 < l.ws.length - 1 ? Math.min(w.sp, l.ws[j2 + 1].sp) * k * (l.gapMul || 1) : 0);
       bb.x0 = Math.min(bb.x0, w.cx - w.w * k / 2); bb.x1 = Math.max(bb.x1, w.cx + w.w * k / 2);
     });
-    bb.y0 = Math.min(bb.y0, l.yc - l.cap * k / 2); bb.y1 = Math.max(bb.y1, l.base + (l.desc ? .22 * l.sz * k : 0));
+    bb.y0 = Math.min(bb.y0, l.yc - l.cap * k / 2 - curveA * k); bb.y1 = Math.max(bb.y1, l.base + (l.desc ? .22 * l.sz * k : 0) + curveA * k);
   });
   var lsum = 0; words.forEach(function (w) { lsum += lumOf(w.st.c) }); var V = { words: words, lines: lines, k: k, B: B, bb: bb, cx: cx, cy: cy, seed: seed, light: lsum / words.length > .5, col: (function () { var h = words.filter(function (w) { return w.role === "hero" || w.role === "num" })[0] || words[0]; return Array.isArray(h.st.c) ? h.st.c[0] : h.st.c })() };
   if (LCN >= 24) { LC = {}; LCN = 0 } LC[key] = V; LCN++; return V;
@@ -295,7 +310,8 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
   c.save(); c.globalAlpha = cl(a, 0, 1);
   var px = w.dcx + S.dx * k, py = w.base - cap / 2 + S.dy * k;
   if (S.mk) { c.beginPath(); c.rect(w.dcx - wpx / 2 - sz * .3, w.base - sz * 1.02, wpx + sz * .6, sz * 1.45); c.clip() }
-  c.translate(px, py); if (S.rot || st.rot) c.rotate((S.rot + (st.rot || 0)) * Math.PI / 180); c.scale(sc * (S.sx == null ? 1 : S.sx), sc);
+  var sxv = st.sx || 1;
+  c.translate(px, py); if (S.rot || st.rot) c.rotate((S.rot + (st.rot || 0)) * Math.PI / 180); c.scale(sc * (S.sx == null ? 1 : S.sx) * sxv, sc);
   var x0 = -wpx / 2, y0 = cap / 2;
   if (S.wp < 1) { c.beginPath(); c.rect(x0 - sz * .3, -sz * 1.2, (wpx + sz * .6) * S.wp, sz * 2.6); c.clip() }
   if (Array.isArray(fill)) { var gr = c.createLinearGradient(0, -cap * .62, 0, cap * .62 + (w.desc ? sz * .18 : 0)); gr.addColorStop(0, fill[0]); gr.addColorStop(1, fill[1]); solid = fill[0]; fill = gr }
@@ -307,29 +323,51 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
   if (act && actK > 0 && act.mode === "fire") gl = { c: "#ff8c1a", b: .45 + .15 * Math.sin(t * 11) };
   else if (act && actK > 0 && act.mode === "neon") gl = { c: (act.c && typeof act.c === "string" ? act.c : "#59e0ff"), b: .6 };
   if (!shd && bst > .3 && lightFill && !gl && !st.s) shd = AUTOSH;
-  else if (shd && bst > 0) shd = { c: scaleA(shd.c, 1 + bst * .8), b: shd.b * (1 + bst * .5), y: shd.y, x: shd.x };
-  if (S.bl > .6 && !useF) {
+  else if (shd && bst > 0) shd = { c: scaleA(shd.c, 1 + bst * .8), b: shd.b * (1 + bst * .5), y: shd.y, x: shd.x, o: shd.o };
+  if (S.bl > .6 && !useF && !st.cv) {
     c.shadowColor = typeof solid === "string" ? solid : "#fff"; c.shadowBlur = S.bl * k * DS * 2; c.shadowOffsetX = 3000; c.fillStyle = fill; dt(c, w.txt, x0 - 3000 / dsw, y0, font, ls, false);
     c.restore(); return;
   }
   /* modo letra a letra (animação 'letters' ou cor que muda no meio da palavra) */
-  var tailOn = st.tail && typeof fill === "string", perChar = S.lt != null || tailOn, chars = null, offs = null, tailAt = 1e9;
+  var tailOn = st.tail && typeof fill === "string", perChar = S.lt != null || tailOn || !!st.cv, chars = null, offs = null, chw = null, tailAt = 1e9;
   if (perChar) {
-    chars = Array.from(w.txt); offs = []; var q; for (q = 0; q < chars.length; q++) offs.push(q ? rawW(c, chars.slice(0, q).join(""), font, ls) : 0);
+    chars = Array.from(w.txt); offs = []; chw = []; var q;
+    for (q = 0; q < chars.length; q++) { offs.push(q ? rawW(c, chars.slice(0, q).join(""), font, ls) : 0); chw.push(rawW(c, chars[q], font, 0)); }
     if (tailOn) tailAt = Math.ceil(chars.length * (st.tail.r == null ? .5 : st.tail.r));
   }
-  function put(stroke) {
-    if (!perChar) { dt(c, w.txt, x0, y0, font, ls, stroke); return }
+  /* Curvo real por letra: arco parabólico da LINHA inteira (centro da linha
+     = topo do arco), letra girada pela derivada. cv>0 arqueia para cima,
+     cv<0 para baixo; amplitude limitada para não virar ferradura. */
+  function curveOf(i) {
+    if (!st.cv) return null;
+    var half = Math.max(1, w.lineHalf || wpx / 2);
+    var centerPost = x0 + (offs[i] + chw[i] / 2) * sxv;
+    var u = cl(((w.dcx || w.cx) - (w.lineCx || w.cx) + centerPost) / half, -1, 1);
+    var A = st.cv * Math.min(half * .55, sz * 1.15);
+    return { dy: -A * (1 - u * u), ang: Math.atan(2 * A * u / half) };
+  }
+  function put(stroke, karaokePr) {
+    if (!perChar) { dt(c, w.txt, x0 / sxv, y0, font, ls, stroke); return }
     var n = chars.length, i, base = c.globalAlpha, fs = c.fillStyle;
     for (i = 0; i < n; i++) {
       var loc = S.lt != null ? cl((S.lt - (i / n) * .55) / .45, 0, 1) : 1; if (loc <= 0) continue;
+      if (karaokePr != null && (offs[i] + chw[i] / 2) * sxv > wpx * karaokePr) continue;
       var e = EA.out5(loc);
       if (!stroke && tailOn) c.fillStyle = i >= tailAt ? st.tail.c : fill;
-      c.globalAlpha = base * Math.min(1, loc * 3); dt(c, chars[i], x0 + offs[i], y0 + (S.lt != null ? (1 - e) * .5 * sz : 0), font, ls, stroke);
+      if (karaokePr != null) c.fillStyle = act.c;
+      c.globalAlpha = base * Math.min(1, loc * 3);
+      var yy = y0 + (S.lt != null ? (1 - e) * .5 * sz : 0), cvv = curveOf(i);
+      if (cvv) {
+        c.save();
+        c.translate(x0 / sxv + offs[i] + chw[i] / 2, yy + cvv.dy);
+        c.rotate(cvv.ang);
+        dt(c, chars[i], -chw[i] / 2, 0, font, ls, stroke);
+        c.restore();
+      } else dt(c, chars[i], x0 / sxv + offs[i], yy, font, ls, stroke);
     }
     c.globalAlpha = base; c.fillStyle = fs;
   }
-  function sdw(d) { c.shadowColor = d.c; c.shadowBlur = d.b * sz * dsw; c.shadowOffsetY = d.y * sz * dsw; c.shadowOffsetX = (d.x || 0) * sz * dsw }
+  function sdw(d) { c.shadowColor = d.o == null ? d.c : scaleA(d.c, d.o); c.shadowBlur = (d.b || 0) * sz * dsw; c.shadowOffsetY = (d.y || 0) * sz * dsw; c.shadowOffsetX = (d.x || 0) * sz * dsw }
   function nosh() { c.shadowColor = "transparent"; c.shadowBlur = 0; c.shadowOffsetY = 0; c.shadowOffsetX = 0 }
   c.lineJoin = "round"; c.miterLimit = 2;
   if (st.s2) { c.lineWidth = st.s2.w * sz * 2; c.strokeStyle = st.s2.c; if (shd) sdw(shd); put(true); nosh() }
@@ -356,6 +394,11 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
       c.beginPath(); c.moveTo(_sx - _sr, _sy); c.lineTo(_sx + _sr, _sy); c.moveTo(_sx, _sy - _sr); c.lineTo(_sx, _sy + _sr); c.stroke();
     }
     c.restore();
+  }
+  if (act && act.mode === "karaoke" && perChar && st.cv) {
+    var wd2 = w.src, pr2 = cl((t - wd2.s) / Math.max(.12, wd2.e - wd2.s), 0, 1); if (act.keep && t > wd2.e) pr2 = 1;
+    var kk2 = act.keep ? (t >= wd2.s ? 1 : 0) : actK;
+    if (pr2 > 0 && kk2 > 0) { c.save(); c.globalAlpha = c.globalAlpha * kk2; put(false, pr2); c.restore(); }
   }
   if (act && act.mode === "karaoke" && !perChar) {
     var wd = w.src, pr = cl((t - wd.s) / Math.max(.12, wd.e - wd.s), 0, 1); if (act.keep && t > wd.e) pr = 1;
@@ -455,9 +498,9 @@ function draw(c, P, grp, t, W, H, o) {
   }
   L.lines.forEach(function (l) {
     var ws = l.ws, m = ws.length, sc = [], tot = 0, i, r;
-    for (i = 0; i < m; i++) { r = 1; if (act && act.sc > 1) r = 1 + (act.sc - 1) * actK[ws[i].i]; sc.push(r); tot += ws[i].w * L.k * r + (i < m - 1 ? Math.min(ws[i].sp, ws[i + 1].sp) * L.k : 0) }
+    for (i = 0; i < m; i++) { r = 1; if (act && act.sc > 1) r = 1 + (act.sc - 1) * actK[ws[i].i]; sc.push(r); tot += ws[i].w * L.k * r + (i < m - 1 ? Math.min(ws[i].sp, ws[i + 1].sp) * L.k * (l.gapMul || 1) : 0) }
     var x = l.x0 + l.w * L.k / 2 - tot / 2;
-    for (i = 0; i < m; i++) { ws[i].dcx = x + ws[i].w * L.k * sc[i] / 2; x += ws[i].w * L.k * sc[i] + (i < m - 1 ? Math.min(ws[i].sp, ws[i + 1].sp) * L.k : 0) }
+    for (i = 0; i < m; i++) { ws[i].dcx = x + ws[i].w * L.k * sc[i] / 2; ws[i].lineCx = l.x0 + l.w * L.k / 2; ws[i].lineHalf = Math.max(1, l.w * L.k / 2); x += ws[i].w * L.k * sc[i] + (i < m - 1 ? Math.min(ws[i].sp, ws[i + 1].sp) * L.k * (l.gapMul || 1) : 0) }
   });
   var cur = -1; for (j = 0; j < n; j++) if (L.words[j].src.s <= t + .001) cur = j;
   if (act && act.mode === "pill" && cur >= 0) {

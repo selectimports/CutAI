@@ -150,7 +150,7 @@ input.sw:checked{background:var(--ac)}input.sw:checked:after{background:var(--on
 .cp input[type=text]{width:84px;height:34px;padding:0 var(--sp-2);font:500 var(--fs-sm) ui-monospace,monospace;text-transform:uppercase}
 .gr{gap:var(--sp-3);padding:var(--sp-2) var(--sp-3)}.gr .tc{min-width:34px;color:var(--mu);font:500 var(--fs-sm) ui-monospace,monospace}
 .gr input{flex:1;height:36px;padding:0 var(--sp-3);font-size:var(--fs-base);background:var(--sf)}#gl{max-height:320px;overflow:auto}.fi{padding:var(--sp-3)}
-#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;max-width:90vw;z-index:9;padding:var(--sp-3) var(--sp-4);border-radius:var(--r2);background:var(--dk-s3);color:var(--dk-tx);border:1px solid var(--dk-bd);font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;max-width:90vw;z-index:9;pointer-events:none;padding:var(--sp-3) var(--sp-4);border-radius:var(--r2);background:var(--dk-s3);color:var(--dk-tx);border:1px solid var(--dk-bd);font-weight:600}
 #tour{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;padding:var(--sp-5);background:var(--scrim)}
 #tour>div{width:min(420px,100%);display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-6);border:1px solid var(--bd);border-radius:var(--r2);background:var(--sf)}
 #tour b{font-size:var(--fs-title);letter-spacing:-.01em}#tour span{color:var(--mu);font-size:var(--fs-base)}#tour>div>div{display:flex;gap:var(--sp-3);justify-content:flex-end;margin-top:var(--sp-2)}
@@ -831,3 +831,611 @@ html.pfs body::before{content:"";position:fixed;inset:0;background:#000;z-index:
 #em .htl svg.i{width:24px;height:24px}
 /* Fase 13b: a barra de ferramentas rola na horizontal e cada item mantém largura de toque */
 @media(max-width:899.98px){#nv{overflow-x:auto;scrollbar-width:none}#nv::-webkit-scrollbar{display:none}#nv button{flex:0 0 66px;min-width:66px}}
+
+/* ============================================================
+   Fase 14 — densidade e layout da referência (CapCut)
+   Abas de texto com sublinhado, círculos pequenos, barra
+   compacta, cards 4 colunas, sliders finos, zero texto de
+   ajuda gigante. Área de toque ≥44pt via ::after invisível.
+   ============================================================ */
+@media(max-width:899.98px){
+/* folha: mais alta, prévia encolhe e continua visível; a folha substitui a linha do tempo */
+#app #pn,#app:not(.open) #pn{height:54dvh;padding:0 0 calc(10px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0;border-left:0;border-right:0}
+#app.open .pw{height:calc(46dvh - 118px);min-height:210px;padding:4px 8px}
+#app.open #tk,#app.open #tl,#app.open #tcol,#app.open #tcol2{display:none}
+#sh{height:48px;margin:0;padding:6px 8px 0 16px}
+#sh::before{content:"";position:absolute;top:6px;left:50%;transform:translateX(-50%);width:36px;height:4px;border-radius:2px;background:var(--s3)}
+#sht{font-size:16px;font-weight:700;letter-spacing:-.01em}
+.shd{font-size:14px;font-weight:700;padding:0 10px}
+.pa{padding:0 12px 18px}
+.pa[data-p=cp]{padding-top:0}
+/* topo e player compactos */
+#h{height:50px;min-height:50px;padding:0 6px}
+#h #ex{height:32px;min-height:32px;border-radius:16px;padding:0 16px;font-size:13.5px;font-weight:700}
+#h #hq{height:30px;min-height:30px;border-radius:15px;padding:0 11px;font-size:12.5px}
+#ct{height:46px;padding:0 6px}
+#ct .pb{width:44px;height:44px;background:none;color:var(--tx)}
+#ct .pb .i{width:25px;height:25px}
+#tm{font-size:12.5px}
+#fs .ib,#ct .ib{width:44px;height:44px}
+#fs .ib .i,#ct .ib .i,#h .ib .i{width:23px;height:23px}
+/* barra de ferramentas compacta, rolável */
+#nv{height:calc(56px + env(safe-area-inset-bottom,0px));padding:2px 2px env(safe-area-inset-bottom,0px)}
+#nv button{flex:0 0 58px;min-width:58px;min-height:52px;font-size:10px;font-weight:500;gap:3px;color:var(--mu)}
+#nv button svg,#nv button .i{width:23px;height:23px}
+#app.open #nv button[aria-pressed=true]{color:var(--tx);box-shadow:none;font-weight:700}
+#ctx,#ctc{height:calc(56px + env(safe-area-inset-bottom,0px))}
+#app #ctx button,#app.selc #ctc button{flex:0 0 64px!important;min-width:64px!important;max-width:64px;font-size:10.5px;gap:3px}
+#app #ctx button#cx3,#app.selc #ctc button#cc0{flex:0 0 44px!important;min-width:44px!important;max-width:44px}
+#ctx button .i,#ctc button .i{width:22px;height:22px}
+/* linha do tempo: coluna de ícones sem rótulo cortado, trilhas mais altas */
+#tl{height:96px;margin:0;border-radius:0;background:var(--bg);box-shadow:none}
+#tk{height:100px;margin:0;border-radius:0}
+#tcol,#tcol2{width:44px}
+.tcb{width:44px;height:44px;min-height:44px}
+.tcb span{display:none}
+.tcb .ti{width:21px;height:21px}
+}
+/* ---- abas de texto com sublinhado (sem pílula) ---- */
+.csub{position:sticky;top:0;z-index:3;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 8px;background:var(--sf);border-bottom:1px solid var(--bd);-webkit-mask-image:none;mask-image:none}
+.csub::-webkit-scrollbar{display:none}
+.csub button{flex:0 0 auto;position:relative;height:45px;min-height:45px;padding:0 12px;border-radius:0;background:none;color:var(--mu);font-size:15px;font-weight:600;white-space:nowrap}
+.csub button[aria-pressed=true]{background:none;color:var(--tx)}
+.csub button[aria-pressed=true]::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:3px;border-radius:2px;background:var(--ac)}
+#estilosub{position:static;margin:0 -12px;padding:0 8px;border-bottom:1px solid var(--bd);background:var(--sf)}
+#estilosub button{height:42px;min-height:42px;padding:0 11px;font-size:13.5px}
+#estilosub button[aria-pressed=true]::after{height:2.5px;bottom:2px}
+/* categorias (Modelos/Filtros/Efeitos) no mesmo desenho de texto */
+.ch{gap:2px;margin:0 -12px 6px;padding:0 8px;border-bottom:1px solid var(--bd)}
+.ch button{position:relative;height:42px;min-height:42px;padding:0 11px;border:0;border-radius:0;background:none;color:var(--mu);font-size:13.5px;font-weight:600}
+.ch button[aria-pressed=true]{background:none;color:var(--tx)}
+.ch button[aria-pressed=true]::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:2.5px;border-radius:2px;background:var(--ac)}
+/* ---- densidade geral dos painéis ---- */
+.t{margin:16px 2px 8px;font-size:13px;font-weight:700;color:var(--mu);letter-spacing:.01em}
+.csub+.t{margin-top:12px}
+.g,.card{border-radius:12px}
+.r{min-height:46px;padding:6px 12px;gap:10px}
+.r label,.r>span{font-size:13.5px}
+.btn,.acc{height:42px;min-height:42px;padding:0 14px;border-radius:10px;font-size:13.5px;font-weight:600}
+.sg{gap:6px;padding:8px}
+.sg button{position:relative;min-height:38px;padding:0 12px;border-radius:8px;font-size:13px}
+.sg button::after{content:"";position:absolute;inset:-3px 0}
+.sg button[aria-pressed=true]{background:var(--tx);color:var(--bg)}
+input[type=text],input[type=search],textarea{border-radius:10px;padding:9px 12px}
+.r input[type=search],.r input[type=text]{height:40px}
+/* sliders finos com trecho preenchido e botão branco */
+input[type=range]{height:36px}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,var(--ac) var(--fill,50%),var(--s3) var(--fill,50%))}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--s3)}
+input[type=range]::-moz-range-progress{height:3px;border-radius:2px;background:var(--ac)}
+input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-8.5px;background:#fff;border:0;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;background:#fff;border:0;box-shadow:0 1px 5px rgba(0,0,0,.5)}
+@media(pointer:coarse){input[type=range]::-webkit-slider-thumb{width:20px;height:20px;margin-top:-8.5px}}
+output{min-width:40px;font-size:12.5px}
+.tp{gap:8px}
+/* ---- cores: círculos pequenos, ~9-10 por fileira ---- */
+.sd{gap:7px;flex-wrap:wrap}
+.sd button,[data-cc],#corbase button,#corhero button,#correcentes button{width:31px;height:31px;min-width:31px;min-height:31px}
+.sd button::after{inset:-6px}
+#corbase button[aria-pressed=true],#corhero button[aria-pressed=true],.sd button[aria-pressed=true]{box-shadow:0 0 0 2px var(--sf),0 0 0 3.5px var(--tx)}
+#edleg .r:has(#corbase),#edleg .r:has(#corhero),#edleg .r.cor-row{padding-top:8px;padding-bottom:10px}
+#edleg .r:has(#corbase)>span,#edleg .r:has(#corhero)>span,#edleg .r.cor-row>span{font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mu)}
+#corcustom,#corgrad{height:38px;min-height:38px;font-size:13px}
+/* ---- textos de ajuda: fora da folha ---- */
+.pa p.hint{display:none}
+.pa #gm{display:block;margin:8px 2px 0;font-size:11.5px;color:var(--mu);text-align:center}
+.pa[data-p=cp]:not([data-sub=g]) #gm{display:none}
+#gcnt{display:none!important}
+/* ---- Gerar legendas: cards de opção + carrossel + botão grande ---- */
+.gl2{min-height:52px;margin:8px 0;padding:0 14px;background:var(--s2);border:1px solid var(--bd);border-radius:12px}
+.gl2 label{font-size:14px;font-weight:600}
+.gl2>span{color:var(--mu);font-size:13.5px}
+.gl2>span::after{content:" ›";color:var(--mu)}
+.gl2 .btn{min-width:0;height:44px;padding:0 2px;background:none;box-shadow:none;color:var(--mu);font-size:13.5px;font-weight:500}
+.gl2 .btn::after{content:" ›"}
+#gcar{margin:4px -12px 0;padding:2px 12px 8px;gap:8px}
+#gcar button{flex:0 0 118px;height:94px;border-radius:10px;padding:5px}
+#gcar button small{font-size:11px}
+#gadv{margin:2px 0}
+#gadv summary{padding:11px 2px;font-size:14px;font-weight:600}
+#gen{height:50px;min-height:50px;border-radius:13px;font-size:15.5px;font-weight:700;margin-top:10px}
+.gb2{gap:6px;margin-top:8px}
+.gb2 .btn{height:40px;min-height:40px;font-size:12.5px;padding-inline:8px}
+.gsync .syb .btn{min-height:38px;height:38px}
+#syL{height:40px;min-height:40px;font-size:13px;width:100%;margin-top:6px}
+/* ---- cards: grade compacta, nome 11px embaixo ---- */
+.gal{gap:8px;padding:8px 0}
+.pa[data-p=cp] .gal{row-gap:10px}
+#gal{gap:8px}
+#gal button{min-height:0;border-radius:10px}
+#gal button canvas{height:auto;aspect-ratio:1;border-radius:8px}
+#gal button small{padding:4px 2px 0;font-size:11px;min-height:2.2em;line-height:1.15;white-space:normal}
+#gal button[aria-pressed=true]{border-color:transparent;box-shadow:none}
+#gal button[aria-pressed=true] canvas{border:2px solid var(--ac)}
+#gal button[aria-pressed=true] small{background:none;color:var(--tx);font-weight:700}
+.pa[data-p=cp] .gal button:has(canvas) canvas{border-radius:8px}
+.pa[data-p=cp] .gal button:has(canvas) small{font-size:11px;min-height:2.2em;padding-top:4px}
+#angrid.gal{gap:10px 8px;padding:8px 0}
+#angrid .anc small{font-size:11px;min-height:2.2em}
+.fg{gap:6px;padding:8px}
+.fg span{font-size:11px}
+/* ---- fontes: grade 3 colunas, nome na própria fonte ---- */
+#fontlist{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:none;overflow:visible;padding:4px 0}
+#fontlist .fcat{grid-column:1/-1;font-size:12px;color:var(--mu);padding:8px 2px 0;font-weight:700}
+#fontlist .wfc{min-height:54px;padding:8px 4px;border-radius:10px;background:var(--s2);border:1px solid var(--bd);font-size:15px;text-align:center;white-space:normal;line-height:1.15;display:grid;place-items:center}
+#fontlist .wfc.on{background:var(--s2);color:var(--ac);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+/* ---- qualidade/filtros/ajustar ---- */
+.qcs{gap:8px;padding:0 0 8px}
+.qcd{min-height:88px;border-radius:12px;padding:10px 6px}
+.qcd[aria-pressed=true]{background:var(--s3);color:var(--tx);border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.qcd[aria-pressed=true] span{color:var(--mu)}
+/* ---- Home compacta ---- */
+#em{gap:10px;padding:0 8%}
+#em .hbrand{font-size:30px;margin-bottom:0}
+#em .hh{font-size:16px;margin:0 0 10px}
+#em button{max-width:340px;min-height:50px;border-radius:14px}
+#em #hmp{min-height:46px}
+#em .htl{max-width:340px;gap:8px;margin-top:2px}
+#em .htl button{min-height:72px;border-radius:14px;font-size:12.5px}
+#em .htl svg.i{width:22px;height:22px}
+#em .hint{font-size:12px;margin-top:10px;max-width:320px}
+/* navegação global */
+#bn button{font-size:10.5px;gap:3px;min-height:52px}
+#bn button svg{width:22px;height:22px}
+/* ---- exportação ---- */
+.xsb{border-radius:18px;padding:18px}
+.xsb>b{font-size:16px}
+.xg span{font-size:12.5px;color:var(--mu);font-weight:600}
+.xg .sg{padding:6px 0}
+.xg .sg button{min-height:40px}
+#xi{font-size:12.5px;color:var(--mu)}
+.xf .btn,.xf .acc{height:48px;min-height:48px;border-radius:12px;font-size:14.5px}
+/* ---- diálogo Gerando legendas ---- */
+#gp>div{width:min(284px,84vw);padding:26px 22px 20px;border-radius:20px;gap:16px}
+#gp b{font-size:15.5px}
+#gp .btn{height:44px;min-height:44px;border-radius:11px}
+/* seleção da legenda na prévia: alças um pouco maiores */
+#sbx button:before{width:24px;height:24px;background:rgba(10,10,12,.92);box-shadow:0 1px 5px rgba(0,0,0,.55),inset 0 0 0 1px rgba(255,255,255,.25)}
+#sbx button .i{width:13px;height:13px}
+/* ---- Fase 14: lista Editar legendas ---- */
+#f14list{margin:2px 0 4px}
+.f14row{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-bottom:1px solid var(--bd);border-radius:0}
+.f14row.atual{background:var(--s2);border-radius:10px;border-bottom-color:transparent}
+.f14play{flex:none;width:36px;height:44px;display:grid;place-items:center;color:var(--tx);position:relative}
+.f14play::after{content:"";position:absolute;inset:0 -4px}
+.f14play svg{width:15px;height:15px;fill:currentColor}
+.f14time{flex:none;width:40px;font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.f14txt{flex:1;min-width:0;font-size:14px;line-height:1.3;padding:8px 4px;border-radius:8px;word-break:break-word}
+.f14txt[contenteditable=true]{background:var(--s3);outline:1.5px solid var(--ac)}
+.f14sel{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--mu);display:none;place-items:center;color:var(--on);font-size:14px;font-weight:800;position:relative}
+.f14sel::after{content:"";position:absolute;inset:-9px}
+#f14list.sel .f14sel{display:grid}
+#f14list.sel .f14play{display:none}
+.f14row.marcada .f14sel{background:var(--ac);border-color:var(--ac)}
+.f14bar{display:flex;gap:8px;margin-top:12px}
+.f14bar .btn{flex:1}
+.f14top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+.f14top b{font-size:14px}
+.f14top .btn{height:38px;min-height:38px}
+.f14vazio{padding:18px 8px;color:var(--mu);font-size:13.5px;text-align:center}
+/* ---- Fase 14: barra de submenu da ferramenta ---- */
+#f14sub{display:none;overflow-x:auto;scrollbar-width:none;background:var(--sf);border-top:1px solid var(--bd);height:calc(56px + env(safe-area-inset-bottom,0px));padding:2px 2px env(safe-area-inset-bottom,0px)}
+#f14sub::-webkit-scrollbar{display:none}
+#f14sub.on{display:flex}
+#f14sub button{flex:0 0 64px;min-width:64px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:500;color:var(--tx);white-space:normal;line-height:1.1;padding:0 2px}
+#f14sub button .i{width:22px;height:22px}
+#f14sub button.voltar{flex:0 0 44px;min-width:44px;color:var(--mu)}
+/* ---- Fase 14: folha de cortes (silêncios/erros) ---- */
+.f14cut{display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 8px;border-bottom:1px solid var(--bd)}
+.f14cut .f14sel{display:grid}
+.f14cut.off{opacity:.45}
+.f14cut .inf{flex:1;min-width:0}
+.f14cut .inf b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f14cut .inf small{font-size:11.5px;color:var(--mu);font-variant-numeric:tabular-nums}
+.f14resumo{font-size:13px;color:var(--mu);padding:4px 2px 8px}
+.f14resumo b{color:var(--tx)}
+/* Fase 14: folha Revisar cortes compacta, no desenho da referência */
+.crb{border-radius:18px 18px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px))}
+.crb h2{font-size:16px;margin:0 0 2px}
+.crs{font-size:12.5px;margin:0 0 10px}
+.crl{gap:0;margin-bottom:12px}
+.crr{gap:10px;min-height:52px;padding:6px 8px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:none}
+.crr input{width:24px;height:24px;accent-color:var(--ac)}
+.crt{font-size:10.5px;padding:2px 7px}
+.crd{flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crbtn{min-height:44px;border-radius:11px;font-size:13.5px;padding:0 14px}
+.crbtn.sm{min-height:38px;font-size:12.5px}
+.crf .crbtn{flex:1}
+/* Fase 14 (2): especificidade das abas e da folha */
+#csub{top:47px}
+#sh{z-index:4}
+#csub button,#estilosub button{background:none;border-radius:0;color:var(--mu);font-size:15px;padding:0 12px}
+#estilosub button{font-size:13.5px;padding:0 11px}
+#csub button[aria-pressed=true],#estilosub button[aria-pressed=true]{background:none;color:var(--tx)}
+.pa p.hint{display:none!important}
+.pa #gm{display:block!important}
+.pa[data-p=cp]:not([data-sub=g]) #gm{display:none!important}
+#tl{height:84px}
+.pa .r:has(>input[type=search])>label{display:none}
+.pa .r:has(>input[type=search]){padding:8px 0 2px}
+#app.f14sub-on #ctc,#app.f14sub-on #ctx{display:none!important}
+/* Fase 14 (3): paleta e medidas finas da referência */
+:root{--dk-bg:#121214;--dk-sf:#1e1e22;--dk-s2:#26262c;--dk-s3:#303038;--dk-bd:#2e2e36;--dk-mu:#a3a3ad;--dk-stage:#0c0c0e}
+.csub button[aria-pressed=true]::after{left:50%;right:auto;width:24px;transform:translateX(-50%)}
+input[type=range]::-webkit-slider-thumb{width:17px;height:17px;margin-top:-7px}
+input[type=range]::-moz-range-thumb{width:17px;height:17px}
+#fontlist .wfc{min-height:46px}
+#app #ctx button,#app.selc #ctc button{flex-basis:70px!important;min-width:70px!important;max-width:70px}
+#f14sub button{flex-basis:70px;min-width:70px}
+#sbm{max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none}
+#sbm::-webkit-scrollbar{display:none}
+
+/* ============================================================
+   Refinamento Fase 14 — revisão milimétrica contra a referência
+   Folha na altura da referência (conteúdo sem rolagem inútil),
+   prévia 214×378 com a folha aberta, zero ruído sobre o vídeo,
+   categorias em texto, lista plana, Home na estrutura da
+   referência. Medidas em pt na base 390×844.
+   ============================================================ */
+@media(max-width:899.98px){
+/* --- folha: altura da referência + respiro p/ Principal/Destaque --- */
+#app #pn,#app:not(.open) #pn{flex:none;max-height:none;bottom:0;padding:0 0 env(safe-area-inset-bottom,0px);border-radius:16px 16px 0 0}
+#app #pn[data-t]{height:min(360px,45dvh)}
+#app #pn[data-t=cp]{height:min(372px,47dvh)}
+#app #pn.bg{height:64dvh}
+#app.open #st{padding-bottom:0}
+#app.open .pw{height:auto;flex:1 1 0;min-height:0;padding:6px 8px 2px}
+#app.open #sw{max-height:378px}
+#app:not(.open) #sw{max-height:min(520px,62dvh)}
+/* folha aberta cobre barras inferiores, como na referência */
+#app.open #nv,#app.open #ctx,#app.open #ctc,#app.open #f14sub{display:none!important}
+/* título da folha: fino; na folha de legendas some (abas + ✓, como a referência) */
+#sh{height:44px;padding:4px 8px 0 16px}
+#sh::before{top:5px;width:36px;height:4px}
+#sht{font-size:16px}
+#app:has(#pn[data-t="cp"]) #sh{display:none}
+#csub{top:0}
+.pa{padding:0 12px 14px}
+/* --- topo/player nas medidas da referência --- */
+#h #ex{width:76px;padding:0;font-size:15px;font-weight:600;border-radius:8px}
+#h #hq{height:32px;min-height:32px;border-radius:8px;font-size:13px;padding:0 10px}
+#ct{height:44px}
+#tm{font-size:12px}
+/* --- barras: item 56/72, rótulo 11, como a referência --- */
+#nv button{flex:0 0 56px;min-width:56px;font-size:11px}
+#nv button svg,#nv button .i{width:24px;height:24px}
+#f14sub button{flex:0 0 72px;min-width:72px;font-size:11px}
+#f14sub button .i{width:24px;height:24px}
+#app #ctx button,#app.selc #ctc button{flex-basis:72px!important;min-width:72px!important;max-width:72px;font-size:11px}
+#app #ctx button#cx3,#app.selc #ctc button#cc0{flex-basis:44px!important;min-width:44px!important;max-width:44px}
+/* --- nada sobre o vídeo além da legenda e das alças --- */
+#wfb,#sbm{display:none!important}
+#sbx .sr{left:auto;right:-22px;top:-22px;margin-left:0}
+#sbx{border-width:1.5px;box-shadow:none}
+#sbx button:before{width:26px;height:26px}
+/* --- escopo (Este trecho/Todas) dentro da folha, compacto --- */
+#f14scope{display:none;align-items:center;gap:6px;padding:8px 0 2px}
+.pa[data-p="cp"][data-sub="m"] #f14scope,.pa[data-p="cp"][data-sub="n"] #f14scope,
+.pa[data-p="cp"][data-sub="s"] #f14scope,.pa[data-p="cp"][data-sub="f"] #f14scope,
+.pa[data-p="cp"][data-sub="a"] #f14scope{display:flex}
+#f14scope .sg{padding:0;flex:none}
+#f14scope .sg button{min-height:32px;height:32px;padding:0 14px;font-size:12.5px;border-radius:999px}
+#f14scope #f14scoper{margin-left:auto;background:none;border:0;color:var(--mu);font-size:12.5px;font-weight:600;min-height:36px;padding:0 6px}
+/* ✓ de fechar na faixa de abas da folha de legendas */
+#csub .f14ok{position:sticky;right:0;flex:0 0 44px;width:44px;height:45px;min-height:45px;margin-left:auto;padding:0;background:var(--sf);color:var(--tx);display:grid;place-items:center;z-index:2}
+#csub .f14ok svg{width:20px;height:20px}
+/* --- categorias em texto (Fontes/Modelos), sem pílula --- */
+#fontcats,.mcat{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 8px;border-bottom:1px solid var(--bd)}
+#fontcats::-webkit-scrollbar,.mcat::-webkit-scrollbar{display:none}
+#fontcats button,.mcat button{flex:0 0 auto;position:relative;height:38px;min-height:38px;padding:0 11px;border:0;border-radius:0;background:none;color:var(--mu);font-size:13.5px;font-weight:600;white-space:nowrap}
+#fontcats button[aria-pressed=true],.mcat button[aria-pressed=true]{background:none;color:var(--tx)}
+#fontcats button[aria-pressed=true]::after,.mcat button[aria-pressed=true]::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:2px;width:24px;height:2.5px;border-radius:2px;background:var(--ac)}
+/* busca compacta no topo da aba */
+.pa .r:has(>input[type=search]){padding:8px 0 4px}
+.pa .r input[type=search]{height:38px;font-size:14px}
+/* --- Estilos: sem cabeçalhos de seção, sub-abas 38 --- */
+#estilosub button{height:38px;min-height:38px}
+.pa[data-p="cp"] .t{display:none}
+#edleg .r{min-height:44px;padding:5px 10px}
+#edleg .r:has(#corbase),#edleg .r:has(#corhero){flex-direction:column;align-items:flex-start;gap:6px;padding:8px 10px}
+.sd{gap:13px}
+.sd button,[data-cc],#corbase button,#corhero button,#correcentes button{width:29px;height:29px;min-width:29px;min-height:29px}
+/* --- Gerar: tudo visível sem rolagem, medidas da referência --- */
+.gl2{min-height:54px;margin:6px 0;border-radius:12px}
+#f14modrow{min-height:44px;margin:8px 0 0;border-bottom:0;border-radius:12px 12px 0 0}
+#gcar{margin:0 -12px;padding:6px 12px 10px;background:var(--s2);border:1px solid var(--bd);border-top:0;border-radius:0 0 12px 12px}
+#gcar button{flex:0 0 84px;height:76px;padding:4px;border-radius:8px}
+#gcar button canvas{height:46px}
+#gcar button small{font-size:10.5px}
+#gadv summary{padding:10px 2px}
+#gen{height:50px;margin-top:8px;border-radius:10px;font-size:16px}
+.pa[data-p="cp"] label.r:has(#f14wipe){min-height:36px;padding:2px 0;justify-content:center!important}
+#gm{margin:8px 2px 0;font-size:12.5px;color:var(--mu);text-align:center}
+#gm:empty{display:none!important}
+/* --- lista Editar legendas: plana, rodapé de ações como a referência --- */
+.f14top{min-height:44px}
+.f14top .btn{height:36px;min-height:36px}
+.f14row{min-height:52px;padding:4px 2px;gap:8px}
+.f14time{width:36px;font-size:12px}
+.f14txt{font-size:15px;padding:6px 2px}
+.f14bar{margin-top:10px}
+.f14bar .btn{height:44px;min-height:44px}
+/* --- linha do tempo: sem balão de tempo duplicado --- */
+#tlbub{display:none!important}
+/* --- Home na estrutura da referência (tema escuro da casa) --- */
+#em{justify-content:flex-start;gap:12px;padding:56px 16px 20px;align-items:stretch}
+#em .hbrand{font-size:26px;text-align:left;margin:0}
+#em .hh{font-size:15px;color:var(--mu);text-align:left;margin:0 0 6px;font-weight:600}
+#em button{max-width:none}
+#em .hrow{display:flex;gap:12px}
+#em .hrow button{flex:1;min-height:88px;border-radius:16px;font-size:15px;font-weight:700;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+#em .hrow svg.i{width:26px;height:26px}
+#em #hmp{min-height:88px}
+#em .htl{max-width:none;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:14px}
+#em .htl button{min-height:76px;background:none;border:0;border-radius:12px;font-size:11.5px;font-weight:600;color:var(--tx);gap:7px;padding:6px 2px}
+#em .htl svg.i{width:25px;height:25px}
+#em .hint{display:none!important}
+#bn button{font-size:11px;min-height:54px}
+#bn button svg{width:24px;height:24px}
+/* --- feedback de toque (fluidez percebida) --- */
+button:active{transform:scale(.98)}
+#nv button:active,#f14sub button:active,#ctx button:active,#ctc button:active,.csub button:active{transform:none;opacity:.65}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+/* foco visível p/ teclado/switch */
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+}
+
+/* Refinamento (2): folha alta onde a referência é alta, categorias em texto */
+@media(max-width:899.98px){
+#app.open:has(.pa[data-p="cp"][data-sub="g"]) #pn{height:min(564px,68dvh)}
+#app.open:has(.pa[data-p="cp"][data-sub="e"]) #pn{height:min(540px,65dvh)}
+#app.open:has(.pa[data-p="cp"][data-sub="s"]) #pn{height:min(430px,52dvh)}
+#app.open .pw{align-items:flex-start}
+#catest{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 8px;border-bottom:1px solid var(--bd)}
+#catest::-webkit-scrollbar{display:none}
+#catest button{flex:0 0 auto;position:relative;height:38px;min-height:38px;padding:0 11px;border:0;border-radius:0;background:none;color:var(--mu);font-size:13.5px;font-weight:600;white-space:nowrap}
+#catest button[aria-pressed=true]{background:none;color:var(--tx)}
+#catest button[aria-pressed=true]::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:2px;width:24px;height:2.5px;border-radius:2px;background:var(--ac)}
+.f14bar{position:sticky;bottom:0;background:var(--sf);padding:10px 0 calc(4px + env(safe-area-inset-bottom,0px));margin-top:6px}
+.pa[data-p="an"] .t,.pa[data-p="qa"] .t{display:none}
+#em .hrow button{min-height:96px}
+/* Ajustar: fileira de botões circulares + um slider (referência) */
+.f14adj{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:10px 12px 4px}
+.f14adj::-webkit-scrollbar{display:none}
+.f14adj button{flex:0 0 64px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:var(--mu);font-size:11px;font-weight:600;padding:0}
+.f14adj button .circ{width:52px;height:52px;border-radius:50%;background:var(--s2);display:grid;place-items:center;color:var(--tx)}
+.f14adj button .circ svg{width:22px;height:22px}
+.f14adj button[aria-pressed=true]{color:var(--tx)}
+.f14adj button[aria-pressed=true] .circ{background:var(--s3);box-shadow:inset 0 0 0 1.5px var(--ac)}
+.f14adjrow{display:none}
+.f14adjrow.on{display:flex}
+}
+/* Refinamento (3): Home distribuída, sem vazio gritante */
+@media(max-width:899.98px){
+#em{justify-content:center;padding:24px 16px 28px;gap:14px}
+#em .hrow button{min-height:108px}
+#em .htl{margin-top:20px;row-gap:14px}
+#em .htl button{min-height:88px}
+}
+
+/* Refinamento (4): prévia nunca coberta pela folha; folha justa no conteúdo */
+@media(max-width:899.98px){
+#app.open #sw{max-height:378px}
+#app.open:has(.pa[data-p="cp"][data-sub="g"]) #sw{max-height:calc(100dvh - 668px)}
+#app.open:has(.pa[data-p="cp"][data-sub="e"]) #sw{max-height:calc(100dvh - 644px)}
+#app.open:has(.pa[data-p="cp"][data-sub="s"]) #sw{max-height:min(378px,calc(100dvh - 534px))}
+#app #pn[data-t=an],#app #pn[data-t=qa]{height:min(330px,42dvh)}
+}
+
+/* Refinamento (5): correções da auditoria funcional */
+@media(max-width:899.98px){
+#app.sel #ctx{overflow-x:auto;scrollbar-width:none}
+#app.sel #ctx::-webkit-scrollbar{display:none}
+#ctx button{flex:0 0 72px}
+#tcol .tcb,#tcol2 .tcb{height:36px;min-height:36px;width:44px}
+#sbx{pointer-events:none}
+#sbx button{pointer-events:auto}
+}
+
+/* ============================================================
+   Fase 14-cores: seletor de cores idêntico à referência
+   Medido nos frames (390×844): círculos Ø28, pitch 46 (gap 18),
+   primeiro centro x=32, pipeta/⊘ em círculo #323234, roda
+   arco-íris, divisória fina, selecionado com anel branco Ø33.
+   Rótulo Principal/Destaque discreto (a referência tem 1 fileira;
+   o CutAI tem 2 por decisão do dono).
+   ============================================================ */
+.crow{padding:2px 0 4px}
+.crow-lb{display:block;margin:6px 0 0 4px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.crow-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.crow-scroll::-webkit-scrollbar{display:none}
+.crow-in{display:flex;align-items:center;gap:18px;height:44px;padding:0 16px 0 4px;width:max-content;min-width:100%}
+.crow-in .sd{display:flex;gap:18px;flex-wrap:nowrap;padding:0;height:44px;align-items:center}
+.crow-in #corcustom,.crow-in #corgrad{height:28px;min-height:28px}
+.crow-in button.c{position:relative;flex:0 0 auto;width:28px;height:28px;min-width:28px;min-height:28px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.crow-in button.c::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.crow-in button.c[aria-pressed=true]{box-shadow:0 0 0 2px var(--sf),0 0 0 4px #fff;transform:scale(1.08)}
+.crow-in button.ctool{background:#323234;color:#fff;display:grid;place-items:center}
+.crow-in button.ctool svg{width:16px;height:16px;pointer-events:none}
+.crow-in button.ctool[aria-pressed=true]{box-shadow:0 0 0 2px var(--sf),0 0 0 4px #fff}
+.crow-in button.crainbow{background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+.crow-in button.cgrad{background:linear-gradient(135deg,#fff 0%,#ebc518 45%,#ff5da2 100%)}
+.crow-in .cdiv{flex:0 0 auto;width:1px;height:20px;background:#3a3a40;margin:0 -5px}
+/* seletor personalizado compacto: área SV + matiz arco-íris + hex */
+#cpg{border:0;border-radius:0;padding:10px 18px 4px;margin:0;background:none}
+#corsv{position:relative;height:150px;border-radius:12px;touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,hsl(48,100%,50%))}
+#corsvk{position:absolute;width:22px;height:22px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.55);transform:translate(-50%,-50%);pointer-events:none}
+#cpg .r{min-height:44px;padding:4px 0}
+#cpg .cpg-hue{gap:12px}
+#corprev{flex:0 0 auto;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);background:#ffe14a}
+#corhue{flex:1}
+input#corhue::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+input#corhue::-webkit-slider-thumb{width:22px;height:22px;margin-top:-4px;background:#fff;border:2px solid rgba(0,0,0,.25)}
+input#corhue::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00)}
+input#corhue::-moz-range-thumb{width:20px;height:20px;background:#fff}
+#cpg .cpg-hex{gap:10px}
+#cpg .cpg-hex label{font-size:13px;color:var(--mu)}
+#corhex{width:118px;height:44px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:#101013;color:var(--tx);font:600 16px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:lowercase;text-align:center}
+#corhex[aria-invalid=true],#pip-hex[aria-invalid=true]{border-color:#ff5a52!important;box-shadow:0 0 0 2px rgba(255,90,82,.35)!important;outline:0}
+#correcentes{display:flex;gap:8px;flex-wrap:nowrap;margin-left:auto}
+#correcentes button.c{width:24px;height:24px;min-width:24px;min-height:24px;border-radius:50%;border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+#cpg .cpg-btns{padding:6px 0 2px;gap:10px}
+#cpg .cpg-btns .btn{flex:1;height:44px;min-height:44px;border-radius:10px;font-size:14px;font-weight:600}
+/* pipeta sobre a prévia */
+#pipette{position:absolute;inset:0;z-index:40;touch-action:none;cursor:crosshair}
+#pip-loupe{position:absolute;width:72px;height:72px;opacity:0;transition:opacity .15s;pointer-events:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))}
+#pip-bar{position:fixed;left:50%;transform:translateX(-50%);width:min(372px,94vw);bottom:calc(14px + var(--kb,0px) + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:6px;background:rgba(18,18,20,.92);border:1px solid var(--bd);border-radius:12px;padding:6px}
+#pip-bar button{flex:1 1 0;min-width:0;height:42px;min-height:42px;border:0;border-radius:9px;background:var(--s2);color:var(--tx);font-size:13.5px;font-weight:600}
+#pip-ok{background:var(--ac)!important;color:#111!important}
+#pip-info{display:flex;flex:none;align-items:center;gap:7px;padding:0 2px;font-size:13px}
+#pip-hex{width:86px;height:42px;padding:0 8px;border:1px solid var(--bd);border-radius:9px;background:#101013;color:var(--tx);font:600 16px/1 ui-monospace,SFMono-Regular,Menlo,monospace;text-transform:lowercase;text-align:center}
+#pip-dot{flex:none;width:22px;height:22px;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+
+.crow-in button.c[aria-pressed=true]{outline:none}
+#corg{background:none;border:0;box-shadow:none;padding:0 0 0 1px}
+#corsv{height:130px}
+
+/* chips "Aa" de estilo rápido (referência medida: chip 32×32, raio 7–8,
+   pitch 42, primeiro x=15, fundo #333136 sobre folha #222023; glifo ≈23×18).
+   A letra usa fonte condensada black italic para caber grande e nítida. */
+#aachips{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:7px 14px 9px;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#aachips::-webkit-scrollbar{display:none}
+.aachip{position:relative;flex:0 0 auto;width:32px;height:32px;min-width:32px;min-height:32px;border:0;border-radius:8px;background:#34343a;color:#fff;display:grid;place-items:center;padding:0;overflow:visible;box-shadow:inset 0 0 0 1px rgba(255,255,255,.045)}
+.aachip::after{content:"";position:absolute;inset:-6px}
+.aachip span{display:block;font-family:"Barlow Condensed",Inter,system-ui,sans-serif;font-size:24px;font-weight:900;font-style:italic;line-height:.92;letter-spacing:-.2px;transform:translateY(-.5px);pointer-events:none;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.aachip svg{width:19px;height:19px;pointer-events:none}
+.aachip[aria-pressed=true]{background:#3d3d44;box-shadow:0 0 0 2px #fff}
+
+/* Varredura Fase 14-cores: diferenças restantes corrigíveis */
+#edleg,#edleg .g{background:none;border:0;box-shadow:none}
+#gal button[aria-pressed=true] canvas{border-color:#fff}
+.pa[data-p=cp] .gal button[aria-pressed=true]{box-shadow:0 0 0 2px #fff}
+#catest,#fontcats{flex-wrap:nowrap}
+#fontlist .wfc{min-height:40px;height:40px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#f14scope{padding:4px 0 0}
+#f14scope .sg button{min-height:28px;height:28px;font-size:12px}
+#estilosub{border-bottom:1px solid var(--bd)}
+/* compensação de 1px ao remover a moldura do #edleg (medidas da referência) */
+#aachips{padding-left:15px}
+.crow-in{padding-left:6px}
+#corg{padding-left:0}
+.crow-lb{margin-left:6px}
+
+/* ============================================================
+   4ª gravação: seletor em folha cheia, opções Aa, curvo,
+   espaçamento, caixa TT/tt/Tt, efeitos com busca/favorito
+   ============================================================ */
+body.picker-on #csub,body.picker-on #f14scope{display:none!important}
+body.picker-on #edleg>*:not(#corg){display:none!important}
+body.picker-on #corg>*:not(#cpg){display:none!important}
+body.picker-on #cpg{display:block;padding:14px 16px 6px}
+body.picker-on #corsv{height:190px;border-radius:10px}
+#cpg .cpg-hue{margin-top:12px}
+#cpg .cpg-hex{flex-wrap:wrap;margin-top:6px}
+#cpg .cpg-btns{justify-content:space-between;border-top:1px solid var(--bd);margin-top:8px;padding:8px 0 2px}
+#cpg .cpg-btns .btn{flex:0 0 56px;width:56px;height:48px;min-height:48px;background:none;border:0;font-size:22px;font-weight:500;color:var(--tx)}
+.aaopts{display:flex;gap:10px;padding:8px 2px;overflow-x:auto;scrollbar-width:none}
+.aaopts::-webkit-scrollbar{display:none}
+.aaopts button{flex:0 0 auto;min-width:52px;height:42px;min-height:42px;padding:0 10px;border:0;border-radius:9px;background:#34343a;color:#fff;display:grid;place-items:center}
+.aaopts button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+.aaopts span{font-family:"Barlow Condensed",Inter,system-ui,sans-serif;font-size:23px;font-weight:900;font-style:italic;line-height:1}
+.aaopts svg{width:19px;height:19px}
+.aaopts .abcde{min-width:96px}
+.aaopts .abcde span{font-size:19px;letter-spacing:1px}
+.aaopts .abcde i{display:inline-block;font-style:normal}
+.aaopts .abcde i:nth-child(1){transform:rotate(-20deg) translateY(3px)}
+.aaopts .abcde i:nth-child(2){transform:rotate(-10deg) translateY(-1px)}
+.aaopts .abcde i:nth-child(3){transform:translateY(-3px)}
+.aaopts .abcde i:nth-child(4){transform:rotate(10deg) translateY(-1px)}
+.aaopts .abcde i:nth-child(5){transform:rotate(20deg) translateY(3px)}
+.alnrow button,.ttrow button{height:46px;min-height:46px}
+.alnrow svg{width:24px;height:24px}
+.ttrow button{font-size:17px;font-weight:600}
+.alnrow button[aria-pressed=true],.ttrow button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff;color:var(--tx)}
+#fxbar .r{padding:6px 0 2px}
+#qfxleg{width:100%;height:40px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--s2);color:var(--tx);font-size:15px}
+#fxcats{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--bd)}
+#fxcats::-webkit-scrollbar{display:none}
+#fxcats button{flex:0 0 auto;height:40px;min-height:40px;padding:0 11px;border:0;background:none;color:var(--mu);font-size:14px;font-weight:600;position:relative}
+#fxcats button[aria-pressed=true]{color:var(--tx)}
+#fxcats button[aria-pressed=true]::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:2px;width:24px;height:2.5px;border-radius:2px;background:var(--ac)}
+.fxwrap{position:relative}
+.fxwrap>button[data-fx]{width:100%}
+.fxfav{position:absolute;top:4px;right:4px;z-index:2;width:34px;height:34px;min-height:34px;border:0;border-radius:50%;background:rgba(0,0,0,.5);color:#ffe14a;font-size:17px;line-height:1;display:grid;place-items:center;padding:0}
+body.picker-on #corprev,body.picker-on #corhueo{display:none!important}
+body.picker-on #corhue{width:100%}
+body.picker-on input#corhue::-webkit-slider-runnable-track{height:20px;border-radius:10px}
+body.picker-on input#corhue::-webkit-slider-thumb{width:26px;height:26px;margin-top:-3px}
+#cpg .cpg-btns .btn{border:0!important;box-shadow:none!important}
+.alnrow button[aria-pressed=true]{background:#34343a!important;color:#fff!important}
+.ttrow button{color:var(--tx)}
+#qfxleg{height:40px!important;min-height:40px}
+.fxfav{height:34px!important;min-height:34px!important;max-height:34px;aspect-ratio:1}
+body.picker-on #corhue{flex:1;width:auto;max-width:none}
+
+/* ============================================================
+   Ajuste de alinhamento (pedido do dono, 2026-12-15):
+   fileira de abas Gerar/Modelos/Fontes/Estilos/Efeitos/
+   Animações na mesma altura do CapCut dele.
+   Medido na 4ª gravação (390×844): topo da folha y=515,
+   texto das abas 534–544 (centro 539), sublinhado 561–562,
+   prévia 214×378 (97–475), player centro 495.
+   Antes: folha Estilos 430 (topo 414, abas centro 437,
+   102pt altas demais) e demais abas 372 (topo 472, 43pt
+   altas demais) — trocar de aba ainda fazia a fileira pular.
+   Agora: folha de legendas unificada em 329pt/39dvh
+   (topo 515), prévia 378 centralizada, player logo acima
+   da folha, sublinhado na base da fileira (561).
+   ============================================================ */
+@media(max-width:899.98px){
+/* folha de legendas: mesma altura em todas as abas (sem pulo) */
+#app #pn[data-t="cp"]{height:39dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="s"]) #pn{height:39dvh}
+/* Gerar/Editar são modal/lista alta na referência (topo ~298/~304) */
+#app.open:has(.pa.on[data-p="cp"][data-sub="g"]) #pn{height:64.7dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="e"]) #pn{height:64dvh}
+/* demais folhas do editor alinhadas no mesmo topo (515) */
+#app #pn,#app:not(.open) #pn{height:39dvh}
+#app #pn[data-t="an"],#app #pn[data-t="qa"]{height:39dvh}
+#app #pn.bg{height:64dvh}
+/* palco reserva a altura da folha: player visível logo acima dela */
+#app.open #st{padding-bottom:39dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="g"]) #st{padding-bottom:64.7dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="e"]) #st{padding-bottom:64dvh}
+#app.open:has(#pn.bg) #st{padding-bottom:64dvh}
+/* prévia no tamanho da referência, centralizada no palco */
+#app.open:has(#pn) #sw{max-height:44.8dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="s"]) #sw{max-height:44.8dvh}
+#app.open .pw{align-items:center}
+/* sublinhado da aba ativa na linha de base da referência */
+.csub button[aria-pressed=true]::after{bottom:0;height:2.5px}
+/* editor sem folha: prévia/player/timeline nas alturas da
+   referência (prévia 378, player 475–519, timeline abaixo) */
+#app:not(.open) .pw{flex:0 0 auto;height:50.4dvh;align-items:flex-end;padding-bottom:6px}
+#app:not(.open) #sw{max-height:44.8dvh}
+#app:not(.open) #tl{flex:1 1 auto;height:auto;min-height:120px}
+}
+
+/* Alinhamento (2): palco/player, título duplicado, inutilidades */
+@media(max-width:899.98px){
+#app #pn[data-t]{height:39dvh}
+#app.open:has(#pn[data-t]) #st{padding-bottom:39dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="g"]) #st{padding-bottom:64.7dvh}
+#app.open:has(.pa.on[data-p="cp"][data-sub="e"]) #st{padding-bottom:64dvh}
+#app.open .pw{align-items:flex-end;padding-bottom:0}
+#app.open:has(.pa.on[data-p="cp"][data-sub="g"]) .pw,
+#app.open:has(.pa.on[data-p="cp"][data-sub="e"]) .pw{align-items:flex-start}
+#app.open:has(.pa.on[data-p="cp"][data-sub="e"]) #sw{max-height:min(200px,23.7dvh)}
+/* Filtros/Ajustar: sem título duplicado (a aba já diz), ✓ sobre a fileira */
+#app:has(#pn[data-t="an"]) #sh{height:0;padding:0;position:relative}
+#app:has(#pn[data-t="an"]) #sht{display:none}
+#app:has(#pn[data-t="an"]) #shx{position:absolute;top:4px;right:6px;z-index:6;min-width:44px}
+/* Ajustar: rótulo do slider duplicava o nome sob o botão circular */
+.f14adjrow.on label{display:none}
+.shd{display:grid;place-items:center;min-width:44px;color:var(--tx)}
+}
+@media(max-width:899.98px){
+#app.open:has(#pn):has(.pa.on[data-p="cp"][data-sub="e"]) #sw{max-height:min(200px,23.7dvh)}
+#app.open:has(.pa.on[data-p="cp"][data-sub="g"]) .pw,
+#app.open:has(.pa.on[data-p="cp"][data-sub="e"]) .pw{padding-top:4.9dvh}
+}
