@@ -74,9 +74,15 @@ function capRatio(c, st) {
 function hasLS(c) { return !CFG.noLS && "letterSpacing" in c }
 function tw(c, txt, font, ls) {
   c.font = font;
-  if (hasLS(c)) { c.letterSpacing = ls + "px"; var w = c.measureText(txt).width; c.letterSpacing = "0px"; return Math.max(1, w - (txt.length ? ls : 0)) }
-  var t = 0, i; for (i = 0; i < txt.length; i++) t += c.measureText(txt[i]).width + (i < txt.length - 1 ? ls : 0);
-  return Math.max(1, ls === 0 ? c.measureText(txt).width : t);
+  var adv, ink = 0, m;
+  if (hasLS(c)) { c.letterSpacing = ls + "px"; m = c.measureText(txt); adv = m.width - (txt.length ? ls : 0); c.letterSpacing = "0px"; }
+  else if (ls === 0) { m = c.measureText(txt); adv = m.width; }
+  else { var t = 0, i; for (i = 0; i < txt.length; i++) t += c.measureText(txt[i]).width + (i < txt.length - 1 ? ls : 0); adv = t; m = c.measureText(txt); }
+  /* Correção 2026-12-15: a tinta pode vazar do advance (itálico, script,
+     acentos). Reservar o vazamento na largura para a palavra vizinha
+     nunca encostar ("outraquestãoque" no iPhone). */
+  if (m && m.actualBoundingBoxLeft != null) ink = Math.max(0, m.actualBoundingBoxLeft) + Math.max(0, (m.actualBoundingBoxRight || 0) - adv);
+  return Math.max(1, adv + ink);
 }
 function dt(c, txt, x, y, font, ls, stroke) {
   c.font = font;
@@ -150,7 +156,7 @@ function layout(c, P, grp, W, H, o) {
      uma nova transcrição com as mesmas palavras) reutilizava o layout com os
      tempos antigos e a legenda sumia/adiantava. A chave agora inclui o seed. */
   var seed = grp.seed != null ? grp.seed : hash(grp[0].s);
-  var key = [P.id, W, H, B, cx, cy, EPOCH, CFG.noLS ? 1 : 0, seed, grp.map(function (x) { return x.w + (x.em ? "*" : "") }).join(" ")].join("|");
+  var key = [P.id, W, H, B, cx, cy, EPOCH, CFG.noLS ? 1 : 0, seed, grp.map(function (x) { return x.w + (x.em ? "*" : "") + "@" + x.s.toFixed(2) + "-" + x.e.toFixed(2) + (x.ov ? JSON.stringify(x.ov) : "") }).join(" ")].join("|");
   if (LC[key]) return LC[key];
   var R = P._R, n = grp.length, lay = P.layout || "flow";
   var hr = pickHero(grp, P.pick || "auto"), maxW = W * (P.fit || .88), words = [], i;
@@ -162,9 +168,19 @@ function layout(c, P, grp, W, H, o) {
     var st = R[role], dig = /\d/.test(grp[i].w);
     if (R.num && dig && (lay !== "stack" || role === "hero")) { st = R.num; role = "num" }
     if (st.i === "rand") st = merge(st, { i: hash(seed * 7 + i + (role === "pre" ? 1 : 2)) > .55 ? 1 : 0 });
+    /* Correção 2026-12-15: formato por palavra entra no layout (desenha uma
+       vez, já com fit/animação). Antes o app redesenhava por cima sem apagar
+       (ovWf) e a palavra formatada caía deslocada sobre as vizinhas. */
+    if (grp[i].ov) { var _o = grp[i].ov, _p = {};
+      if (_o.f) _p.f = _o.f; if (_o.c) _p.c = _o.c;
+      if (_o.b != null) _p.w = _o.b ? 900 : 400;
+      if (_o.i != null) _p.i = _o.i ? 1 : 0;
+      if (_o.z) _p.z = st.z * _o.z;
+      if (_o.ul) _p.ul = 1;
+      st = merge(st, _p); }
     var txt = st.tt === "u" ? grp[i].w.toUpperCase() : st.tt === "l" ? grp[i].w.toLowerCase() : st.tt === "t" ? grp[i].w.charAt(0).toUpperCase() + grp[i].w.slice(1).toLowerCase() : grp[i].w;
     var sz = st.z * B, font = fontStr(st, sz), ls = st.ls * sz;
-    words.push({ i: i, src: grp[i], role: role, st: st, txt: txt, sz: sz, font: font, ls: ls, w: tw(c, txt, font, ls) * (st.sx || 1), cap: capRatio(c, st) * sz, desc: /[gjpqyçÇ,;()@]/.test(txt), sp: st.sp * sz + Math.max(0, st.ls * sz) + ((st.s || st.s2) ? Math.max(st.s ? st.s.w : 0, st.s2 ? st.s2.w : 0) * sz * 1.4 : 0) });
+    words.push({ i: i, src: grp[i], role: role, st: st, txt: txt, sz: sz, font: font, ls: ls, w: tw(c, txt, font, ls) * (st.sx || 1), cap: capRatio(c, st) * sz, desc: /[gjpqyçÇ,;()@]/.test(txt), sp: Math.max(st.sp, .30) * sz + Math.max(0, st.ls * sz) + ((st.s || st.s2) ? Math.max(st.s ? st.s.w : 0, st.s2 ? st.s2.w : 0) * sz * 1.4 : 0) });
   }
   /* largura útil: desconta contorno, sobra da animação (pop) e preenchimento da caixa */
   var ov = P.act && P.act.sc ? P.act.sc : 1, msw = 0, msz = 0;
@@ -176,10 +192,10 @@ function layout(c, P, grp, W, H, o) {
   else if (lay === "stack") { words.forEach(function (w) { var l = runs[runs.length - 1]; if (l && l[0].role === w.role) l.push(w); else runs.push([w]) }) }
   else runs.push(words);
   runs.forEach(function (run) {
-    var ws = run.map(function (w, j) { var nx = run[j + 1]; return { w: w.w, gap: nx ? Math.min(w.sp, nx.sp) : 0 } });
+    var ws = run.map(function (w, j) { var nx = run[j + 1]; return { w: w.w, gap: nx ? Math.max(w.sp, nx.sp) : 0 } });
     wrapLines(ws, maxW).forEach(function (r) {
       var ln = { ws: run.slice(r[0], r[1] + 1), role: run[r[0]].role }; ln.w = 0; ln.cap = 0; ln.sz = 0; ln.desc = false;
-      ln.ws.forEach(function (w, j) { ln.w += w.w + (j < ln.ws.length - 1 ? Math.min(w.sp, ln.ws[j + 1].sp) : 0); ln.cap = Math.max(ln.cap, w.cap); ln.sz = Math.max(ln.sz, w.sz); if (w.desc) ln.desc = true });
+      ln.ws.forEach(function (w, j) { ln.w += w.w + (j < ln.ws.length - 1 ? Math.max(w.sp, ln.ws[j + 1].sp) : 0); ln.cap = Math.max(ln.cap, w.cap); ln.sz = Math.max(ln.sz, w.sz); if (w.desc) ln.desc = true });
       lines.push(ln);
     });
   });
@@ -221,7 +237,7 @@ function layout(c, P, grp, W, H, o) {
       else if (P.aln === "r") x0 = br - lw;
       else x0 = cx - lw / 2;
       if (P.aln === "j" && l.ws.length > 1) {
-        var gsum = 0; l.ws.forEach(function (w, j3) { if (j3 < l.ws.length - 1) gsum += Math.min(w.sp, l.ws[j3 + 1].sp) * k });
+        var gsum = 0; l.ws.forEach(function (w, j3) { if (j3 < l.ws.length - 1) gsum += Math.max(w.sp, l.ws[j3 + 1].sp) * k });
         if (gsum > 0 && lw < wmax * k) l.gapMul = 1 + (wmax * k - lw) / gsum;
       }
     }
@@ -231,7 +247,7 @@ function layout(c, P, grp, W, H, o) {
     x0 = cl(x0, mg, Math.max(mg, W - mg - lw));
     var x = x0; l.x0 = x0;
     l.ws.forEach(function (w, j2) {
-      w.cx = x + w.w * k / 2; w.base = l.base; w.k = k; w.line = l; x += w.w * k + (j2 < l.ws.length - 1 ? Math.min(w.sp, l.ws[j2 + 1].sp) * k * (l.gapMul || 1) : 0);
+      w.cx = x + w.w * k / 2; w.base = l.base; w.k = k; w.line = l; x += w.w * k + (j2 < l.ws.length - 1 ? Math.max(w.sp, l.ws[j2 + 1].sp) * k * (l.gapMul || 1) : 0);
       bb.x0 = Math.min(bb.x0, w.cx - w.w * k / 2); bb.x1 = Math.max(bb.x1, w.cx + w.w * k / 2);
     });
     bb.y0 = Math.min(bb.y0, l.yc - l.cap * k / 2 - curveA * k); bb.y1 = Math.max(bb.y1, l.base + (l.desc ? .22 * l.sz * k : 0) + curveA * k);
@@ -381,6 +397,7 @@ function paintWord(c, w, S, act, actK, a, DS, P, t, bst) {
     c.shadowColor = gc; c.shadowBlur = gl.b * sz * dsw * (S.gp || 1); c.fillStyle = fill; put(false); put(false); nosh();
   } else if (shd && !st.s && !st.s2) sdw(shd);
   c.fillStyle = fill; put(false); nosh();
+  if (st.ul) { c.fillRect(x0, y0 + sz * .1, wpx, Math.max(2, sz * .06)); }
   /* Fase 12 — Adendo B: faíscas do "Faíscas" (estrelas de 4 pontas em
      posições fixas por palavra, piscando com t). */
   if (S.sp > .02) {
@@ -496,11 +513,12 @@ function draw(c, P, grp, t, W, H, o) {
     var wd = L.words[j].src, nx = L.words[j + 1] && L.words[j + 1].src, en = nx && nx.s - wd.e < .35 ? nx.s : wd.e + .1;
     actK[j] = sm((t - wd.s) / .1) * (1 - sm((t - en) / .13));
   }
+  /* Correção 2026-12-15: posições fixas pré-calculadas. Antes a linha
+     refluía a cada quadro conforme a escala da palavra ativa (dcx) e as
+     palavras pulavam/colidiam. Agora cada palavra fica no seu lugar; a
+     ativa escala no lugar, com o espaço reservado no gap. */
   L.lines.forEach(function (l) {
-    var ws = l.ws, m = ws.length, sc = [], tot = 0, i, r;
-    for (i = 0; i < m; i++) { r = 1; if (act && act.sc > 1) r = 1 + (act.sc - 1) * actK[ws[i].i]; sc.push(r); tot += ws[i].w * L.k * r + (i < m - 1 ? Math.min(ws[i].sp, ws[i + 1].sp) * L.k * (l.gapMul || 1) : 0) }
-    var x = l.x0 + l.w * L.k / 2 - tot / 2;
-    for (i = 0; i < m; i++) { ws[i].dcx = x + ws[i].w * L.k * sc[i] / 2; ws[i].lineCx = l.x0 + l.w * L.k / 2; ws[i].lineHalf = Math.max(1, l.w * L.k / 2); x += ws[i].w * L.k * sc[i] + (i < m - 1 ? Math.min(ws[i].sp, ws[i + 1].sp) * L.k * (l.gapMul || 1) : 0) }
+    l.ws.forEach(function (w) { w.dcx = w.cx; w.lineCx = l.x0 + l.w * L.k / 2; w.lineHalf = Math.max(1, l.w * L.k / 2); });
   });
   var cur = -1; for (j = 0; j < n; j++) if (L.words[j].src.s <= t + .001) cur = j;
   if (act && act.mode === "pill" && cur >= 0) {
