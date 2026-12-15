@@ -1439,3 +1439,94 @@ body.picker-on #corhue{flex:1;width:auto;max-width:none}
 #app.open:has(.pa.on[data-p="cp"][data-sub="g"]) .pw,
 #app.open:has(.pa.on[data-p="cp"][data-sub="e"]) .pw{padding-top:4.9dvh}
 }
+
+/* ============================================================
+   Correção urgente 2026-12-15 — folha sem sobreposição, Safari
+   real, abas inteiras, modal, seleção do iOS.
+   ============================================================ */
+:root{--vvh:100dvh;--chrome:0px}
+html,body{height:var(--vvh)}
+#app{height:var(--vvh);max-height:var(--vvh)}
+#bn{bottom:var(--chrome)}
+/* seleção/callout só onde se edita texto */
+body *:not(input):not(textarea):not(select):not([contenteditable="true"]){
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{
+  -webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img,canvas{-webkit-user-drag:none}
+/* folha: cabeçalho fixo, só o conteúdo rola */
+#pn{display:flex;flex-direction:column;overflow:hidden}
+#sh{position:static;flex:none}
+.pa{display:none}
+.pa.on{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow:hidden;padding:0 12px}
+.pa-head{flex:none;background:var(--sf);z-index:6}
+.pa-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.pa-head .csub{position:static;margin:0 -12px}
+#f14scope{position:static;background:var(--sf)}
+.stickhead{position:sticky;top:0;z-index:5;background:var(--sf)}
+.pa-scroll .r.stickhead{margin:0 -12px;padding-left:12px;padding-right:12px}
+#catest.stickhead,#fontcats.stickhead{margin:0 -12px;padding-left:8px;padding-right:8px}
+#fxbar.stickhead{margin:0 -12px;padding:0 12px}
+#aachips.stickhead{margin:0 -12px;padding-left:15px;padding-right:12px}
+#estilosub.stickhead{margin:0 -12px;padding-left:8px;padding-right:8px}
+.f14bar{position:sticky;bottom:0;z-index:5}
+/* abas de legenda: fileira rolável + ✓ fixo fora dela */
+#csub{display:flex;align-items:stretch;overflow:visible}
+.csub-scroll{display:flex;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;
+  -webkit-overflow-scrolling:touch;scroll-padding:0 12px}
+.csub-scroll::-webkit-scrollbar{display:none}
+.csub-scroll button{flex:0 0 auto;white-space:nowrap}
+#csub .f14ok{position:static;flex:0 0 44px;margin-left:2px}
+/* barra de ferramentas: todos os botões cabem, sem truncar */
+@media(max-width:899.98px){
+  #nv{overflow:visible}
+  #nv button{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #f14sub button{min-width:0}
+  #f14sub button span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden;line-height:1.15;white-space:normal}
+  /* folha e palco pela altura VISÍVEL (barra do Safari incluída) */
+  #app #pn,#app:not(.open) #pn{bottom:var(--chrome);height:calc(var(--vvh)*.39)}
+  #app.open:has(.pa.on[data-p="cp"][data-sub="g"]) #pn{height:calc(var(--vvh)*.647)}
+  #app.open:has(.pa.on[data-p="cp"][data-sub="e"]) #pn{height:calc(var(--vvh)*.64)}
+  #app.open #st{padding-bottom:calc(var(--vvh)*.39)}
+  #app.open:has(.pa.on[data-p="cp"][data-sub="g"]) #st{padding-bottom:calc(var(--vvh)*.647)}
+  #app.open:has(.pa.on[data-p="cp"][data-sub="e"]) #st{padding-bottom:calc(var(--vvh)*.64)}
+  #app.open:has(#pn) #sw{max-height:calc(var(--vvh)*.448)}
+  #app:not(.open) .pw{height:calc(var(--vvh)*.504)}
+  #app:not(.open) #sw{max-height:calc(var(--vvh)*.448)}
+}
+/* modal Vídeo pronto dentro da área visível, com miniatura real */
+#xok{width:min(92vw,360px);max-height:calc(var(--vvh) - 24px);overflow-y:auto;margin:auto}
+#xvp{width:100%;aspect-ratio:9/16;max-height:calc(var(--vvh)*.46);object-fit:contain;background:#000}
+dialog{max-height:calc(var(--vvh) - 24px)}
+
+/* Correção 2026-12-15 (2): após o encapsulamento .pa-head/.pa-scroll, a
+   visibilidade por sub-aba mira os filhos do rolador, não do painel. */
+.pa[data-p=cp][data-sub=g]>.pa-scroll>[data-g]:not([data-g=g]),
+.pa[data-p=cp][data-sub=m]>.pa-scroll>[data-g]:not([data-g=m]),
+.pa[data-p=cp][data-sub=e]>.pa-scroll>[data-g]:not([data-g=e]),
+.pa[data-p=cp][data-sub=n]>.pa-scroll>[data-g]:not([data-g=n]),
+.pa[data-p=cp][data-sub=s]>.pa-scroll>[data-g]:not([data-g=s]),
+.pa[data-p=cp][data-sub=f]>.pa-scroll>[data-g]:not([data-g=f]),
+.pa[data-p=cp][data-sub=a]>.pa-scroll>[data-g]:not([data-g=a]){display:none!important}
+.pa-head,.pa-scroll{display:flex;flex-direction:column}
+.pa-head{flex:none}
+.pa-scroll{display:block}
+/* Correção 2026-12-15 (3): #pn precisa ser flex de verdade (regra antiga
+   com #app vencia e o painel estourava a folha sem rolar); #edleg é o
+   conteúdo de Estilos E de Editar. */
+#app #pn,#app:not(.open) #pn{display:flex;flex-direction:column}
+.pa[data-p=cp][data-sub=s]>.pa-scroll>#edleg,
+.pa[data-p=cp][data-sub=e]>.pa-scroll>#edleg{display:block!important}
+/* Correção 2026-12-15 (4): sticky só funciona se o pai não criar outro
+   contêiner de rolagem — .g tinha overflow:hidden e a busca/categorias
+   rolavam junto (fantasma/colisão no Safari). */
+.pa-scroll>.g,.pa-scroll>#edleg,.pa-scroll>#fontsec{overflow:visible}
+#catest.stickhead{top:56px!important}
+.pa-scroll .r.stickhead{top:0}
+#fontsec .r.stickhead{top:39px!important}
+#aachips.stickhead{top:0!important}
+#estilosub.stickhead{position:sticky;top:48px!important;z-index:5;background:var(--sf)}
+.stickhead{background:var(--sf)}

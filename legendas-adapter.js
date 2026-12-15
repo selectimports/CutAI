@@ -133,17 +133,44 @@
     return out;
   }
   function groupsFor(words, leg, quebras) {
+    /* Correção 2026-12-15: quebras manuais EXATAS (S.gb) — dividir/juntar na
+       timeline/lista tem de ser o que a prévia e a exportação desenham.
+       Antes drawLegenda lia leg.quebras (nunca preenchido) e reagrupava
+       sozinho: as palavras pulavam de grupo. */
+    var qb = quebras && quebras.length ? quebras : (leg && leg.quebras);
+    if (qb && qb.length && leg && leg.quebrasExact) {
+      var out = [], starts = [0].concat(qb.filter(function (q) { return q > 0 && q < words.length; }).sort(function (a, b) { return a - b; }));
+      starts.forEach(function (st, i) {
+        var en = i + 1 < starts.length ? starts[i + 1] : words.length;
+        if (en > st) out.push(words.slice(st, en));
+      });
+      out.forEach(function (gr, i) { if (out[i + 1]) gr.cut = out[i + 1][0].s; });
+      return out;
+    }
     /* per: o usuário manda (edper -> leg.perUser); senão vale o per do preset. */
     var per = leg.perUser ? (leg.per || 3) : (((presetById(leg.preset) || {}).per) || leg.per || 3);
-    return groupComQuebras(words, per, quebras);
+    return groupComQuebras(words, per, qb);
   }
   /* Desenha a legenda no canvas X (W0 x H0). leg.B é fração da largura; pos é fração. */
+  var _dlK = "", _dlG = null, _dlP = null;
   function drawLegenda(ctx, leg, words, t, W, H, bg) {
     if (!window.Legendas || !words || !words.length) return null;
-    var groups = groupsFor(words, leg, leg.quebras);
-    if (!groups.length) return null;
-    var P = effectivePreset(leg);
-    if (!P) return null;
+    /* Correção 2026-12-15: cache por assinatura — antes cada quadro
+       clonava o preset, calculava hash e reagrupava todas as palavras
+       (prévia/exportação travando no iPhone). */
+    var key = leg.preset + "|" + JSON.stringify(leg.ov || {}) + "|" + (leg.perUser ? leg.per : "") +
+      "|" + (leg.quebras ? leg.quebras.join(",") : "") + "|" + words.length +
+      "|" + words[0].s + "|" + words[words.length - 1].e + "|" +
+      words.map(function (x) { return x.w; }).join(" ");
+    var groups, P;
+    if (key === _dlK && _dlG && _dlP) { groups = _dlG; P = _dlP; }
+    else {
+      groups = groupsFor(words, leg, leg.quebras);
+      if (!groups.length) return null;
+      P = effectivePreset(leg);
+      if (!P) return null;
+      _dlK = key; _dlG = groups; _dlP = P;
+    }
     var o = { cx: (leg.pos ? leg.pos.cx : .5) * W, cy: (leg.pos ? leg.pos.cy : .65) * H, B: (leg.B || .09) * W };
     if (bg) o.bg = bg;
     return Legendas.render(ctx, P, groups, t, W, H, o);
@@ -175,14 +202,16 @@
   function ensureFontsFor(leg) {
     if (!window.Legendas || !document.fonts) return Promise.resolve(false);
     var P = effectivePreset(leg); if (!P) return Promise.resolve(false);
-    var fams = Legendas.fontsOf ? Object.keys(Legendas.fontsOf(P)) : [];
-    var need = [];
-    fams.forEach(function (f) {
-      var fam = f.split(" ")[0];
-      if (!document.fonts.check('16px "' + fam + '"')) need.push(f);
-    });
-    if (!need.length) return Promise.resolve(true);
-    return Legendas.load(fams).then(function () { return true; }).catch(function () { return false; });
+    /* Correção 2026-12-15: fontsOf devolve strings de fonte completas
+       ('800 40px "Poppins",sans-serif'). O código antigo testava
+       f.split(" ")[0] ("800") e passava as strings ao Legendas.load, que
+       espera presets — ou seja, nunca carregava nada e a exportação media
+       com fonte de reserva. Agora carrega as strings direto. */
+    var fams = Legendas.fontsOf ? Legendas.fontsOf(P) : [];
+    if (!fams.length) return Promise.resolve(true);
+    return Promise.all(fams.map(function (f) {
+      return document.fonts.load(f, "AaÇãõé0123").catch(function () {});
+    })).then(function () { return true; }).catch(function () { return false; });
   }
   /* Migração ver:2 -> ver:3. Preserva vídeo, palavras, cortes, títulos, destaques,
      quebras manuais, posição/tamanho. Devolve {leg, per, pos, warnings}. */

@@ -26,7 +26,7 @@
     var p = max > min ? ((v - min) / (max - min)) * 100 : 0;
     r.style.setProperty("--fill", p.toFixed(1) + "%");
   }
-  function paintAll() { document.querySelectorAll('input[type=range]').forEach(paint); }
+  function paintAll() { if (window.__cutaiScrollUntil && performance.now() < window.__cutaiScrollUntil) return; document.querySelectorAll('input[type=range]').forEach(paint); }
   document.addEventListener("input", function (e) { if (e.target.type === "range") paint(e.target); }, true);
   setInterval(paintAll, 1200); paintAll();
 
@@ -122,8 +122,10 @@
     if (window.__cutai && window.__cutai.set) window.__cutai.set(nw);
     renderList();
   }
+  var _listSig = "";
   function renderList() {
     if (!panel || panel.dataset.sub !== "e") return;
+    if (window.__cutaiScrollUntil && performance.now() < window.__cutaiScrollUntil) return;
     var a = A(), bs = blocks(), t = a ? a.t() : 0;
     var nMarked = Object.keys(marked).filter(function (k) { return marked[k]; }).length;
     var h = "";
@@ -152,6 +154,9 @@
     } else if (bs.length) {
       h += '<div class="f14bar"><button type="button" class="btn" id="f14fill">Remover palavras extras</button></div>';
     }
+    var sig = h.length + "|" + selMode + "|" + nMarked;
+    if (sig === _listSig && list.innerHTML) return;
+    _listSig = sig;
     list.classList.toggle("sel", selMode);
     list.innerHTML = h;
     wireList(bs);
@@ -216,9 +221,10 @@
   var csubEl = $("csub");
   if (csubEl) csubEl.addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.u === "e") setTimeout(function(){renderList();var pn=$("pn");if(pn)pn.scrollTop=0;},60);
+    if (b.dataset.u === "e") setTimeout(renderList, 60);
     if (["m", "n", "s", "f", "a"].indexOf(b.dataset.u) >= 0) setTimeout(ensureCaptionVisible, 60);
-    [90,350,800].forEach(function(ms){setTimeout(function(){var pn=$("pn");if(pn&&b.dataset.u!=="e")pn.scrollTop=0;},ms)});
+    /* Correção 2026-12-15: removidos os timers que forçavam scrollTop aos
+       90/350/800 ms — lutavam contra o dedo e geravam fantasmas. */
   });
   setInterval(function () {
     if (panel && panel.dataset.sub === "e" && $("app").classList.contains("open") &&

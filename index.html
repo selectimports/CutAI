@@ -82,20 +82,13 @@
 <div id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <div id="tour" hidden><div role="dialog" aria-modal="true" aria-label="Tour"><b></b><span></span><div><button class="btn" id="tks">Pular</button><button class="acc" id="tn">Próximo</button></div></div></div>
 <dialog id="sq" class="sqd"><div class="sqh"><input id="sqi" type="search" placeholder="Buscar na fala do vídeo" aria-label="Buscar na fala" autocomplete="off"><button class="btn" id="sqx" type="button">Fechar</button></div><div id="sql" role="list"></div></dialog>
-<script>
-/* letterSpacing no canvas: polyfill para navegadores sem suporte */
-(function(){var P=window.CanvasRenderingContext2D&&CanvasRenderingContext2D.prototype;if(!P||"letterSpacing" in P)return;
-var ls=new WeakMap(),ft=P.fillText,st=P.strokeText,mt=P.measureText;
-Object.defineProperty(P,"letterSpacing",{configurable:true,get:function(){return ls.get(this)||"0px"},set:function(v){ls.set(this,String(v))}});
-function sp(c){return parseFloat(ls.get(c))||0}
-function run(c,fn,t,x,y,m){var g=sp(c);t=String(t);if(!g||t.length<2)return fn.call(c,t,x,y,m);
-var ch=Array.from(t),w=ch.map(function(k){return mt.call(c,k).width}),tot=w.reduce(function(a,b){return a+b},0)+g*(ch.length-1),al=c.textAlign,ox=al==="center"?x-tot/2:(al==="right"||al==="end")?x-tot:x;
-c.save();c.textAlign="left";var cx=ox;ch.forEach(function(k,i){fn.call(c,k,cx,y);cx+=w[i]+g});c.restore()}
-P.fillText=function(t,x,y,m){run(this,ft,t,x,y,m)};P.strokeText=function(t,x,y,m){run(this,st,t,x,y,m)};
-P.measureText=function(t){var r=mt.call(this,t),g=sp(this);t=String(t);if(g&&t.length>1){var n=Array.from(t).length-1;return{width:r.width+g*n,actualBoundingBoxLeft:r.actualBoundingBoxLeft,actualBoundingBoxRight:r.actualBoundingBoxRight+g*n,actualBoundingBoxAscent:r.actualBoundingBoxAscent,actualBoundingBoxDescent:r.actualBoundingBoxDescent,fontBoundingBoxAscent:r.fontBoundingBoxAscent,fontBoundingBoxDescent:r.fontBoundingBoxDescent}}return r}})();
-</script>
+<!-- Correção 2026-12-15: sem polyfill de letterSpacing. Ele fazia o motor
+     acreditar em suporte nativo, mas media a palavra inteira e desenhava
+     letra a letra: a soma das letras (sem kerning) comia o espaço entre
+     palavras no Safari ("outraquestãoque"). O motor tem fallback próprio
+     que mede e desenha do mesmo jeito. -->
 <script src="legendas/legendas.js"></script>
 <script src="legendas-adapter.js"></script>
 <script src="cloud-sync.js"></script>
-<script src="app.js"></script><script src="anim-grid.js"></script><script src="fase14.js"></script>
+<script src="app.js"></script><script src="anim-grid.js"></script><script src="fase14.js"></script><script src="fix15.js"></script>
 </body></html>
