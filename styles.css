@@ -1538,3 +1538,13 @@ dialog{max-height:calc(var(--vvh) - 24px)}
 .qcd::after{font-size:11px;font-weight:700;color:var(--mu,#9a9aa3)}
 .qcd[aria-pressed="true"]::after{content:"Ligado";color:var(--ac,#ffe14a)}
 .qcd[aria-pressed="false"]::after{content:"Desligado"}
+
+/* Padronização compacta: mesma altura, raio e fonte; nada cortado */
+:root{--bt-h:40px;--bt-r:10px;--bt-f:13px}
+#app button:not([data-tab]):not([role="switch"]),#wz button:not(.wzopt){border-radius:var(--bt-r)}
+.sheet button,[class*="sheet"] button{min-height:36px;font-size:var(--bt-f)}
+button[data-tab]{min-width:64px;flex:0 0 auto!important;font-size:11px!important;white-space:nowrap;overflow:visible}
+:has(>button[data-tab]){overflow-x:auto;scrollbar-width:none;justify-content:safe center}
+#escleg button{min-height:34px!important;font-size:13px!important;padding:0 14px!important}
+#app nav#nv{display:flex!important;overflow-x:auto!important;scrollbar-width:none;justify-content:flex-start!important;gap:2px}
+#app nav#nv>button{flex:0 0 64px!important;min-width:64px!important;width:64px!important}
