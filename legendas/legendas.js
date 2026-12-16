@@ -265,13 +265,13 @@ function animState(an, p, sz) {
     case "fade": s.a = EA.out3(p); break;
     case "rise": e = EA.out5(p); s.a = Math.min(1, p * 3.2); s.dy = (1 - e) * .42 * sz; break;
     case "drop": e = EA.out5(p); s.a = Math.min(1, p * 3.2); s.dy = -(1 - e) * .42 * sz; break;
-    case "pop": e = .55 + .45 * EA.back(p, 2.4); s.s = e; s.a = Math.min(1, p * 6); break;
+    case "pop": e = .9 + .1 * EA.out3(p); s.s = e; s.a = Math.min(1, p * 6); break;
     case "blur": e = EA.out3(p); s.a = e; s.s = .9 + .1 * e; s.bl = (1 - e) * sz * .26; break;
     case "mask": e = EA.expo(p); s.dy = (1 - e) * 1.05 * sz; s.mk = 1; break;
     case "slide": e = EA.out5(p); s.dx = -(1 - e) * .8 * sz; s.a = Math.min(1, p * 4); break;
     case "zoom": e = EA.out5(p); s.s = 1.2 - .2 * e; s.a = Math.min(1, p * 3); s.bl = (1 - e) * sz * .1; break;
     case "track": e = EA.out3(p); s.a = e; s.ls = (1 - e) * .07; s.bl = (1 - e) * sz * .08; break;
-    case "spring": e = EA.spring(p); s.s = .6 + .4 * e; s.a = Math.min(1, p * 5); s.dy = (1 - e) * .18 * sz; break;
+    case "spring": e = EA.spring(p); s.s = .9 + .1 * Math.min(1, e); s.a = Math.min(1, p * 5); s.dy = (1 - e) * .18 * sz; break;
     case "wipe": s.wp = EA.out3(p); s.a = 1; break;
     case "letters": s.lt = p; s.a = 1; break;
     case "tilt": e = EA.out5(p); s.rot = -(1 - e) * 7; s.dy = (1 - e) * .25 * sz; s.a = e; s.s = .9 + .1 * e; break;
@@ -297,7 +297,7 @@ function animState(an, p, sz) {
     case "slideup": e = EA.out5(p); s.dy = (1 - e) * .8 * sz; s.a = Math.min(1, p * 3); break; /* Deslizar para cima */
     case "swap": e = EA.out5(p); s.s = .4 + .6 * e; s.rot = (1 - e) * -25; s.a = Math.min(1, p * 4); break; /* Troca única */
     case "jump": s.dy = -Math.sin(p * Math.PI) * .45 * sz; s.a = Math.min(1, p * 5); break; /* Salto de palavras */
-    case "popup": e = .3 + .7 * EA.back(p, 3); s.s = e; s.a = Math.min(1, p * 6); break; /* Pop-up */
+    case "popup": e = .88 + .12 * EA.out3(p); s.s = e; s.a = Math.min(1, p * 6); break; /* Pop-up */
     case "stars": e = EA.out5(p); s.dx = (1 - e) * 1.2 * sz; s.dy = -(1 - e) * .6 * sz; s.rot = (1 - e) * 15; s.a = Math.min(1, p * 3); break; /* Estrelas cadentes */
     case "drop3d": e = EA.out5(p); s.s = 2.2 - 1.2 * e; s.a = Math.min(1, p * 2); s.bl = (1 - e) * .12 * sz; break; /* Posicionamento 3D */
     case "draw": s.wp = EA.out3(p); s.a = 1; break; /* Desenhar texto (revelação; mesmo motor de "wipe") */
