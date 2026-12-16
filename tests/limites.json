@@ -543,11 +543,11 @@
     "==",
     true
   ],
-  "timeline_pro.botoes_zoom_presentes": [
+  "timeline_pro.sem_botoes_zoom": [
     "==",
     true
   ],
-  "timeline_pro.zoom_botoes.ok": [
+  "timeline_pro.unico_mais": [
     "==",
     true
   ],
@@ -575,11 +575,7 @@
     "==",
     true
   ],
-  "timeline_pro.mais_compacto.ok": [
-    "==",
-    true
-  ],
-  "timeline_pro.mais_compacto.abre_texto": [
+  "timeline_pro.sem_mais_nas_trilhas.ok": [
     "==",
     true
   ],

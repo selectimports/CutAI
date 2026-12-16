@@ -1313,7 +1313,7 @@ def cen_alinhamento(b):
     return out
 
 def cen_timeline_pro(b):
-    """Fase C: miniaturas reais (sem faixa preta), rótulos fora dos clipes, bolha de tempo, zoom (pinça e −/+), régua com quadros, alças de 44 px, 60 fps com CPU 4x."""
+    """Fase C: miniaturas reais (sem faixa preta), rótulos fora dos clipes, bolha de tempo, zoom por pinça, sem botões −/+, régua com quadros, alças de 44 px, 60 fps com CPU 4x."""
     pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
     pelo_assistente(pg); pg.wait_for_timeout(2500)
     pg.evaluate("document.getElementById('v').pause();document.getElementById('v').currentTime=3"); pg.wait_for_timeout(1200)
@@ -1325,7 +1325,7 @@ def cen_timeline_pro(b):
       return {cores:cores.size,pretos:pretos/n,bolha:[p[0],p[1],p[2]]}}""", geo)
     r = {"cores_trilha_video": stats["cores"], "fracao_preta": round(stats["pretos"], 3), "bolha_amarela": stats["bolha"][0] > 230 and stats["bolha"][1] > 190 and stats["bolha"][2] < 120}
     r["rotulos_fora_dos_clipes"] = all(bt["x1"] <= geo["GW"] + 1 for bt in geo["botoes"] if bt["k"] not in ("zi", "zo", "add"))
-    r["botoes_zoom_presentes"] = {bt["k"] for bt in geo["botoes"]} >= {"zi", "zo"}
+    r["sem_botoes_zoom"] = not ({bt["k"] for bt in geo["botoes"]} & {"zi", "zo"})
     # alças de legenda: 21 px da borda ainda pegam a alça (alvo de 44 px)
     pg.evaluate("window.__cutaiT.cs(0)"); pg.wait_for_timeout(700)
     g = pg.evaluate("window.__cutaiT.tlGeo()")
@@ -1339,18 +1339,14 @@ def cen_timeline_pro(b):
         r["alca_44px"] = {"inicio_antes": antes[0]["s"], "inicio_depois": depois[0]["s"], "fim_igual": abs(antes[2]["e"] - depois[2]["e"]) < 0.01, "ok": abs(depois[0]["s"] - antes[0]["s"]) > 0.02 and abs(antes[2]["e"] - depois[2]["e"]) < 0.01}
     else:
         r["alca_44px"] = {"ok": False, "motivo": "sem legenda selecionada"}
-    # zoom por −/+
-    def clicar(k):
-        g = pg.evaluate("window.__cutaiT.tlGeo()"); bt = [x for x in g["botoes"] if x["k"] == k][0]
-        pg.mouse.click(g["left"] + (bt["x0"] + bt["x1"]) / 2, g["top"] + (bt["y0"] + bt["y1"]) / 2); pg.wait_for_timeout(250)
-    p0 = pg.evaluate("window.__cutaiT.pxs()"); clicar("zi"); p1 = pg.evaluate("window.__cutaiT.pxs()"); clicar("zo"); clicar("zo"); p2 = pg.evaluate("window.__cutaiT.pxs()")
-    r["zoom_botoes"] = {"antes": p0, "mais": p1, "menos": p2, "ok": p1 > p0 and p2 < p1}
+    # sem botões −/+: o único "+" da timeline é o de adicionar clipe
+    r["unico_mais"] = {bt["k"] for bt in geo["botoes"]} <= {"add"}  # no fim da trilha ele aparece; fora da tela, nenhum outro "+" pode existir
     # pinça (dois ponteiros)
     pinca = pg.evaluate("""()=>{const t=document.getElementById('tl'),b=t.getBoundingClientRect(),y=b.top+60;const ev=(n,id,x)=>t.dispatchEvent(new PointerEvent(n,{pointerId:id,clientX:x,clientY:y,bubbles:true,isPrimary:id===1,pointerType:'touch'}));
       const a=window.__cutaiT.pxs();ev('pointerdown',1,b.left+120);ev('pointerdown',2,b.left+200);ev('pointermove',2,b.left+300);ev('pointermove',2,b.left+340);const c=window.__cutaiT.pxs();ev('pointerup',1,b.left+120);ev('pointerup',2,b.left+340);return [a,c]}""")
     r["zoom_pinca"] = {"antes": pinca[0], "depois": pinca[1], "ok": pinca[1] > pinca[0] * 1.3}
-    # régua com quadros em zoom alto
-    for _ in range(4): clicar("zi")
+    # régua com quadros em zoom alto (teclado; na tela é pinça)
+    for _ in range(4): pg.keyboard.press("+"); pg.wait_for_timeout(120)
     pg.wait_for_timeout(300)
     r["pxs_alto"] = pg.evaluate("window.__cutaiT.pxs()")
     quadros = pg.evaluate("""()=>{const c=document.getElementById('tl'),r=c.width/c.clientWidth,x=c.getContext('2d'),d=x.getImageData(Math.round(60*r),Math.round(21*r),Math.round((c.clientWidth-160)*r),Math.round(10*r)).data;let n=0;for(let i=0;i<d.length;i+=4){if(Math.abs(d[i]-102)<14&&Math.abs(d[i+1]-102)<14&&Math.abs(d[i+2]-95)<14)n++}return n}""")
@@ -1360,16 +1356,10 @@ def cen_timeline_pro(b):
     r["magnetismo_ok"] = r["magnetismo"]["a5px"] < 0.5 and r["magnetismo"]["a10px"] > 6
     # texto do clipe de legenda: nada de reticências
     r["sem_reticencias"] = pg.evaluate("(window.__lb||[]).every(x=>!String(x[1]).includes('…'))")
-    # "+" compacto por trilha (sem pílula "Adicionar texto") e funcional
+    # nenhum "+" solto nas trilhas de legenda/texto (função fica nos submenus)
     pg.evaluate("window.__cutaiT.cs(-1)"); pg.wait_for_timeout(500)
     phs = pg.evaluate("window.__cutaiT.ph()")
-    r["mais_compacto"] = {"botoes": [(x["k"], x["w"], x["h"]) for x in phs], "ok": len(phs) >= 1 and all(x["w"] <= 48 for x in phs)}
-    alvo = [x for x in phs if x["k"] == "txt"]
-    if alvo:
-        pg.mouse.click(alvo[0]["cx"], alvo[0]["cy"]); pg.wait_for_timeout(600)
-        r["mais_compacto"]["abre_texto"] = pg.evaluate("window.CutAIEd.tab()") == "tx"
-    else:
-        r["mais_compacto"]["abre_texto"] = False
+    r["sem_mais_nas_trilhas"] = {"botoes": phs, "ok": phs == []}
     pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()"); pg.wait_for_timeout(300)
     # 60 fps com CPU 4x
     cdp = pg.context.new_cdp_session(pg); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
