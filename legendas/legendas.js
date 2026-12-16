@@ -257,7 +257,8 @@ function layout(c, P, grp, W, H, o) {
 }
 
 /* ---------- animações de entrada ---------- */
-function animState(an, p, sz) {
+function animState(an, p, sz) { var r = animState0(an, p, sz); if (r.s != null) r.s = Math.max(.9, Math.min(1.06, r.s)); return r }
+function animState0(an, p, sz) {
   var s = { a: 1, s: 1, dx: 0, dy: 0, bl: 0, mk: 0, ls: 0, rot: 0, wp: 1, lt: null, gp: 1, sx: 1, hu: 0, sp: 0 }, e; /* Fase 12: sx=escala X (virar), hu=matiz (arco-íris), sp=faíscas */
   if (p <= 0) { s.a = 0; return s } if (p > 1) p = 1;
   switch (an) {
