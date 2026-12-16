@@ -306,6 +306,12 @@ function animState(an, p, sz) {
     case "skate": e = EA.out5(p); s.dx = -(1 - e) * 1.5 * sz; s.rot = (1 - e) * -10; s.a = Math.min(1, p * 3); break; /* Patinação graciosa */
     default: s.a = EA.out3(p);
   }
+  /* Correção 2026-12-15 (vídeo do dono, animação "Estrelas cadentes"):
+     entradas extremas faziam a palavra nascer minúscula/deslocada e colar
+     na vizinha ("outraquestãoque", "Nós" minúsculo por 0,75 s). Limites
+     que preservam o movimento sem quebrar espaçamento/legibilidade. */
+  s.s = cl(s.s, .72, 1.28); s.dx = cl(s.dx, -.45 * sz, .45 * sz);
+  s.dy = cl(s.dy, -.45 * sz, .45 * sz); s.rot = cl(s.rot, -8, 8);
   return s;
 }
 
