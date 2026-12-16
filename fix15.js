@@ -127,3 +127,21 @@
     });
   }
 })();
+
+/* Rolagem não pode acionar toggle/card (vídeos do dono: J-cut alternando
+   enquanto ele rolava). Se a folha rolou entre o toque e o clique, o
+   clique é descartado. */
+(function () {
+  var startTop = null, startT = 0;
+  document.addEventListener('pointerdown', function (e) {
+    var sc = e.target.closest && e.target.closest('.pa-scroll');
+    startTop = sc ? sc.scrollTop : null; startT = Date.now();
+  }, true);
+  document.addEventListener('click', function (e) {
+    var sc = e.target.closest && e.target.closest('.pa-scroll');
+    if (sc && startTop != null && Math.abs(sc.scrollTop - startTop) > 8 && Date.now() - startT < 600) {
+      e.preventDefault(); e.stopPropagation();
+    }
+    startTop = null;
+  }, true);
+})();
