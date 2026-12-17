@@ -15,12 +15,21 @@
    (hash) e pelo evento "storage" entre abas. */
 (function () {
   "use strict";
-  var LS_LIB = "cutai-lib", LS_DEV = "cutai-device", LS_Q = "cutai-cloud-queue", LS_BAK = "cutai-cloud-bak:";
-  var device = "";
+  var LS_LIB = "cutai-lib", LS_DEV = "cutai-device", LS_SEC = "cutai-secret", LS_Q = "cutai-cloud-queue", LS_BAK = "cutai-cloud-bak:";
+  var device = "", secret = "";
+  /* `device` é só um rótulo público ("quem gravou"); a credencial é o `secret`
+     (192 bits aleatórios), que o servidor usa para isolar os projetos. */
+  function novoSegredo() {
+    var u = new Uint8Array(24); crypto.getRandomValues(u);
+    var s = ""; for (var i = 0; i < u.length; i++) s += (u[i] < 16 ? "0" : "") + u[i].toString(16);
+    return s;
+  }
   try {
     device = localStorage.getItem(LS_DEV) || "";
     if (!device) { device = "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); localStorage.setItem(LS_DEV, device); }
-  } catch (e) { device = "anon"; }
+    secret = localStorage.getItem(LS_SEC) || "";
+    if (!/^[A-Za-z0-9_-]{32,100}$/.test(secret)) { secret = novoSegredo(); localStorage.setItem(LS_SEC, secret); }
+  } catch (e) { device = device || "anon"; secret = secret || novoSegredo(); /* sem localStorage: segredo só nesta sessão */ }
   var st = { modo: "local", ultimo: 0, erro: "", pendentes: 0 }; /* modo: local | nuvem | offline | erro */
   var nuvemOk = null; /* null = ainda não sondado; false = sem nuvem; true = nuvem ativa */
   var lastHash = "", pushTimer = null, pullTimer = null;
@@ -28,7 +37,7 @@
   function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return h + ":" + s.length; }
   function readLib() { try { return JSON.parse(localStorage.getItem(LS_LIB) || "[]"); } catch (e) { return []; } }
   function readQueue() { try { return JSON.parse(localStorage.getItem(LS_Q) || "[]"); } catch (e) { return []; } }
-  function writeQueue(q) { try { localStorage.setItem(LS_Q, JSON.stringify(q)); st.pendentes = q.length; } catch (e) {} }
+  function writeQueue(q) { try { localStorage.setItem(LS_Q, JSON.stringify(q)); st.pendentes = q.length; } catch(e){window.cutaiErr&&cutaiErr(e)} }
   function enqueue(id) { var q = readQueue(); if (q.indexOf(id) < 0) q.push(id); writeQueue(q); }
   function dequeue(id) { writeQueue(readQueue().filter(function (x) { return x !== id; })); }
   function pill() {
@@ -50,8 +59,10 @@
     el.style.cssText = "font-size:12px;color:var(--mu);margin:4px 0 0";
   }
   async function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({}, opts.headers, { "X-Cutai-Secret": secret });
     var r = await fetch(path, opts);
-    var j = null; try { j = await r.json(); } catch (e) {}
+    var j = null; try { j = await r.json(); } catch(e){window.cutaiErr&&cutaiErr(e)}
     if (!r.ok) { var err = new Error((j && j.error) || ("http_" + r.status)); err.status = r.status; err.body = j; throw err; }
     return j;
   }
@@ -67,7 +78,7 @@
     } catch (err) {
       if (err && err.status === 409 && err.body && err.body.servidor) {
         /* Servidor mais recente: guardar a local como cópia de segurança e aceitar a da nuvem. */
-        try { localStorage.setItem(LS_BAK + e.id, e.state); } catch (x) {}
+        try { localStorage.setItem(LS_BAK + e.id, e.state); } catch(x){window.cutaiErr&&cutaiErr(x)}
         st.modo = "nuvem"; dequeue(e.id); renderStatus();
         return "conflito_servidor_mais_recente";
       }
@@ -102,24 +113,24 @@
       try {
         var rec = await api("/api/sync/get?id=" + encodeURIComponent(p.id));
         if (!rec || typeof rec.state !== "string") continue;
-        if (local) { try { localStorage.setItem(LS_BAK + p.id, local.state); } catch (e) {} }
+        if (local) { try { localStorage.setItem(LS_BAK + p.id, local.state); } catch(e){window.cutaiErr&&cutaiErr(e)} }
         var entry = { id: rec.id, name: rec.name, state: rec.state, t: rec.t, d: 0, w: 540, h: 960, th: local ? local.th || "" : "" };
         if (local) { for (var k = 0; k < lib.length; k++) if (lib[k].id === p.id) lib[k] = entry; }
         else lib.push(entry);
         changed = true; baixados++;
       } catch (e) { /* um projeto que falha não bloqueia os outros */ }
     }
-    if (changed) { try { localStorage.setItem(LS_LIB, JSON.stringify(lib)); } catch (e) {} }
+    if (changed) { try { localStorage.setItem(LS_LIB, JSON.stringify(lib)); } catch(e){window.cutaiErr&&cutaiErr(e)} }
     st.modo = "nuvem"; st.ultimo = Date.now(); renderStatus();
     return baixados ? "baixados:" + baixados : "sem_novidades";
   }
   function check() {
-    var raw = ""; try { raw = localStorage.getItem(LS_LIB) || ""; } catch (e) {}
+    var raw = ""; try { raw = localStorage.getItem(LS_LIB) || ""; } catch(e){window.cutaiErr&&cutaiErr(e)}
     var h = hash(raw);
     if (h !== lastHash) { lastHash = h; schedulePush(); }
   }
   function boot() {
-    try { lastHash = hash(localStorage.getItem(LS_LIB) || ""); } catch (e) {}
+    try { lastHash = hash(localStorage.getItem(LS_LIB) || ""); } catch(e){window.cutaiErr&&cutaiErr(e)}
     var q = readQueue(); st.pendentes = q.length;
     renderStatus();
     pull().then(function () { if (readQueue().length) pushAll(); });
