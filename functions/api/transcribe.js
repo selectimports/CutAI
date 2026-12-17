@@ -23,6 +23,16 @@ export async function onRequestPost({ request, env }) {
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return send(403, { error: "origem" });
   const ip = request.headers.get("cf-connecting-ip") || "x", now = Date.now();
+  /* Limite REAL: binding de Rate Limiting do Cloudflare (compartilhado entre
+     isolates). O Map abaixo é só rede de segurança local — por isolate, ele
+     sozinho não protege a chave. */
+  if (env.TRANSCRIBE_RL) {
+    let ok = true;
+    try { ok = (await env.TRANSCRIBE_RL.limit({ key: ip })).success; } catch (e) { ok = true; }
+    if (!ok) return new Response(JSON.stringify({ error: "limite", retry: 60 }), { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "60" } });
+  }
+  const cl = +request.headers.get("content-length") || 0;
+  if (cl > 4.4e6) return send(413, { error: "grande" });
   const hits = (RATE.get(ip) || []).filter((t) => now - t < 600000);
   if (hits.length >= 40) return new Response(JSON.stringify({ error: "limite", retry: 60 }), { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "60" } });
   hits.push(now); RATE.set(ip, hits);

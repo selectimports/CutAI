@@ -182,7 +182,7 @@
     if (!P || !groups.length) return out;
     /* _layout() lê P._R, que só existe depois de prep(P) (o motor prepara
        dentro de draw/render). Sem isto _layout lança e o catch devolve []. */
-    if (window.Legendas._prep) { try { P = window.Legendas._prep(P) || P; } catch (e) {} }
+    if (window.Legendas._prep) { try { P = window.Legendas._prep(P) || P; } catch(e){window.cutaiErr&&cutaiErr(e)} }
     var o = { cx: (leg.pos ? leg.pos.cx : .5) * W, cy: (leg.pos ? leg.pos.cy : .65) * H, B: (leg.B || .09) * W };
     var c = document.createElement("canvas"); c.width = W; c.height = H; var ctx = c.getContext("2d");
     groups.forEach(function (g) {

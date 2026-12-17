@@ -121,9 +121,9 @@
   var xok = $("xok"), xvp = $("xvp");
   if (xok && xvp) {
     xok.addEventListener("close", function () {
-      try { xvp.pause(); } catch (e) {}
+      try { xvp.pause(); } catch(e){window.cutaiErr&&cutaiErr(e)}
       xvp.removeAttribute("src"); xvp.removeAttribute("poster");
-      try { xvp.load(); } catch (e) {}
+      try { xvp.load(); } catch(e){window.cutaiErr&&cutaiErr(e)}
     });
   }
 })();

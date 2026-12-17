@@ -11,19 +11,20 @@ writeFileSync("/tmp/f10_sync_test.mjs", src);
 const { onRequestSync } = await import(pathToFileURL("/tmp/f10_sync_test.mjs").href);
 
 function kvFalso() {
-  const m = new Map();
+  const m = new Map(), meta = new Map();
   return {
     async get(k, fmt) { const v = m.get(k); if (v == null) return null; return fmt === "json" ? JSON.parse(v) : v; },
-    async put(k, v) { m.set(k, v); },
-    async delete(k) { m.delete(k); },
-    async list(o) { return { keys: [...m.keys()].filter((k) => k.startsWith(o.prefix)).map((name) => ({ name })) }; },
+    async put(k, v, o) { m.set(k, v); meta.set(k, o && o.metadata); },
+    async delete(k) { m.delete(k); meta.delete(k); },
+    async list(o) { return { keys: [...m.keys()].filter((k) => k.startsWith(o.prefix)).map((name) => ({ name, metadata: meta.get(name) })), list_complete: true }; },
   };
 }
+const SEG_A = "a".repeat(48), SEG_B = "b".repeat(48);
 const H = { origin: "https://cutai.test", referer: "https://cutai.test/app" };
 async function req(path, { method = "GET", body = null, env = null, headers = {} } = {}) {
   const r = new Request("https://cutai.test" + path, {
     method,
-    headers: { origin: H.origin, referer: H.referer, ...headers },
+    headers: { origin: H.origin, referer: H.referer, "x-cutai-secret": SEG_A, ...headers },
     body: body == null ? null : JSON.stringify(body),
   });
   const res = await onRequestSync({ request: r, env: env || {} });
@@ -55,6 +56,19 @@ r = await req("/api/sync/del?id=p1", { method: "DELETE", env });
 t.del_ok = r.status === 200 && r.j.ok === true;
 r = await req("/api/sync/get?id=p1", { env });
 t.get_apos_del_404 = r.status === 404;
+// ISOLAMENTO: outro aparelho (outro segredo) não vê, não lê e não apaga nada
+await req("/api/sync/put", { method: "PUT", env, body: { id: "p9", name: "Meu", state: "{}", t: 5, device: "d1" } });
+r = await req("/api/sync/list", { env, headers: { "x-cutai-secret": SEG_B } });
+t.outro_aparelho_lista_vazia = r.status === 200 && r.j.projetos.length === 0;
+r = await req("/api/sync/get?id=p9", { env, headers: { "x-cutai-secret": SEG_B } });
+t.outro_aparelho_get_404 = r.status === 404;
+await req("/api/sync/del?id=p9", { method: "DELETE", env, headers: { "x-cutai-secret": SEG_B } });
+r = await req("/api/sync/get?id=p9", { env });
+t.outro_aparelho_nao_apaga = r.status === 200;
+r = await req("/api/sync/list", { env, headers: { "x-cutai-secret": "" } });
+t.sem_segredo_401 = r.status === 401;
+r = await req("/api/sync/list", { env, headers: { "x-cutai-secret": "curto" } });
+t.segredo_fraco_401 = r.status === 401;
 // origem estranha: 403
 r = await req("/api/sync/list", { headers: { origin: "https://mal.example", referer: "https://mal.example/" } });
 t.origem_estranha_403 = r.status === 403;

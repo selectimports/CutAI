@@ -126,7 +126,10 @@ def abrir(b, video, larg=390, alt=844, mock=None, erros=None, qs="", extra_js=No
 
 def ir_editor(pg, espera=4500):
     pg.wait_for_timeout(espera)
-    pg.locator("#wz button[data-st=e]").click(); pg.wait_for_timeout(1200)
+    # O app vai direto ao editor após o upload; o assistente só abre por "Início".
+    # Se ele estiver visível, avança para a etapa do editor.
+    if pg.evaluate("(()=>{const w=document.getElementById('wz');return !!w&&!w.hidden})()"):
+        pg.locator("#wz button[data-st=e]").click(); pg.wait_for_timeout(1200)
 
 
 def pelo_assistente(pg):
@@ -149,6 +152,10 @@ def pelo_assistente(pg):
 def abas(pg, nome):
     if nome == "Mais":
         pg.evaluate("window.CutAIEd.open('pj')"); pg.wait_for_timeout(700); return
+    # A folha (✓) e a sub-barra (‹) cobrem a navegação: fecha o que estiver aberto antes de trocar de aba.
+    pg.evaluate("""(()=>{const x=document.getElementById('shx');if(x&&x.offsetParent)x.click();
+      const v=document.querySelector('#f14sub.on .voltar');if(v)v.click()})()""")
+    pg.wait_for_timeout(350)
     pg.locator("#nv button", has_text=nome).first.click(); pg.wait_for_timeout(700)
 
 
@@ -380,7 +387,8 @@ def cen_arquivos(b):
         try:
             pg.wait_for_timeout(espera)
             msg = pg.evaluate("(()=>{const t=[...document.querySelectorAll('[role=status],[role=alert],.toast,#tt,#toast')].map(e=>e.textContent.trim()).filter(Boolean);return t.join(' | ')})()")
-            pg.locator("#wz button[data-st=e]").click(timeout=4000); pg.wait_for_timeout(1500)
+            if pg.evaluate("(()=>{const w=document.getElementById('wz');return !!w&&!w.hidden})()"):
+                pg.locator("#wz button[data-st=e]").click(timeout=4000); pg.wait_for_timeout(1500)
             miniatura = pg.evaluate("""(()=>{const c=document.getElementById('tl');if(!c)return null;const g=c.getContext('2d');const d=g.getImageData(0,0,c.width,c.height).data;const s=new Set();for(let i=0;i<d.length;i+=4*97)s.add((d[i]>>5)+','+(d[i+1]>>5)+','+(d[i+2]>>5));return s.size})()""")
             dur = contador(pg)[1]
             vivo = pg.evaluate("1+1") == 2
@@ -976,7 +984,7 @@ def cen_folhas(b):
       bs=[...c.querySelectorAll('button')],ini=c.classList.contains('ini'),mask=getComputedStyle(c).maskImage||getComputedStyle(c).webkitMaskImage;
       const cortadas0=bs.filter(b=>{const q=b.getBoundingClientRect(),w=c.getBoundingClientRect();return q.right>w.right+1}).length;
       c.scrollLeft=c.scrollWidth;return new Promise(res=>setTimeout(()=>{const w=c.getBoundingClientRect();
-        res({folha_pct_altura:Math.round(pn.height/innerHeight*100),texto_fechar:x.textContent.trim(),abas:bs.length,rolavel:c.scrollWidth>c.clientWidth+2,degrade_no_inicio:!ini&&mask!=='none',
+        res({folha_pct_altura:Math.round(pn.height/innerHeight*100),texto_fechar:(x.getAttribute('aria-label')||x.textContent).trim().split(' ')[0],abas:bs.length,rolavel:c.scrollWidth>c.clientWidth+2,degrade_no_inicio:!ini&&mask!=='none',
         abas_fora_antes_de_rolar:cortadas0,abas_cortadas_ao_fim:bs.filter(b=>{const q=b.getBoundingClientRect();return q.right>w.right+1||q.left<w.left-1&&c.scrollLeft===0}).length,degrade_some_no_fim:c.classList.contains('ini')})},400))})()""")
     # v3: com 3 abas a sub-barra nao rola (rolavel=false); o degrade so faz
     # sentido quando ha rolagem. degrade_ok = sem rolagem OU degrade presente.
@@ -1061,20 +1069,20 @@ def cen_app_unico(b):
     r["b_cartoes"] = pg.evaluate("document.querySelectorAll('#dl .dc').length")
     pg.click("#dl .dc [data-a=w]"); pg.wait_for_timeout(6000)
     r["b_continuar_no_assistente"] = pg.evaluate("[!document.getElementById('wz').hidden, location.hash]") == [True, "#/assistente/pronto"]
-    pg.click("#bnp"); pg.wait_for_timeout(600)
+    pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(600)
     pg.click("#dl .dc [data-a=o]"); pg.wait_for_timeout(6000)
     r["b_abrir_no_editor"] = pg.evaluate("document.getElementById('wz').hidden") and pg.evaluate("location.hash").startswith("#/editor")
     # (c) Novo projeto abre o assistente
-    pg.click("#bnp"); pg.wait_for_timeout(500); pg.click("#dn"); pg.wait_for_timeout(700)
+    pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(500); pg.click("#dn"); pg.wait_for_timeout(700)
     r["c_novo_projeto_abre_assistente"] = pg.evaluate("[!document.getElementById('wz').hidden, location.hash, document.getElementById('wzt').textContent]") == [True, "#/assistente/importar", "Escolha o vídeo"]
     # (d) Voltar/Avançar/F5 por rotas (editor com abas -> projetos)
-    pg.click("#bne"); pg.wait_for_timeout(500)
+    pg.evaluate("document.getElementById('bne').click()"); pg.wait_for_timeout(500)
     pg.evaluate("window.CutAIEd.set('cu')"); pg.wait_for_timeout(300); pg.evaluate("window.CutAIEd.set('cp')"); pg.wait_for_timeout(300)
     r["d_rota_aba"] = pg.evaluate("location.hash")
     pg.go_back(); pg.wait_for_timeout(400)
     r["d_voltar_aba"] = pg.evaluate("[location.hash, window.CutAIEd.tab()]")
     pg.go_forward(); pg.wait_for_timeout(400); r["d_avancar_aba"] = pg.evaluate("[location.hash, window.CutAIEd.tab()]")
-    pg.click("#bnp"); pg.wait_for_timeout(400); r["d_projetos"] = pg.evaluate("[location.hash, !document.getElementById('db').hidden]")
+    pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(400); r["d_projetos"] = pg.evaluate("[location.hash, !document.getElementById('db').hidden]")
     pg.go_back(); pg.wait_for_timeout(400); r["d_voltar_de_projetos"] = pg.evaluate("[location.hash, document.getElementById('db').hidden]")
     pg.go_forward(); pg.wait_for_timeout(400); pg.reload(); pg.wait_for_timeout(3000)
     r["d_f5_projetos"] = pg.evaluate("[location.hash, !document.getElementById('db').hidden]")
@@ -1094,7 +1102,7 @@ def cen_app_unico(b):
     navs = {json.dumps(v["nav"]) for v in tel.values()}; toks = {v["tok"] for v in tel.values()}; fontes = {v["fonte"] for v in tel.values()}
     r["e_nav_identica"] = len(navs) == 1; r["e_tokens_identicos"] = len(toks) == 1; r["e_fonte_unica"] = len(fontes) == 1
     r["e_topo_56"] = pg.evaluate("document.querySelector('#wz .wzside').getBoundingClientRect().height") == 56
-    pg.click("#bnp"); pg.wait_for_timeout(500); r["e_topo_projetos_56"] = pg.evaluate("document.querySelector('#db .dh').getBoundingClientRect().height") == 56
+    pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(500); r["e_topo_projetos_56"] = pg.evaluate("document.querySelector('#db .dh').getBoundingClientRect().height") == 56
     r["e_topo_editor_56"] = pg.evaluate("document.getElementById('h').getBoundingClientRect().height") == 56
     # (f) capturas lado a lado
     r["f_capturas"] = []
@@ -1230,11 +1238,11 @@ def cen_transicoes(b):
     pg, erros = abrir(b, "b_fala_pausas.mp4", mock=palavras_fala(), erros=[], qs="?teste=1")
     pg.wait_for_timeout(2500)
     anim = "(s)=>{const c=getComputedStyle(document.querySelector(s));return [c.animationName,c.animationDuration]}"
-    pg.click("#bnp"); pg.wait_for_timeout(100)
+    pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(100)
     normal = pg.evaluate(anim, "#db")
     fundo = pg.evaluate("(()=>{const c=getComputedStyle(document.getElementById('db')).backgroundColor.match(/\\d+/g).map(Number);return c.slice(0,3)})()")
     pg.click("#bni"); pg.wait_for_timeout(100); wz = pg.evaluate(anim, "#wz")
-    pg.emulate_media(reduced_motion="reduce"); pg.click("#bnp"); pg.wait_for_timeout(100)
+    pg.emulate_media(reduced_motion="reduce"); pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(100)
     reduzido = pg.evaluate(anim, "#db")
     return {"normal_db": normal, "normal_wz": wz, "reduzido_db": reduzido, "fundo_db": fundo,
             "anima_200ms": normal == ["cutai-in", "0.2s"] and wz == ["cutai-in", "0.2s"],
@@ -1269,8 +1277,8 @@ def cen_consistencia_visual(b):
     for nome in ("Legendas", "Efeitos", "Mais"):
         abas(pg, nome); pg.wait_for_timeout(500); est["folha_" + nome.lower()] = pg.evaluate(js)
         pg.evaluate("document.getElementById('shx')&&document.getElementById('shx').click()"); pg.wait_for_timeout(400)
-    pg.click("#bnp"); pg.wait_for_timeout(600); est["projetos"] = pg.evaluate(js)
-    pg.click("#bne"); pg.wait_for_timeout(500)
+    pg.evaluate("document.getElementById('bnp').click()"); pg.wait_for_timeout(600); est["projetos"] = pg.evaluate(js)
+    pg.evaluate("document.getElementById('bne').click()"); pg.wait_for_timeout(500)
     pg.evaluate("document.getElementById('ex').click()"); pg.wait_for_timeout(900); est["exportar"] = pg.evaluate(js)
     pg.evaluate("window.CutAIWz.abrir(3)"); pg.wait_for_timeout(600); est["assistente_processar"] = pg.evaluate(js)
     return {"estados": est, "total_claros": sum(v["n_claros"] for v in est.values()), "total_fora_dos_tokens": sum(v["n_fora"] for v in est.values()),

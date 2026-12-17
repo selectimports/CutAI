@@ -486,7 +486,7 @@ function draw(c, P, grp, t, W, H, o) {
     else if (o.lum != null) need = L.light ? cl((o.lum - .36) / .4, 0, 1) : cl((.64 - o.lum) / .4, 0, 1);
   }
   c.save();
-  c.textBaseline = "alphabetic"; c.textAlign = "left"; c.lineJoin = "round"; c.fontKerning = "normal"; try { c.textRendering = "geometricPrecision" } catch (e) { }
+  c.textBaseline = "alphabetic"; c.textAlign = "left"; c.lineJoin = "round"; c.fontKerning = "normal"; try { c.textRendering = "geometricPrecision" } catch(e){window.cutaiErr&&cutaiErr(e)}
   var ex = lerp(.965, 1, outA); c.translate(L.cx, L.cy + (1 - outA) * B * .1); c.scale(ex, ex); c.translate(-L.cx, -L.cy);
   if (P.jit) {
     var jr = hash(L.seed * 5 + 1) * 2 - 1, jx = hash(L.seed * 5 + 2) * 2 - 1, jy = hash(L.seed * 5 + 3) * 2 - 1;

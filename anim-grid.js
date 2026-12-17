@@ -26,7 +26,7 @@
       g.clearRect(0, 0, cv.width, cv.height); g.fillStyle = "#0b0b0e"; g.fillRect(0, 0, cv.width, cv.height);
       var ws = Legendas.chunk("sua legenda aqui", {});
       CutAILeg.drawLegenda(g, { preset: "dynamic-bold", ov: { global: ovFor(id) }, B: .09, pos: { cx: .5, cy: .5 }, per: 3 }, ws, .6, cv.width, cv.height);
-    } catch (e) {}
+    } catch(e){window.cutaiErr&&cutaiErr(e)}
   }
   function liveInit(grid) {
     var tries = 0;
@@ -35,7 +35,7 @@
       if (reg) {
         Array.prototype.forEach.call(grid.querySelectorAll("[data-an]"), function (b) {
           var cv = b.querySelector("canvas");
-          if (cv && !cv.__live) { try { reg(cv, "dynamic-bold", ovFor(b.dataset.an)); } catch (e) {} }
+          if (cv && !cv.__live) { try { reg(cv, "dynamic-bold", ovFor(b.dataset.an)); } catch(e){window.cutaiErr&&cutaiErr(e)} }
         });
         return;
       }
