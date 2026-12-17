@@ -1572,3 +1572,19 @@ dialog{max-height:calc(var(--vvh) - 24px)}
 #xi{text-wrap:balance}
 /* Desktop: a resolução fica ao lado de Exportar (como nos editores de vídeo), não solta ao lado do logo. */
 @media(min-width:900px){#h #hq{order:8;margin-left:auto}#h #ex{order:9;margin-left:var(--sp-2)}}
+
+/* barras de ferramentas padronizadas */
+#nv button,#f14sub button,#ctx button,#ctc button{flex:0 0 76px!important;min-width:76px!important;height:60px;min-height:60px!important;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:8px 2px 0!important;font-size:11px!important;font-weight:500!important;line-height:1.15;text-align:center;white-space:normal}
+#nv button svg,#f14sub button svg,#ctx button svg,#ctc button svg{width:22px!important;height:22px!important;flex:none;stroke-width:1.7}
+#f14sub{height:calc(64px + env(safe-area-inset-bottom,0px))!important}
+#f14sub button.voltar{flex-basis:44px!important;min-width:44px!important;justify-content:center;padding-top:0!important}
+body.inicio #em{display:block!important;position:fixed;inset:0 0 calc(64px + env(safe-area-inset-bottom,0px)) 0;z-index:60;overflow:auto;background:var(--bg,#111)}
+svg.ic2{fill:none!important;stroke:currentColor!important;stroke-width:1.75!important;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;shape-rendering:geometricPrecision}
+#nv button svg,#f14sub button svg,#ctx button svg,#ctc button svg,#bn button svg{width:24px!important;height:24px!important}
+/* revisão: rótulos de duas linhas sem corte */
+#nv button,#f14sub button,#ctx button,#ctc button{height:66px;min-height:66px!important;padding-top:6px!important;gap:4px;line-height:1.1}
+#f14sub{height:calc(68px + env(safe-area-inset-bottom,0px))!important;padding-top:0!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
+body.inicio>#em{display:block!important;position:fixed;inset:0;z-index:9999;overflow:auto;background:var(--bg,#111);padding:env(safe-area-inset-top,0px) 16px 24px}
+body.inicio>#em .hnew,body.inicio>#em .hproj{width:100%;box-sizing:border-box;margin-left:0;margin-right:0}
+#emv{display:none}body.inicio>#em #emv{display:block;width:100%;height:48px;margin-top:20px;border-radius:14px;border:1px solid currentColor;background:none;color:inherit;font-weight:600}
+body.inicio>#em .hproj{margin-top:12px}

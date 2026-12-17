@@ -577,9 +577,11 @@ function group(words, per) {
   per = Math.max(1, per || 3); var out = [], cur = [];
   words.forEach(function (x, i) {
     var pv = cur[cur.length - 1];
-    if (cur.length && (cur.length >= per || x.s - pv.e > .28 || /[.?!…,;:]$/.test(pv.w))) { out.push(cur); cur = [] }
+    if (cur.length && (cur.length >= per || x.s - pv.e > .35 || /[.?!…,;:]$/.test(pv.w) || (x.s - pv.e > .08 && /^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zà-ú]/.test(x.w)))) { out.push(cur); cur = [] }
     cur.push(x);
-  }); if (cur.length) out.push(cur); out.forEach(function (gr, i) { if (out[i + 1]) gr.cut = out[i + 1][0].s }); return out;
+  }); if (cur.length) out.push(cur);
+  for (var j = out.length - 1; j > 0; j--) { var g1 = out[j], p0 = out[j - 1], last = p0[p0.length - 1]; if (g1.length === 1 && p0.length <= per && g1[0].s - last.e <= .35 && !/[.?!…]$/.test(last.w) && !/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-zà-ú]/.test(g1[0].w)) { p0.push(g1[0]); out.splice(j, 1) } }
+  out.forEach(function (gr, i) { if (out[i + 1]) gr.cut = out[i + 1][0].s }); return out;
 }
 function at(groups, t) { var r = null, i; for (i = 0; i < groups.length; i++) { if (groups[i][0].s - .05 <= t) r = groups[i]; else break } return r }
 /* luminância média (0..1) de uma região de um vídeo/canvas/imagem: use 1x por grupo e passe em {lum} */
