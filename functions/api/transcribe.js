@@ -42,7 +42,7 @@ export async function onRequestPost({ request, env }) {
   if (!key && !env.WHISPER_URL) return send(500, { error: "sem_chave" });
   const groq = !!env.GROQ_API_KEY;
   const url = env.WHISPER_URL || (groq ? "https://api.groq.com/openai/v1/audio/transcriptions" : "https://api.openai.com/v1/audio/transcriptions");
-  const model = env.WHISPER_MODEL || (groq ? "whisper-large-v3-turbo" : "whisper-1");
+  const model = env.WHISPER_MODEL || (groq ? "whisper-large-v3" : "whisper-1");
 
   const buf = await request.arrayBuffer();
   if (buf.byteLength > 4.4e6) return send(413, { error: "grande" });

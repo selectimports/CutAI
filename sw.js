@@ -3,8 +3,8 @@
    index.html / app.js / styles.css / legendas: rede primeiro (a versão nova
    aparece na PRIMEIRA abertura). Fontes e ícones: cache primeiro, e só o
    essencial é pré-carregado (Inter + preset ativo entram no cache no uso). */
-var V = "cutai-202612170238";
-var CORE = ["./", "index.html", "styles.css", "app.js", "legendas/legendas.js", "legendas-adapter.js", "anim-grid.js", "fase14.js", "fix15.js", "cloud-sync.js", "fonts/fonts.css", "manifest.webmanifest", "favicon.ico", "apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.svg", "icons/favicon-32.png", "icons/favicon-48.png", "fonts/fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff", "fonts/fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff", "legendas/presets.json", "fonts/fonts/legendas/Poppins/Poppins-ExtraBold.woff", "fonts/fonts/legendas/Poppins/Poppins-Bold.woff"];
+var V = "cutai-202612170325";
+var CORE = ["./", "index.html", "styles.css", "app.js", "legendas/legendas.js", "legendas-adapter.js", "anim-grid.js", "fase14.js", "fix15.js", "icons.js", "cloud-sync.js", "fonts/fonts.css", "manifest.webmanifest", "favicon.ico", "apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/favicon.svg", "icons/favicon-32.png", "icons/favicon-48.png", "fonts/fonts/legendas/Inter/Inter-VariableFont_opsz-wght.woff", "fonts/fonts/legendas/Inter/Inter-Italic-VariableFont_opsz-wght.woff", "legendas/presets.json", "fonts/fonts/legendas/Poppins/Poppins-ExtraBold.woff", "fonts/fonts/legendas/Poppins/Poppins-Bold.woff"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) {
     return Promise.all(CORE.map(function (u) { return c.add(u).catch(function () { }); }));
